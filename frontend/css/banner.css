@@ -1,0 +1,575 @@
+/**
+ * DT Consent - Banner-Gestaltung.
+ *
+ * Die wichtigste Regel dieser Datei steht gleich am Anfang: Die beiden
+ * Ebene-1-Schaltflächen teilen sich EINE Klasse und werden nirgends
+ * unterschieden - kein eigener Modifier für "Akzeptieren", keine
+ * Sonderfarbe, keine abweichende Breite.
+ *
+ * Das ist keine Geschmacksfrage. Die DSK-Orientierungshilfe für Anbieter
+ * digitaler Dienste verlangt in Rz. 50 Optionen mit "gleichwertigem
+ * Kommunikationseffekt" und wertet in Rz. 60 das Fehlen einer gleich
+ * aufwendigen Ablehnung als treuwidrige Einflussnahme im Sinne des Art. 5
+ * Abs. 1 lit. a DSGVO. Das Bayerische Landesamt hat 2024 rund 1.000 Websites
+ * geprüft; bei etwa einem Drittel war genau das der Mangel.
+ *
+ * Der End-to-End-Test zu AK-10 liest die berechneten CSS-Werte beider
+ * Schaltflächen aus und vergleicht sie. Wer hier eine Sonderregel ergänzt,
+ * bricht diesen Test - was der Zweck der Konstruktion ist.
+ *
+ * DIE VIER VARIABLEN --dtc-accent, --dtc-accent-hover, --dtc-accent-text und
+ * --dtc-font setzt frontend/js/theme.js, wenn es im Theme ein brauchbares
+ * Signal findet. Jede steht hier mit dem Wert als Rückfall, den die Datei
+ * vorher fest notiert hatte - ohne JavaScript, bei abgeschalteter Ableitung
+ * und in der Vorschau im Backend sieht das Banner also unverändert aus.
+ *
+ * DIE VARIABLEN ÄNDERN NICHTS AN DER AK-10-KONSTRUKTION, sie schärfen sie:
+ * Beide Ebene-1-Schaltflächen lesen dieselbe Variable aus derselben Regel.
+ * Eine abweichende Einfärbung einer von beiden ist nicht etwas, das man
+ * vermeiden muss - es gibt dafür keine Stelle.
+ *
+ * Der Speichern-Knopf (.dtc-button--quiet) bleibt bewusst ausgenommen. Er ist
+ * keine dritte Alternative, sondern die Bestätigung einer Auswahl, und seine
+ * zurückhaltende Gestaltung ist Absicht (siehe unten). Dasselbe gilt für den
+ * Fokusrahmen: Der muss sichtbar bleiben, auch wenn die Themefarbe ihm
+ * ähnlich sieht.
+ */
+
+.dtc-banner {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	background: rgba(15, 23, 42, 0.6);
+	font-family: var( --dtc-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif );
+	font-size: 16px;
+	line-height: 1.5;
+	color: #0f172a;
+}
+
+.dtc-banner[hidden] {
+	display: none;
+}
+
+/*
+ * Zweiteilung: oben ein scrollbarer Bereich, unten ein fester Fuß.
+ *
+ * Der erste Entwurf ließ den gesamten Kasten scrollen. Der Komponententest
+ * zu AK-11 fiel damit durch - bei 1280x720 Bildpunkten lagen beide
+ * Schaltflächen unterhalb des sichtbaren Bereichs und waren erst nach einer
+ * Scrollbewegung erreichbar. Die DSK-Orientierungshilfe Rz. 58 lässt für
+ * die Ablehnung keinen "messbaren Mehraufwand" zu; ob der aus einem Klick
+ * oder aus einer Scrollbewegung besteht, ist für den Besucher einerlei.
+ *
+ * "min-height: 0" am Scrollbereich ist dabei kein Schmuck: Ohne diese Angabe
+ * weigert sich ein Flex-Element, kleiner als sein Inhalt zu werden - der
+ * Kasten wächst dann über die Bildschirmhöhe hinaus, und der Fuß ist
+ * wieder unten weg.
+ */
+.dtc-banner__inner {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 44rem;
+	max-height: 90vh;
+	overflow: hidden;
+	padding: 1.75rem;
+	background: #ffffff;
+	border-radius: 0.5rem;
+	box-shadow: 0 1.25rem 3rem rgba(15, 23, 42, 0.25);
+}
+
+/*
+ * Der Kasten trägt tabindex="-1" und bekommt beim Öffnen den Fokus (siehe
+ * openBanner() in consent.js). Ohne diese Regel zeichnet der Browser einen
+ * Fokusrahmen um den gesamten Kasten - was aussieht wie ein Darstellungsfehler
+ * und keinerlei Information trägt, weil der Kasten selbst nichts bedient.
+ *
+ * Die Bedienelemente darin behalten ihren sichtbaren Fokus; genau darauf kommt
+ * es bei der Tastaturbedienung an.
+ */
+.dtc-banner__inner:focus {
+	outline: none;
+}
+
+.dtc-banner__scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+.dtc-banner__footer {
+	flex: 0 0 auto;
+	padding-top: 1rem;
+}
+
+.dtc-banner__heading {
+	margin: 0 0 0.75rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+.dtc-banner__body {
+	margin: 0 0 1.25rem;
+	font-size: 0.9375rem;
+	color: #334155;
+}
+
+/* Kategorien -------------------------------------------------------------- */
+
+.dtc-categories {
+	margin: 0;
+	border-top: 1px solid #e2e8f0;
+}
+
+.dtc-category {
+	padding: 0.875rem 0;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.dtc-category__head {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+}
+
+/*
+ * 24 x 24 PIXEL, UND ZWAR OHNE AUSNAHME (WCAG 2.5.8, T-5).
+ *
+ * Gemessen am 18.09.2026 waren die Kästchen 1,125rem = 18 x 18 px. Erfüllt war
+ * das Kriterium trotzdem - über die Ausnahme für Abstand: Der nächste Nachbar
+ * lag 122 px entfernt. Eine Erfüllung, die an einem Abstand hängt, bricht bei
+ * der nächsten Layoutänderung still, und niemand misst danach nach.
+ *
+ * 1.5rem statt 24px: Wer die Schriftgröße hochsetzt, bekommt größere Kästchen
+ * statt gleich großer. Bei der üblichen Wurzelgröße von 16px sind es genau 24.
+ */
+.dtc-category__toggle {
+	width: 1.5rem;
+	height: 1.5rem;
+	margin: 0;
+	flex: 0 0 auto;
+	accent-color: #1e293b;
+}
+
+.dtc-category__label {
+	font-weight: 600;
+	font-size: 0.9375rem;
+	cursor: pointer;
+}
+
+/* Die Kennzeichnung der Pflichtkategorie ist bewusst zurückhaltend, aber
+   nicht versteckt: Der Besucher soll erkennen können, WARUM dieser Schalter
+   nicht bedienbar ist, statt ihn für defekt zu halten. */
+.dtc-category__hint {
+	margin-left: 0.375rem;
+	font-weight: 400;
+	font-size: 0.8125rem;
+	color: #64748b;
+}
+
+.dtc-category__description {
+	margin: 0.375rem 0 0 1.75rem;
+	font-size: 0.875rem;
+	color: #475569;
+}
+
+.dtc-services {
+	margin: 0.5rem 0 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dtc-service {
+	margin-bottom: 0.375rem;
+	font-size: 0.8125rem;
+	color: #64748b;
+}
+
+.dtc-service__name {
+	display: block;
+	font-weight: 600;
+	color: #334155;
+}
+
+/*
+ * Die Aufzaehlung der Dienste einer Kategorie - Namen und Anbieter, ohne
+ * Interaktion sichtbar. Eine Zeile statt einer Liste aus Bloecken.
+ */
+.dtc-category__services {
+	margin: 0.25rem 0 0 1.75rem;
+	font-size: 0.8125rem;
+	color: #64748b;
+}
+
+/*
+ * Das aufklappende Element. Der Zeiger und der sichtbare Fokusring sind hier
+ * Pflicht, nicht Geschmack: Wer die Seite mit der Tastatur bedient, muss
+ * sehen, wo er steht (WCAG 2.1, 2.4.7), und der Standardring mancher Browser
+ * verschwindet auf hellem Grund.
+ */
+.dtc-category__details {
+	margin-left: 1.75rem;
+}
+
+.dtc-category__summary {
+	cursor: pointer;
+	list-style: none;
+	font-size: 0.8125rem;
+}
+
+.dtc-category__summary::-webkit-details-marker {
+	display: none;
+}
+
+.dtc-category__summary::after {
+	content: " \25B8";
+	color: #475569;
+}
+
+.dtc-category__details[open] > .dtc-category__summary::after {
+	content: " \25BE";
+}
+
+/*
+ * Der Hinweistext steht als echtes Markup in der Zusammenfassung, nicht als
+ * CSS-Inhalt: Was per content: erzeugt wird, lässt sich nicht übersetzen und
+ * wird von vorlesenden Hilfsmitteln uneinheitlich behandelt.
+ */
+.dtc-category__more {
+	color: #475569;
+	text-decoration: underline;
+}
+
+.dtc-category__details[open] .dtc-category__more {
+	display: none;
+}
+
+.dtc-category__summary:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.dtc-service__facts {
+	margin: 0.25rem 0 0.5rem 0;
+	padding: 0;
+}
+
+.dtc-service__label {
+	font-weight: 600;
+	color: #475569;
+}
+
+.dtc-service__value {
+	margin: 0 0 0.25rem 0;
+	color: #64748b;
+}
+
+/*
+ * Wer Bewegung im Betriebssystem abgestellt hat, bekommt hier keine - das
+ * Aufklappen springt dann einfach (WCAG 2.1, 2.3.3).
+ */
+@media (prefers-reduced-motion: reduce) {
+	.dtc-category__details {
+		transition: none;
+	}
+}
+
+/* Schaltflächen ---------------------------------------------------------- */
+
+/*
+ * WARUM JEDE DIESER REGELN IHRE KLASSE VIERMAL NENNT
+ *
+ * Gemessen am 07.10.2026 an Twenty Twenty-One: Dort stand auf JEDER
+ * Schaltfläche dieses Plugins die Farbe des Themes, nicht die notierte —
+ * auf beiden Ebene-1-Knöpfen, auf dem Speichern-Knopf, auf dem
+ * Widerrufs-Einstieg und auf der Freigabe im Einbettungsplatzhalter.
+ * Hintergrund rgb(40, 48, 61) statt #ffffff bzw. statt der Akzentfarbe,
+ * Schrift rgb(209, 228, 221).
+ *
+ * Die Ursache ist Spezifität, nicht ein falscher Wert. Twenty Twenty-One
+ * schreibt
+ *
+ *     button:not(:hover):not(:active):not(.has-background) { background: … }
+ *
+ * und `:not()` übernimmt die Spezifität seines Arguments. Aus (0,1,0) für
+ * `button` plus drei Pseudoklassen wird (0,3,1) — und das schlägt eine
+ * einfache Klasse (0,1,0).
+ *
+ * DER BEFUND IST ÄLTER ALS DIE THEME-ABLEITUNG. Gegengeprüft: Ohne die
+ * CSS-Variablen greift der feste Rückfallwert #1e293b, und auf dem Schirm
+ * stand trotzdem rgb(40, 48, 61). Das Banner hat seine Knopffarbe auf diesem
+ * Theme also nie bestimmt. Aufgefallen ist es erst, als die Ableitung
+ * erstmals prüfte, ob der gesetzte Wert ankommt.
+ *
+ * VIERMAL dieselbe Klasse ergibt (0,4,0) und schlägt (0,3,1). Es ist
+ * ausdrücklich dieselbe Zahl für jede Regel, nicht je Regel gewählt: So
+ * steigt jede um denselben Betrag, und die Reihenfolge UNTEREINANDER bleibt
+ * wie vorher — `--quiet` steht weiter hinter `.dtc-button` und gewinnt
+ * weiter gegen es. Wer die Werte einzeln wählte, bekäme genau hier den
+ * stillen Fehler: einen Speichern-Knopf in der Akzentfarbe.
+ *
+ * WAS DAS NICHT IST: eine Garantie. Es schlägt das gemessene Muster, nicht
+ * jedes denkbare. Ein Theme mit einer längeren `:not()`-Kette oder mit
+ * `!important` gewinnt weiterhin. `!important` auf unserer Seite wäre der
+ * einzige sichere Weg — und würde dem Betreiber die Möglichkeit nehmen, das
+ * Banner mit eigenem CSS anzupassen. Das ist der Grund, aus dem es hier
+ * nicht steht.
+ *
+ * FÜR BETREIBER MIT EIGENEM CSS: Eine einfache Klasse genügt ab jetzt nicht
+ * mehr. `.dtc-button { … }` verliert; nötig ist mindestens dieselbe
+ * Spezifität, also etwa `.dtc-button.dtc-button.dtc-button.dtc-button { … }`
+ * oder ein `!important`. Das ist der Preis dieses Wegs und keine
+ * Nebenwirkung, die man übersehen sollte.
+ */
+
+.dtc-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.dtc-actions--secondary {
+	margin-top: 0.75rem;
+}
+
+/*
+ * Eine Klasse für beide Ebene-1-Schaltflächen. Alle Eigenschaften sind
+ * ausgeschrieben statt geerbt, damit ein Theme mit eigenen button-Regeln die
+ * beiden nicht unterschiedlich einfärbt - Vererbung kann je nach
+ * Selektorspezifität nur eine der beiden treffen.
+ */
+.dtc-button.dtc-button.dtc-button.dtc-button {
+	flex: 1 1 12rem;
+	box-sizing: border-box;
+	min-height: 2.75rem;
+	padding: 0.6875rem 1.25rem;
+	margin: 0;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	text-transform: none;
+	letter-spacing: normal;
+	color: var( --dtc-accent-text, #ffffff );
+	background: var( --dtc-accent, #1e293b );
+	background-image: none;
+	border: 1px solid var( --dtc-accent, #1e293b );
+	border-radius: 0.375rem;
+	box-shadow: none;
+	cursor: pointer;
+	text-decoration: none;
+	opacity: 1;
+}
+
+.dtc-button.dtc-button.dtc-button.dtc-button:hover,
+.dtc-button.dtc-button.dtc-button.dtc-button:focus-visible {
+	background: var( --dtc-accent-hover, #0f172a );
+	border-color: var( --dtc-accent-hover, #0f172a );
+	color: var( --dtc-accent-text, #ffffff );
+}
+
+.dtc-button.dtc-button.dtc-button.dtc-button:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+/*
+ * "Auswahl speichern" steht auf einer zweiten Zeile und ist zurückhaltender
+ * gestaltet. Das ist zulässig: Die Gleichwertigkeitsanforderung gilt dem
+ * Verhältnis von Zustimmung und Ablehnung, nicht jeder denkbaren
+ * Schaltfläche. Der Speichern-Button ist keine dritte Alternative zu diesen
+ * beiden, sondern die Bestätigung einer bereits getroffenen Auswahl.
+ */
+.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet {
+	flex: 0 1 auto;
+	color: #1e293b;
+	background: #ffffff;
+	border-color: #cbd5e1;
+	font-weight: 500;
+}
+
+.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet:hover,
+.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet.dtc-button--quiet:focus-visible {
+	background: #f1f5f9;
+	border-color: #94a3b8;
+	color: #1e293b;
+}
+
+/* Rechtliche Links -------------------------------------------------------- */
+
+.dtc-legal {
+	display: flex;
+	gap: 1rem;
+	margin: 0 0 0.875rem;
+	font-size: 0.8125rem;
+}
+
+.dtc-legal__link {
+	color: #1d4ed8;
+	text-decoration: underline;
+}
+
+/* Widerrufs-Einstieg ------------------------------------------------------ */
+
+.dtc-revoke.dtc-revoke.dtc-revoke.dtc-revoke {
+	position: fixed;
+	left: 1rem;
+	bottom: 1rem;
+	z-index: 999998;
+	padding: 0.5rem 0.875rem;
+	font-family: var( --dtc-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif );
+	font-size: 0.8125rem;
+	color: #1e293b;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	box-shadow: 0 0.125rem 0.5rem rgba(15, 23, 42, 0.15);
+	cursor: pointer;
+}
+
+.dtc-revoke.dtc-revoke.dtc-revoke.dtc-revoke:hover,
+.dtc-revoke.dtc-revoke.dtc-revoke.dtc-revoke:focus-visible {
+	background: #f1f5f9;
+}
+
+.dtc-inline-link.dtc-inline-link.dtc-inline-link.dtc-inline-link {
+	padding: 0;
+	font: inherit;
+	color: #1d4ed8;
+	background: none;
+	border: 0;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Platzhalter für blockierte Einbettungen -------------------------------- */
+
+.dtc-embed {
+	position: relative;
+	min-height: 12rem;
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	border-radius: 0.375rem;
+	overflow: hidden;
+}
+
+.dtc-embed__notice {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 1.5rem;
+	text-align: center;
+}
+
+.dtc-embed--released .dtc-embed__notice {
+	display: none;
+}
+
+.dtc-embed__text {
+	margin: 0;
+	max-width: 32rem;
+	font-size: 0.875rem;
+	color: #475569;
+}
+
+.dtc-embed__button.dtc-embed__button.dtc-embed__button.dtc-embed__button {
+	padding: 0.5rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var( --dtc-accent-text, #ffffff );
+	background: var( --dtc-accent, #1e293b );
+	border: 1px solid var( --dtc-accent, #1e293b );
+	border-radius: 0.375rem;
+	cursor: pointer;
+}
+
+/*
+ * Das iframe im Platzhalter ist versteckt, solange keine Einwilligung
+ * vorliegt. Es hat in diesem Zustand ohnehin kein src-Attribut und lädt
+ * nichts - das display:none verhindert nur, dass ein leerer Rahmen unter dem
+ * Hinweistext steht.
+ */
+.dtc-embed iframe {
+	display: none;
+	width: 100%;
+	min-height: 12rem;
+	border: 0;
+}
+
+.dtc-embed--released iframe {
+	display: block;
+}
+
+@media (max-width: 30rem) {
+	.dtc-banner__inner {
+		padding: 1.25rem;
+	}
+
+	.dtc-button {
+		flex: 1 1 100%;
+	}
+}
+
+/*
+ * Der Hinweis auf ein gescheitertes Speichern (AK-182).
+ *
+ * Er wird immer ausgeliefert und nur verborgen - das ausgelieferte HTML muss
+ * fuer jeden Besucher identisch sein. Sichtbar macht ihn allein das Skript.
+ *
+ * Die Farbe traegt die Aussage nicht allein: Der Text sagt selbst, was los
+ * ist, und der Rahmen links wirkt auch ohne Farbwahrnehmung (BFSG,
+ * WCAG 1.4.1).
+ */
+.dtc-banner__fehler {
+	margin: 0 0 1em;
+	padding: .7em .9em;
+	border-left: 4px solid #a4262c;
+	background: #fdf3f4;
+	color: #5c1418;
+	font-size: .95em;
+	line-height: 1.5;
+}
+
+/*
+ * DER HINWEIS AUF DIE ESCAPE-TASTE (WCAG 2.1.2, T-5).
+ *
+ * Unauffällig, aber nicht unlesbar: #475569 auf Weiß ergibt gemessen 7,58:1 und liegt
+ * damit über den 4,5:1 des Kriteriums 1.4.3. Grauer Text ist genau die Stelle,
+ * an der ein Hinweis leise durch die Kontrastanforderung fällt.
+ */
+.dtc-banner__tastatur {
+	margin: .8em 0 0;
+	color: #475569;
+	font-size: .875em;
+	line-height: 1.5;
+}
+
+/*
+ * DAS BANNER ALS ABBILDUNG IN DER VERWALTUNG (0.35.0, Live-Vorschau).
+ *
+ * Dieselbe Stildatei wie im Frontend und keine eigene: Die Vorschau soll auch
+ * im Aussehen keine zweite Fassung sein. Diese eine Regel holt das Banner aus
+ * der festen Ueberlagerung, die den ganzen Bildschirm abdunkelt, in den
+ * Seitenfluss - sonst laege die Vorschau ueber dem Formular, das sie
+ * beschreibt.
+ *
+ * Alles INNERHALB des Kastens bleibt unberuehrt. Die Klasse steht nur an der
+ * Huelle, und nur die Huelle wird hier umgestellt.
+ */
+.dtc-banner.dtc-banner--abbildung {
+	position: static;
+	inset: auto;
+	z-index: auto;
+	display: block;
+	padding: 0;
+	background: transparent;
+}

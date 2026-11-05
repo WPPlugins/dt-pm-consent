@@ -1,0 +1,502 @@
+<?php
+/**
+ * Sprachvarianten: eine Übersetzung gilt für ihre ganze Sprache.
+ *
+ * DER FEHLER, DER DIESE DATEI AUSGELÖST HAT (gemessen am 28.09.2026)
+ *
+ * WordPress sucht zu einer Textdomain genau eine Datei: `<domain>-<locale>.mo`.
+ * Für eine Website, die auf **„Deutsch (Sie)"** steht, ist das
+ * `dt-pm-consent-de_DE_formal.mo`. Wir liefern `dt-pm-consent-de_DE.mo` - und
+ * WordPress fällt für eine Textdomain NICHT von `de_DE_formal` auf `de_DE`
+ * zurück. Es findet nichts und nimmt die Quellsprache.
+ *
+ * Gemessen an einer frischen Installation mit dem Paket 1.0.2, nur die
+ * Websitesprache verändert:
+ *
+ *   WPLANG=de_DE          WordPress: Einstellungen   DT Consent: Übersicht
+ *   WPLANG=de_DE_formal   WordPress: Einstellungen   DT Consent: Overview
+ *   WPLANG=de_AT          WordPress: Einstellungen   DT Consent: Overview
+ *   WPLANG=de_CH          WordPress: Einstellungen   DT Consent: Overview
+ *
+ * WordPress selbst blieb deutsch, weil sein Kern für jede dieser Varianten
+ * eine eigene Übersetzung mitbringt. Wir bringen eine mit, und deshalb sah
+ * der Betreiber ein englisches Plugin in einem deutschen Backend.
+ *
+ * Die Pointe gehört dazu: Unsere deutsche Übersetzung ist durchgehend in der
+ * Sie-Form geschrieben. Wer genau die Sprache einstellt, für die sie gemacht
+ * ist, bekam sie nicht zu sehen.
+ *
+ * WAS HIER PASSIERT
+ *
+ * Zwei Filter. Findet WordPress die gesuchte Datei nicht, bieten sie ihm
+ * dieselbe Datei unter dem Namen an, den wir wirklich mitliefern - für die
+ * `.mo` des Plugins und für die `.json` des Blockeditors, die denselben
+ * Namensaufbau hat und deshalb denselben Fehler hatte.
+ *
+ * WAS HIER NICHT PASSIERT
+ *
+ * **Keine Sprache wird erfunden.** Ersetzt wird nur innerhalb derselben
+ * Sprache: `de_CH` bekommt unser Deutsch, `fr_FR` bekommt nichts und bleibt
+ * englisch. Eine Übersetzung, die wir nicht haben, bleibt eine, die wir
+ * nicht haben.
+ *
+ * **Der Ordner bleibt, wie er ist.** Getauscht wird ausschließlich der
+ * Dateiname, nie das Verzeichnis. Das ist wichtig: WordPress fragt zuerst
+ * nach `wp-content/languages/plugins/`, erst danach nach unserem eigenen
+ * Ordner. Wer dort eine eigene Übersetzung hinterlegt, behält den Vortritt -
+ * wir schieben uns nicht davor.
+ *
+ * NACHTRAG VOM 28.09.2026: DOCH MIT load_plugin_textdomain()
+ *
+ * Der erste Bau dieser Datei kam ohne den Aufruf aus, mit der Begründung, er
+ * suchte dieselbe Datei und fände sie ebenso wenig. Das stimmt - und es geht
+ * am Punkt vorbei. Die Filter unten helfen nur, wenn WordPress überhaupt
+ * nach unserer Datei fragt, und das tut es von sich aus erst seit 6.7.
+ *
+ * Gemessen an einer frischen Installation, WordPress 6.6.2, mit dem
+ * veröffentlichten Paket 1.0.3:
+ *
+ *   WPLANG=de_DE          WordPress: Einstellungen   DT Consent: Overview
+ *   WPLANG=de_DE_formal   WordPress: Einstellungen   DT Consent: Overview
+ *
+ * Also englisch, auch bei schlichtem de_DE. Mit dem Aufruf, auf derselben
+ * Instanz, beide Zeilen "Übersicht"; ohne ihn wieder "Overview".
+ *
+ * Deshalb steht er unten wieder da. Er und die Filter tragen zusammen:
+ * Der Aufruf sagt WordPress, WO unsere Übersetzungen liegen; die Filter
+ * sagen, WELCHE davon für eine Sprachvariante gilt. Einer allein reicht
+ * nicht - der Aufruf allein bliebe auf "Deutsch (Sie)" englisch, die Filter
+ * allein würden auf altem WordPress nie aufgerufen.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Welche Sprache gilt ersatzweise, wenn die gesuchte fehlt?
+ *
+ * Reine Rechnung, ohne Dateisystem - deshalb ist sie einzeln prüfbar, und
+ * deshalb bekommt sie die vorhandenen Sprachen übergeben statt sie zu suchen.
+ *
+ * DIE REIHENFOLGE IST EINE ENTSCHEIDUNG, KEINE GESCHMACKSFRAGE:
+ *
+ * 1. Dieselbe Sprache, dieselbe Region, nur ohne Variante:
+ *    `de_DE_formal` → `de_DE`. Das ist der nächstliegende Ersatz, denn es
+ *    ist dieselbe Region; es unterscheidet sich nur die Anrede.
+ * 2. Dieselbe Sprache, andere Region: `de_AT` → `de_DE`. Weiter weg, aber
+ *    immer noch dieselbe Sprache. Ein Österreicher liest deutsches Deutsch
+ *    lieber als englisches Englisch.
+ *
+ * Gibt es mehrere Regionen zur Auswahl, gewinnt die alphabetisch erste. Das
+ * ist willkürlich, aber es ist BESTIMMT - und eine Auswahl, die vom Zufall
+ * der Verzeichnisreihenfolge abhinge, wäre auf zwei Servern verschieden.
+ *
+ * @param string            $locale    Gesuchte Sprache, z. B. 'de_DE_formal'.
+ * @param array<int,string> $vorhanden Mitgelieferte Sprachen, z. B. array( 'de_DE' ).
+ * @return string|null Die Sprache, die stattdessen gilt, oder null.
+ */
+function dt_consent_ersatzsprache( $locale, $vorhanden ) {
+	$locale = trim( (string) $locale );
+
+	if ( '' === $locale || array() === $vorhanden ) {
+		return null;
+	}
+
+	// Was wir selbst haben, wird nicht ersetzt.
+	if ( in_array( $locale, $vorhanden, true ) ) {
+		return null;
+	}
+
+	sort( $vorhanden );
+
+	$teile = explode( '_', $locale );
+
+	// 1. Die Variante fällt weg: de_DE_formal -> de_DE.
+	if ( count( $teile ) > 2 ) {
+		$ohne_variante = $teile[0] . '_' . $teile[1];
+
+		if ( in_array( $ohne_variante, $vorhanden, true ) ) {
+			return $ohne_variante;
+		}
+	}
+
+	// 2. Dieselbe Sprache, irgendeine Region: de_AT -> de_DE.
+	$sprache = $teile[0];
+
+	if ( '' === $sprache ) {
+		return null;
+	}
+
+	foreach ( $vorhanden as $kandidat ) {
+		if ( $kandidat === $sprache || 0 === strpos( $kandidat, $sprache . '_' ) ) {
+			return $kandidat;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Die Sprache aus dem Dateinamen, den WordPress gerade sucht.
+ *
+ * WARUM AUS DEM NAMEN UND NICHT AUS determine_locale()
+ *
+ * Gefragt ist, welche Datei WordPress in DIESEM Augenblick sucht. Das kann
+ * eine andere Sprache sein als die der Website - switch_to_locale() kommt in
+ * einer Mail an den Betreiber vor, und der Filter läuft dann für die
+ * umgeschaltete Sprache. Der Dateiname sagt es genau; determine_locale()
+ * sagte etwas Ähnliches.
+ *
+ * Zwei Bauarten, beide behandelt:
+ *
+ *   dt-pm-consent-de_DE.mo
+ *   dt-pm-consent-de_DE-b59ed8fd3ffb7d92b6cb3ee2539bc3bf.json
+ *
+ * Die 32 Hexzeichen der JSON sind der Streuwert des Skriptpfads. Sie werden
+ * nicht angefasst - dieselbe Datei, andere Sprache, gleicher Streuwert.
+ *
+ * @param string $datei  Pfad oder Dateiname.
+ * @param string $domain Textdomain.
+ * @return string Sprache oder '' wenn der Name nicht passt.
+ */
+function dt_consent_locale_aus_dateiname( $datei, $domain ) {
+	$basis  = basename( (string) $datei );
+	$domain = (string) $domain;
+
+	if ( '' === $domain || 0 !== strpos( $basis, $domain . '-' ) ) {
+		return '';
+	}
+
+	$rest = substr( $basis, strlen( $domain ) + 1 );
+
+	if ( '.mo' === substr( $rest, -3 ) ) {
+		return substr( $rest, 0, -3 );
+	}
+
+	$treffer = array();
+
+	if ( preg_match( '/^(.+)-[0-9a-f]{32}\.json$/', $rest, $treffer ) ) {
+		return $treffer[1];
+	}
+
+	return '';
+}
+
+/**
+ * Welche Sprachen liegen in DIESEM Ordner?
+ *
+ * Der Ordner ist der, in dem WordPress gerade eine Sprachdatei sucht - also
+ * `WP_LANG_DIR/plugins/` bei einem Sprachpaket, `languages/` bei einem von
+ * Hand hinterlegten Katalog, `languages-frei/` bei den Katalogen, die die
+ * Kauffassung mitbringt.
+ *
+ * NICHT GEMERKT, und das ist Absicht: `dt_consent_mitgelieferte_sprachen()`
+ * merkt sich ihr Ergebnis, weil es je Installation nur einen Ordner gibt.
+ * Hier kommen in einer Anfrage mehrere vor - der Kern fragt der Reihe nach
+ * WP_LANG_DIR und dann den angemeldeten Pfad. Ein Gedaechtnis gaebe fuer den
+ * zweiten Ordner die Antwort des ersten.
+ *
+ * @param string $ordner Verzeichnis ohne Schrägstrich am Ende.
+ * @param string $domain Textdomain.
+ * @param string $endung 'mo' oder 'json'.
+ * @return array<int, string> Locale-Kennungen.
+ */
+function dt_consent_sprachen_im_ordner( $ordner, $domain, $endung ) {
+	$endung = 'json' === $endung ? 'json' : 'mo';
+	// dirname() laesst keinen Trenner am Ende stehen - kein rtrim noetig.
+	$ordner = (string) $ordner;
+
+	if ( '' === $ordner ) {
+		return array();
+	}
+
+	$sprachen = array();
+
+	foreach ( (array) glob( $ordner . '/' . $domain . '-*.' . $endung ) as $pfad ) {
+		$locale = dt_consent_locale_aus_dateiname( $pfad, $domain );
+
+		if ( '' !== $locale && ! in_array( $locale, $sprachen, true ) ) {
+			$sprachen[] = $locale;
+		}
+	}
+
+	return $sprachen;
+}
+
+/**
+ * Die Sprachen, die im Paket wirklich liegen.
+ *
+ * Gelesen wird der eigene languages-Ordner, einmal je Aufruf zwischen-
+ * gespeichert. Es sind zwei Einträge; eine Option dafür anzulegen wäre mehr
+ * Verwaltung als Gewinn.
+ *
+ * @param string $endung 'mo' oder 'json'.
+ * @return array<int,string> Sprachen, z. B. array( 'de_DE' ).
+ */
+function dt_consent_mitgelieferte_sprachen( $endung = 'mo' ) {
+	static $gemerkt = array();
+
+	$endung = 'json' === $endung ? 'json' : 'mo';
+
+	if ( isset( $gemerkt[ $endung ] ) ) {
+		return $gemerkt[ $endung ];
+	}
+
+	$muster  = DT_CONSENT_PLUGIN_DIR . 'languages/dt-pm-consent-*.' . $endung;
+	$treffer = glob( $muster );
+	$sprachen = array();
+
+	if ( is_array( $treffer ) ) {
+		foreach ( $treffer as $pfad ) {
+			$locale = dt_consent_locale_aus_dateiname( $pfad, 'dt-pm-consent' );
+
+			if ( '' !== $locale && ! in_array( $locale, $sprachen, true ) ) {
+				$sprachen[] = $locale;
+			}
+		}
+	}
+
+	$gemerkt[ $endung ] = $sprachen;
+
+	return $sprachen;
+}
+
+/**
+ * Baut den Pfad auf dieselbe Datei unter einer anderen Sprache.
+ *
+ * Nur der Dateiname wird getauscht, das Verzeichnis bleibt - siehe die
+ * Begründung im Kopf dieser Datei.
+ *
+ * @param string $datei  Ursprünglicher Pfad.
+ * @param string $domain Textdomain.
+ * @param string $alt    Gesuchte Sprache.
+ * @param string $neu    Ersatzsprache.
+ * @return string Neuer Pfad.
+ */
+function dt_consent_sprachdatei_umschreiben( $datei, $domain, $alt, $neu ) {
+	$verzeichnis = dirname( (string) $datei );
+	$basis       = basename( (string) $datei );
+
+	$basis = $domain . '-' . $neu . substr( $basis, strlen( $domain . '-' . $alt ) );
+
+	return '.' === $verzeichnis ? $basis : $verzeichnis . '/' . $basis;
+}
+
+/**
+ * Der gemeinsame Kern beider Filter.
+ *
+ * @param string $datei  Pfad, den WordPress sucht.
+ * @param string $domain Textdomain.
+ * @param string $endung 'mo' oder 'json'.
+ * @return string Derselbe Pfad, oder der auf unsere Datei.
+ */
+function dt_consent_sprachdatei_ersetzen( $datei, $domain, $endung ) {
+	if ( 'dt-pm-consent' !== $domain ) {
+		return $datei;
+	}
+
+	$datei = (string) $datei;
+
+	// Was es gibt, wird genommen. Auch eine Datei, die der Betreiber selbst
+	// unter wp-content/languages/plugins/ hinterlegt hat.
+	if ( '' === $datei || file_exists( $datei ) ) {
+		return $datei;
+	}
+
+	$locale = dt_consent_locale_aus_dateiname( $datei, $domain );
+
+	if ( '' === $locale ) {
+		return $datei;
+	}
+
+	/*
+	 * ─────────────────────────────────────────────────────────────────────
+	 * GESUCHT WIRD IM ORDNER DER ANGEFRAGTEN DATEI - NICHT IM EIGENEN.
+	 *
+	 * Hier stand `dt_consent_mitgelieferte_sprachen()`, und die liest den
+	 * PLUGIN-EIGENEN Ordner. Bis 1.1.3 war das richtig: Dort lagen die
+	 * Kataloge.
+	 *
+	 * SEIT 1.1.4 LIEGT DORT NICHTS MEHR - das WordPress-Verzeichnis will
+	 * keine Kataloge im Paket. Die Liste war damit leer, und
+	 * `dt_consent_ersatzsprache()` gibt bei leerer Liste `null` zurueck.
+	 * Gemessen am 03.11.2026:
+	 *
+	 *     Ordner mit Katalogen (Pruefstand)   de_DE_formal -> de_DE
+	 *     Ordner nur mit der .pot (Paket)     de_DE_formal -> NULL
+	 *
+	 * WAS DAS BEIM BETREIBER BEDEUTET: "Deutsch (Sie)", de_AT und de_CH
+	 * werden ENGLISCH - auch dann, wenn das Verzeichnis ein deutsches
+	 * Sprachpaket liefert. Das ist ein Rueckfall in genau den Fehler, fuer
+	 * den dieser Filter gebaut wurde (28.09.2026), und unsere Uebersetzung
+	 * ist durchgehend in der Sie-Form geschrieben - sie traefe also gerade
+	 * den, fuer den sie gemacht ist.
+	 *
+	 * Gemeldet hat es die Modelldurchsicht zur Kauffassung. Mein eigener
+	 * Prueffall dazu war gruen - weil im Pruefstand die Kataloge noch im
+	 * Ordner liegen. Sie sind nur aus dem PAKET ausgeschlossen, nicht aus
+	 * dem Repository.
+	 *
+	 * DER ORDNER DER ANGEFRAGTEN DATEI IST DIE RICHTIGE FRAGE, und zwar
+	 * nicht als Notbehelf: `dt_consent_sprachdatei_umschreiben()` schreibt
+	 * den Pfad an derselben Stelle um und prueft danach `file_exists`. Die
+	 * Entsprechung muss also IM SELBEN Ordner liegen - was woanders liegt,
+	 * hilft hier nicht.
+	 *
+	 * Damit greift der Filter in allen drei Faellen, ohne sie zu kennen:
+	 *
+	 *   WP_LANG_DIR/plugins/     das Sprachpaket des Verzeichnisses
+	 *   languages/               ein von Hand hinterlegter Katalog
+	 *   languages-frei/          die Kataloge, die die Kauffassung mitbringt
+	 * ─────────────────────────────────────────────────────────────────────
+	 */
+	/*
+	 * ZWEI ORDNER, UND DER ZWEITE IST DER, DEN DAS VERZEICHNIS BELIEFERT.
+	 *
+	 * Gefragt wird nach einem Pfad, und der liegt bei einer Installation aus
+	 * dem Verzeichnis in unserem EIGENEN Ordner - dort steht seit 1.1.4 nur
+	 * die .pot. Der Katalog liegt in WP_LANG_DIR/plugins/.
+	 *
+	 * Beides gehoert also durchprobiert, in dieser Reihenfolge: Was neben der
+	 * gefragten Datei liegt, hat Vorrang (so hinterlegt es ein Betreiber von
+	 * Hand, und das soll gewinnen), danach der Ordner der Sprachpakete.
+	 *
+	 * Der zurueckgegebene Pfad darf in einem ANDEREN Ordner liegen als der
+	 * gefragte - `load_textdomain()` nimmt jeden Pfad.
+	 */
+	$ordner = array( dirname( $datei ) );
+
+	if ( defined( 'WP_LANG_DIR' ) ) {
+		$ordner[] = WP_LANG_DIR . '/plugins';
+	}
+
+	foreach ( $ordner as $ort ) {
+		$ersatz = dt_consent_ersatzsprache(
+			$locale,
+			dt_consent_sprachen_im_ordner( $ort, $domain, $endung )
+		);
+
+		if ( null === $ersatz ) {
+			continue;
+		}
+
+		$kandidat = dt_consent_sprachdatei_umschreiben(
+			$ort . '/' . basename( $datei ),
+			$domain,
+			$locale,
+			$ersatz
+		);
+
+		if ( file_exists( $kandidat ) ) {
+			return $kandidat;
+		}
+	}
+
+	return $datei;
+}
+
+/**
+ * Die .mo des Plugins.
+ *
+ * @param string $mofile Pfad.
+ * @param string $domain Textdomain.
+ * @return string
+ */
+function dt_consent_textdomain_mofile( $mofile, $domain ) {
+	return dt_consent_sprachdatei_ersetzen( $mofile, $domain, 'mo' );
+}
+
+add_filter( 'load_textdomain_mofile', 'dt_consent_textdomain_mofile', 10, 2 );
+
+/**
+ * Die .json für die Skripte des Blockeditors.
+ *
+ * @param string|false $datei  Pfad oder false.
+ * @param string       $handle Skript-Kennung.
+ * @param string       $domain Textdomain.
+ * @return string|false
+ */
+function dt_consent_script_translation_file( $datei, $handle, $domain ) {
+	unset( $handle );
+
+	if ( ! is_string( $datei ) ) {
+		return $datei;
+	}
+
+	return dt_consent_sprachdatei_ersetzen( $datei, $domain, 'json' );
+}
+
+add_filter( 'load_script_translation_file', 'dt_consent_script_translation_file', 10, 3 );
+
+/**
+ * Sagt WordPress, wo unsere Übersetzungen liegen.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * DER AUFRUF WAR AM 02.11.2026 WEG UND IST AM 03.11.2026 ZURUECK
+ *
+ * Ich hatte ihn entfernt, mit der Begruendung: Die freie Fassung liefert keine
+ * Kataloge mehr mit, also gibt es nichts anzumelden. Die Begruendung war
+ * richtig und die Folgerung falsch.
+ *
+ * GEMESSEN am 03.11.2026 im Zwilling, mit Katalogen NUR im Sprachpaket-Ordner
+ * und der Website auf "Deutsch (Sie)":
+ *
+ *     de_DE_formal | Reject all     <- englisch
+ *
+ * DIE URSACHE, und sie liegt tiefer als der fehlende Katalog:
+ *
+ * Unser Filter auf `load_textdomain_mofile` kann nur wirken, wenn WordPress
+ * ueberhaupt nach einem Pfad FRAGT. Das tut es nur, wenn
+ * `WP_Textdomain_Registry::get()` einen Pfad zurueckgibt - und fuer
+ * `de_DE_formal` findet der Kern keine Datei. Dann greift sein letzter
+ * Zweig:
+ *
+ *     // If no path is found for the given locale and a custom path has been
+ *     // set using load_plugin_textdomain/load_theme_textdomain, use that one.
+ *
+ * GENAU DIESER ZWEIG hat den Pfad geliefert, und erst dadurch ist unser
+ * Filter gefragt worden. Ohne den Aufruf gibt es keinen angemeldeten Pfad,
+ * `get()` gibt `false` zurueck, und der Filter laeuft nie.
+ *
+ * Der Aufruf ist also nicht "die Anmeldung unserer Kataloge" - er ist die
+ * Eintrittskarte fuer die Ersatzsprache. Das stand nirgends, und ich habe es
+ * beim Entfernen nicht gesehen.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * UND DAS PRUEFTEAM ERLAUBT IHN AUSDRUECKLICH
+ *
+ * Aus der Rueckmeldung vom 02.11.2026, Abschnitt zu
+ * `load_plugin_textdomain()`:
+ *
+ *     "If you still support older WordPress versions you'll need to keep it,
+ *      but please make sure to have the function call in a hook such as init
+ *      to avoid issues for loading them too early."
+ *
+ * Wir sagen `Requires at least: 6.2`, und der Aufruf haengt auf `init` mit
+ * Prioritaet 0. Die Warnung von Plugin Check bleibt damit stehen - als
+ * Warnung, nicht als Fehler, und mit der Erlaubnis des Pruefteams im Rücken.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * AUF "init" UND NICHT FRÜHER
+ *
+ * Seit 6.7 meldet WordPress eine zu früh geladene Textdomain als Fehler.
+ * "init" ist der früheste erlaubte Zeitpunkt, und die Prioritaet 0 laesst ihn
+ * vor allem anderen laufen, was sich auf "init" einhaengt - der Aufraeumer
+ * `dt_consent_maybe_upgrade()` haengt auf 20 und vergleicht gegen uebersetzte
+ * Vorgaben.
+ *
+ * DER PFAD WIRD BERECHNET, NICHT GESCHRIEBEN. `plugin_basename()` liefert den
+ * Ordner so, wie er auf DIESER Installation heisst.
+ *
+ * @return void
+ */
+function dt_consent_textdomain_laden() {
+	load_plugin_textdomain(
+		'dt-pm-consent',
+		false,
+		dirname( plugin_basename( DT_CONSENT_PLUGIN_DIR . 'dt-consent.php' ) ) . '/languages'
+	);
+}
+
+add_action( 'init', 'dt_consent_textdomain_laden', 0 );

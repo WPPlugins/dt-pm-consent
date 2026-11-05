@@ -1,0 +1,2703 @@
+# Copyright (C) 2026 DT PM GmbH
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DT-PM Consent 1.1.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dt-consent\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dt-pm-consent\n"
+
+#. Plugin Name of the plugin
+#: dt-consent.php
+#: admin/settings-page.php:592
+msgid "DT-PM Consent"
+msgstr ""
+
+#. Description of the plugin
+#: dt-consent.php
+msgid "GDPR and ePrivacy consent management for cookies and third-party services. Blocks scripts that require consent before they are executed."
+msgstr ""
+
+#. Author of the plugin
+#: dt-consent.php
+msgid "DT PM GmbH"
+msgstr ""
+
+#: admin/archive-export.php:103
+#: admin/settings-page.php:2193
+msgid "Version"
+msgstr ""
+
+#: admin/archive-export.php:104
+msgid "Timestamp (UTC)"
+msgstr ""
+
+#: admin/archive-export.php:105
+#: admin/settings-page.php:2195
+msgid "Reason"
+msgstr ""
+
+#: admin/archive-export.php:106
+msgid "Configuration hash"
+msgstr ""
+
+#: admin/archive-export.php:107
+msgid "Categories"
+msgstr ""
+
+#: admin/archive-export.php:108
+msgid "Service"
+msgstr ""
+
+#: admin/archive-export.php:109
+msgid "Service category"
+msgstr ""
+
+#: admin/archive-export.php:110
+#: admin/settings-page.php:1161
+#: admin/settings-page.php:1856
+#: frontend/policy.php:288
+msgid "Provider"
+msgstr ""
+
+#: admin/archive-export.php:111
+#: admin/settings-page.php:1162
+#: admin/settings-page.php:1871
+#: frontend/banner.php:655
+msgid "Purpose"
+msgstr ""
+
+#: admin/archive-export.php:112
+#: admin/settings-page.php:1878
+#: frontend/banner.php:670
+msgid "Data transfer"
+msgstr ""
+
+#: admin/archive-export.php:113
+#: admin/settings-page.php:1163
+#: admin/settings-page.php:1863
+#: frontend/banner.php:677
+msgid "Storage period"
+msgstr ""
+
+#: admin/archive-export.php:114
+msgid "Third country"
+msgstr ""
+
+#: admin/archive-export.php:115
+msgid "Destination country"
+msgstr ""
+
+#: admin/archive-export.php:116
+#: admin/settings-page.php:1986
+#: frontend/banner.php:739
+msgid "Safeguard for the transfer"
+msgstr ""
+
+#: admin/archive-export.php:117
+#: admin/guided-setup.php:832
+#: admin/guided-setup.php:996
+#: admin/scan-page.php:267
+#: admin/setup-page.php:1816
+#: frontend/banner.php:751
+msgid "Cookies"
+msgstr ""
+
+#: admin/archive-export.php:118
+msgid "Script handles"
+msgstr ""
+
+#: admin/archive-export.php:119
+msgid "Iframe hosts"
+msgstr ""
+
+#: admin/archive-export.php:120
+msgid "Script hosts"
+msgstr ""
+
+#: admin/archive-export.php:121
+msgid "Inline script hash"
+msgstr ""
+
+#: admin/archive-export.php:122
+msgid "Banner heading"
+msgstr ""
+
+#: admin/archive-export.php:123
+msgid "Banner text"
+msgstr ""
+
+#: admin/archive-export.php:124
+msgid "Language of the entry"
+msgstr ""
+
+#: admin/archive-export.php:125
+msgid "Plugin version"
+msgstr ""
+
+#: admin/archive-export.php:179
+#: frontend/banner.php:718
+msgctxt "table cell: transfer to a third country"
+msgid "yes"
+msgstr ""
+
+#: admin/archive-export.php:180
+msgctxt "table cell: transfer to a third country"
+msgid "no"
+msgstr ""
+
+#: admin/archive-export.php:451
+#: admin/guided-setup.php:357
+#: admin/guided-setup.php:385
+#: admin/scan-page.php:32
+#: admin/scan-page.php:66
+#: admin/settings-page.php:76
+#: admin/settings-page.php:226
+#: admin/settings-page.php:472
+#: admin/setup-page.php:42
+#: admin/setup-page.php:331
+#: admin/setup-page.php:365
+#: admin/setup-page.php:637
+#: admin/setup-page.php:673
+#: admin/setup-page.php:720
+#: admin/setup-page.php:748
+msgid "Insufficient permissions."
+msgstr ""
+
+#: admin/guided-setup.php:145
+msgid "What is running on my site?"
+msgstr ""
+
+#: admin/guided-setup.php:146
+msgid "Findings"
+msgstr ""
+
+#: admin/guided-setup.php:150
+msgid "What is each of them?"
+msgstr ""
+
+#: admin/guided-setup.php:151
+#: admin/setup-page.php:914
+msgid "Assign"
+msgstr ""
+
+#: admin/guided-setup.php:155
+msgid "What does the banner say?"
+msgstr ""
+
+#: admin/guided-setup.php:156
+#: admin/tabs.php:89
+msgid "Banner"
+msgstr ""
+
+#: admin/guided-setup.php:160
+msgid "Is it right?"
+msgstr ""
+
+#: admin/guided-setup.php:161
+msgid "Check"
+msgstr ""
+
+#: admin/guided-setup.php:499
+#: admin/setup-page.php:2666
+msgid "Nothing was adopted."
+msgstr ""
+
+#: admin/guided-setup.php:500
+#: admin/setup-page.php:2667
+msgid "No entry was ticked. Tick the box in the first column - filling in the name is not enough."
+msgstr ""
+
+#. translators: 1: Anzahl neu angelegter Dienste, 2: Anzahl ergaenzter Dienste.
+#: admin/guided-setup.php:513
+#, php-format
+msgid "%1$d service(s) added, %2$d extended."
+msgstr ""
+
+#. translators: %d: Anzahl zugeordneter Cookies.
+#: admin/guided-setup.php:530
+#, php-format
+msgid "%d cookie(s) assigned."
+msgstr ""
+
+#: admin/guided-setup.php:542
+msgid "Saved."
+msgstr ""
+
+#: admin/guided-setup.php:565
+msgid "&laquo; Back"
+msgstr ""
+
+#: admin/guided-setup.php:571
+msgid "Next &raquo;"
+msgstr ""
+
+#: admin/guided-setup.php:576
+msgid "Continue later"
+msgstr ""
+
+#: admin/guided-setup.php:581
+msgid "Nothing is lost when you leave. Every step saves as the tabs do."
+msgstr ""
+
+#: admin/guided-setup.php:623
+#: admin/guided-setup.php:681
+msgid "Your home page"
+msgstr ""
+
+#: admin/guided-setup.php:629
+msgid "One product"
+msgstr ""
+
+#: admin/guided-setup.php:630
+msgid "and put it in the cart"
+msgstr ""
+
+#: admin/guided-setup.php:635
+msgid "The cart"
+msgstr ""
+
+#: admin/guided-setup.php:641
+msgid "The checkout"
+msgstr ""
+
+#: admin/guided-setup.php:646
+msgid "payment services turn up here - some of them only if the cart came first"
+msgstr ""
+
+#: admin/guided-setup.php:687
+msgid "A page with an embedded video or map"
+msgstr ""
+
+#: admin/guided-setup.php:688
+msgid "if you have one"
+msgstr ""
+
+#: admin/guided-setup.php:693
+msgid "A page with a form"
+msgstr ""
+
+#: admin/guided-setup.php:694
+msgid "contact, booking, newsletter"
+msgstr ""
+
+#: admin/guided-setup.php:720
+msgid "DT-PM Consent notes what your pages load while you look at them yourself - so walk through your shop once, in this order:"
+msgstr ""
+
+#: admin/guided-setup.php:722
+msgid "DT-PM Consent notes what your pages load while you look at them yourself - so walk through your website once:"
+msgstr ""
+
+#: admin/guided-setup.php:761
+msgid "Open the website"
+msgstr ""
+
+#: admin/guided-setup.php:764
+msgid "Opens in a new tab. Come back here afterwards and reload."
+msgstr ""
+
+#: admin/guided-setup.php:769
+msgid "What has turned up so far"
+msgstr ""
+
+#: admin/guided-setup.php:785
+msgid "The scan has never run."
+msgstr ""
+
+#: admin/guided-setup.php:786
+msgid "Read along while you browse. Not yet compared with what the banner declares."
+msgstr ""
+
+#: admin/guided-setup.php:787
+msgid "Run the scan"
+msgstr ""
+
+#. translators: %s: Zeitpunkt des letzten Prueflaufs.
+#: admin/guided-setup.php:794
+#, php-format
+msgid "Last scan: %s."
+msgstr ""
+
+#: admin/guided-setup.php:802
+msgid "Nothing yet. The list fills up as soon as you have opened a page of your website."
+msgstr ""
+
+#. translators: 1: Funde, die eine Entscheidung brauchen, 2: Funde ohne Entscheidungsbedarf.
+#: admin/guided-setup.php:820
+#, php-format
+msgid "%1$d finding(s) need a decision in the next step, %2$d need none - they come from your own server."
+msgstr ""
+
+#: admin/guided-setup.php:854
+msgid "A cookie is missing from the list"
+msgstr ""
+
+#: admin/guided-setup.php:856
+msgid "Scripts are noted automatically. Cookies set only in the browser need the collector, which is off until you switch it on."
+msgstr ""
+
+#: admin/guided-setup.php:895
+#: admin/setup-page.php:1996
+msgid "Found"
+msgstr ""
+
+#: admin/guided-setup.php:896
+#: admin/setup-page.php:1997
+msgid "Origin"
+msgstr ""
+
+#: admin/guided-setup.php:897
+msgid "Recognised as"
+msgstr ""
+
+#: admin/guided-setup.php:912
+#: admin/setup-page.php:2279
+msgid "Identifier"
+msgstr ""
+
+#: admin/guided-setup.php:913
+#: admin/setup-page.php:2280
+msgid "Address"
+msgstr ""
+
+#: admin/guided-setup.php:923
+msgid "Not recognised - you give it a name in the next step."
+msgstr ""
+
+#: admin/guided-setup.php:968
+msgid "Every finding is assigned. Nothing to do here."
+msgstr ""
+
+#: admin/guided-setup.php:975
+msgid "Tick what you want to adopt. Where we recognise the service, the details are filled in. Where we do not, give it a name and a category."
+msgstr ""
+
+#: admin/guided-setup.php:980
+#: admin/setup-page.php:1798
+msgid "Every adoption changes the scope of the consent: consents so far become invalid and the banner appears again. Settle everything in one go."
+msgstr ""
+
+#: admin/guided-setup.php:985
+#: admin/scan-page.php:265
+#: admin/setup-page.php:1803
+msgid "Scripts"
+msgstr ""
+
+#: admin/guided-setup.php:991
+#: admin/setup-page.php:947
+#: admin/setup-page.php:1811
+msgid "Adopt selected"
+msgstr ""
+
+#: admin/guided-setup.php:1002
+msgid "Assign selected"
+msgstr ""
+
+#: admin/guided-setup.php:1033
+msgid "This is what your visitors read. \"Accept all\" and \"Reject all\" cannot be edited - they have to be equivalent."
+msgstr ""
+
+#: admin/guided-setup.php:1047
+#: admin/settings-page.php:781
+msgid "Save banner"
+msgstr ""
+
+#: admin/guided-setup.php:1093
+msgid "Privacy policy and legal notice are linked and published."
+msgstr ""
+
+#: admin/guided-setup.php:1100
+#: admin/settings-page.php:1117
+msgid "Missing legal references"
+msgstr ""
+
+#: admin/guided-setup.php:1102
+msgid "Both pages have to stay reachable while the banner is shown. The plugin can create and link them - it cannot write them."
+msgstr ""
+
+#: admin/guided-setup.php:1112
+msgid "Linked and published."
+msgstr ""
+
+#: admin/guided-setup.php:1114
+msgid "The page exists and is linked, but it is still a draft - a visitor gets an error page. Write it and publish it."
+msgstr ""
+
+#: admin/guided-setup.php:1116
+msgid "No page and no address."
+msgstr ""
+
+#: admin/guided-setup.php:1127
+msgid "Create page and link it"
+msgstr ""
+
+#: admin/guided-setup.php:1132
+msgid "To the pages"
+msgstr ""
+
+#: admin/guided-setup.php:1142
+msgid "A page created here stays a draft on purpose: an empty published privacy policy looks like a duty fulfilled. The last step keeps naming it."
+msgstr ""
+
+#. translators: 1: Namen der Dienste, durch Komma getrennt. 2: Anzahl der uebrigen.
+#: admin/guided-setup.php:1245
+#, php-format
+msgid "Affected: %1$s and %2$d more."
+msgid_plural "Affected: %1$s and %2$d more."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Namen der Dienste, durch Komma getrennt.
+#: admin/guided-setup.php:1258
+#, php-format
+msgid "Affected: %s."
+msgstr ""
+
+#. translators: %d: Anzahl nicht zugeordneter Funde.
+#: admin/guided-setup.php:1509
+#, php-format
+msgid "%d finding is not assigned to any service. The banner does not mention it, and blocking does not hold it back."
+msgid_plural "%d findings are not assigned to any service. The banner does not mention them, and blocking does not hold them back."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl nicht zugeordneter Cookies.
+#: admin/guided-setup.php:1521
+#, php-format
+msgid "%d cookie is set on your site without belonging to a declared service."
+msgid_plural "%d cookies are set on your site without belonging to a declared service."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/guided-setup.php:1531
+msgid "The banner has no link to the privacy policy."
+msgstr ""
+
+#: admin/guided-setup.php:1534
+msgid "The banner has no link to the legal notice."
+msgstr ""
+
+#: admin/guided-setup.php:1537
+msgid "The privacy policy is linked but still a draft - a visitor gets an error page."
+msgstr ""
+
+#: admin/guided-setup.php:1540
+msgid "The legal notice is linked but still a draft - a visitor gets an error page."
+msgstr ""
+
+#. translators: %d: Anzahl unvollstaendiger Dienste.
+#: admin/guided-setup.php:1545
+#, php-format
+msgid "%d service is missing a mandatory detail - provider, purpose or storage period."
+msgid_plural "%d services are missing a mandatory detail - provider, purpose or storage period."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl der Dienste ohne gueltige Kategorie.
+#: admin/guided-setup.php:1557
+#, php-format
+msgid "%d service has no category, or one that no longer exists. It is held back, but the banner offers no switch for it - your visitors can never release it."
+msgid_plural "%d services have no category, or one that no longer exists. They are held back, but the banner offers no switch for them - your visitors can never release them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl mangelhafter Dienste.
+#: admin/guided-setup.php:1569
+#, php-format
+msgid "%d service has a defect the banner cannot make up for - no category, or nothing this plugin can hold back."
+msgid_plural "%d services have a defect the banner cannot make up for - no category, or nothing this plugin can hold back."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl der Dienste.
+#: admin/guided-setup.php:1581
+#, php-format
+msgid "%d service runs under \"Necessary\", although its template deliberately leaves the category open. Necessary is the only category that runs without consent - check that it is right here."
+msgid_plural "%d services run under \"Necessary\", although their templates deliberately leave the category open. Necessary is the only category that runs without consent - check that it is right here."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/guided-setup.php:1591
+msgid "Not a single service is declared. The banner would ask for consent to nothing."
+msgstr ""
+
+#: admin/guided-setup.php:1594
+msgid "The scan has never run. The list above is not empty - it is unknown."
+msgstr ""
+
+#: admin/guided-setup.php:1721
+msgid "The banner is live from the moment the plugin is active. This step says what is still missing."
+msgstr ""
+
+#: admin/guided-setup.php:1727
+msgid "Nothing open: every finding assigned, every service complete, both legal links set."
+msgstr ""
+
+#: admin/guided-setup.php:1732
+msgid "Still open"
+msgstr ""
+
+#: admin/guided-setup.php:1738
+msgid "Settle this"
+msgstr ""
+
+#: admin/guided-setup.php:1744
+msgid "You can finish anyway - the list stays under Overview, and you can come back here."
+msgstr ""
+
+#: admin/guided-setup.php:1749
+msgid "See it"
+msgstr ""
+
+#: admin/guided-setup.php:1752
+msgid "Open the website in a new tab"
+msgstr ""
+
+#: admin/guided-setup.php:1756
+msgid "If you have already decided on this site, the banner will not show again. Use a private window."
+msgstr ""
+
+#: admin/guided-setup.php:1777
+msgid "Close the setup without a service"
+msgstr ""
+
+#: admin/guided-setup.php:1778
+msgid "Finish setup"
+msgstr ""
+
+#: admin/guided-setup.php:1788
+msgid "Closing changes no setting and invalidates no consent. With no service declared, the banner asks for consent to nothing."
+msgstr ""
+
+#: admin/guided-setup.php:1790
+msgid "Finishing changes no setting and invalidates no consent."
+msgstr ""
+
+#: admin/guided-setup.php:1832
+#: admin/guided-setup.php:1940
+msgid "Guided setup"
+msgstr ""
+
+#: admin/guided-setup.php:1834
+msgid "Four steps from the findings on your site to a banner that names them. You can stop and pick up later."
+msgstr ""
+
+#. translators: %d: Schrittzahl.
+#: admin/guided-setup.php:1842
+#, php-format
+msgid "Continue at step %d"
+msgstr ""
+
+#: admin/guided-setup.php:1846
+msgid "Start the guided setup"
+msgstr ""
+
+#: admin/overview-page.php:147
+msgid "No service has been registered yet. As long as the list is empty, the plugin blocks nothing."
+msgstr ""
+
+#: admin/overview-page.php:148
+#: admin/overview-page.php:211
+msgid "Go to setup"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/overview-page.php:158
+#, php-format
+msgid "Mandatory details are missing for %d service. The banner then leaves that spot empty."
+msgid_plural "Mandatory details are missing for %d services. The banner then leaves those spots empty."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/overview-page.php:166
+#: admin/overview-page.php:184
+msgid "Go to services"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/overview-page.php:176
+#, php-format
+msgid "%d service cannot be withdrawn or holds nothing back."
+msgid_plural "%d services cannot be withdrawn or hold nothing back."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/overview-page.php:192
+msgid "The banner is missing the link to the privacy policy or the legal notice."
+msgstr ""
+
+#: admin/overview-page.php:193
+msgid "Go to banner"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/overview-page.php:203
+#, php-format
+msgid "%d finding is not assigned to any service."
+msgid_plural "%d findings are not assigned to any service."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl der Hosts, die das Blockieren nicht erreicht.
+#: admin/overview-page.php:241
+#, php-format
+msgid "%d third party is loaded in a way that blocking cannot hold back."
+msgid_plural "%d third parties are loaded in a way that blocking cannot hold back."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/overview-page.php:249
+#: admin/overview-page.php:260
+msgid "Go to scan"
+msgstr ""
+
+#: admin/overview-page.php:258
+msgid "The setup has never been scanned."
+msgstr ""
+
+#: admin/overview-page.php:259
+msgid "The last scan was more than 30 days ago."
+msgstr ""
+
+#: admin/overview-page.php:281
+msgid "Status of your setup"
+msgstr ""
+
+#: admin/overview-page.php:286
+msgid "Registered services"
+msgstr ""
+
+#: admin/overview-page.php:289
+msgid "Whatever is not listed here is not blocked."
+msgstr ""
+
+#: admin/overview-page.php:290
+msgid "These services appear in the banner and are held back until consent is given."
+msgstr ""
+
+#: admin/overview-page.php:294
+msgid "Completeness"
+msgstr ""
+
+#: admin/overview-page.php:296
+msgid "complete"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/overview-page.php:299
+#, php-format
+msgid "%d incomplete"
+msgstr ""
+
+#: admin/overview-page.php:302
+msgid "What is checked is whether provider, purpose and storage period are filled in - not whether they are correct."
+msgstr ""
+
+#: admin/overview-page.php:306
+msgid "Collector"
+msgstr ""
+
+#: admin/overview-page.php:307
+msgid "running"
+msgstr ""
+
+#: admin/overview-page.php:307
+msgid "off"
+msgstr ""
+
+#: admin/overview-page.php:308
+msgid "It only loads while you are logged in. Your customers notice nothing of it."
+msgstr ""
+
+#: admin/overview-page.php:312
+msgid "Last scan"
+msgstr ""
+
+#: admin/overview-page.php:314
+msgid "never"
+msgstr ""
+
+#: admin/overview-page.php:316
+msgid "Compares what your website loads today with the state back then."
+msgstr ""
+
+#: admin/overview-page.php:321
+msgid "What remains to be done"
+msgstr ""
+
+#: admin/overview-page.php:325
+msgid "The plugin is not aware of any open items."
+msgstr ""
+
+#: admin/overview-page.php:327
+msgid "Not a confirmation of lawfulness: checked is whether the details are complete, not whether they are accurate. No plugin can assess that for you."
+msgstr ""
+
+#. translators: %d: Konfigurationsversion.
+#: admin/overview-page.php:347
+#, php-format
+msgid "Configuration version: %d. It increases when you change services or the consent text - consents so far become invalid."
+msgstr ""
+
+#: admin/scan-page.php:147
+msgid "Your setup has never been scanned. A scan compares what your website loads today with what is in your service list."
+msgstr ""
+
+#. translators: %s: Datum der letzten Prüfung.
+#: admin/scan-page.php:152
+#, php-format
+msgid "Your setup was last scanned on %s. Since then a plugin update may have brought along a new third-party service."
+msgstr ""
+
+#: admin/scan-page.php:160
+msgid "Scan now"
+msgstr ""
+
+#: admin/scan-page.php:167
+msgid "Remind me later"
+msgstr ""
+
+#: admin/scan-page.php:188
+#: admin/tabs.php:81
+msgid "Scan"
+msgstr ""
+
+#: admin/scan-page.php:191
+msgid "Compares what your website loads with your service list and with the last scan. It changes nothing."
+msgstr ""
+
+#: admin/scan-page.php:196
+msgid "For the scan to see anything, it has to be given something to see."
+msgstr ""
+
+#: admin/scan-page.php:197
+msgid "Visit your shop first while logged in - home page, product, cart, checkout. Payment services often appear only at the checkout."
+msgstr ""
+
+#: admin/scan-page.php:204
+msgid "Run scan now"
+msgstr ""
+
+#: admin/scan-page.php:209
+msgid "No scan report is available yet."
+msgstr ""
+
+#: admin/scan-page.php:218
+msgid "The scan has completed. The report is below."
+msgstr ""
+
+#. translators: %s: Datum.
+#: admin/scan-page.php:226
+#, php-format
+msgid "Report of %s"
+msgstr ""
+
+#: admin/scan-page.php:246
+msgid "That was the first scan. It recorded today's state; comparison starts with the next one. Whatever is already open is listed further down."
+msgstr ""
+
+#: admin/scan-page.php:258
+msgid "Nothing has changed since the last scan."
+msgstr ""
+
+#: admin/scan-page.php:266
+msgid "External servers"
+msgstr ""
+
+#: admin/scan-page.php:272
+msgid "New since the last scan"
+msgstr ""
+
+#: admin/scan-page.php:274
+msgid "This is the part that needs a decision. Check in the setup assistant whether a service has to be created for it."
+msgstr ""
+
+#: admin/scan-page.php:282
+msgid "Not seen this time"
+msgstr ""
+
+#: admin/scan-page.php:284
+msgid "That does not mean it is gone."
+msgstr ""
+
+#: admin/scan-page.php:285
+msgid "It did not appear this time - perhaps you did not visit the checkout. The plugin deletes nothing by itself."
+msgstr ""
+
+#: admin/scan-page.php:426
+msgid "Extension no longer installed"
+msgstr ""
+
+#: admin/scan-page.php:428
+msgid "The origin search had determined a location for these cookies. The extension they were found in no longer exists on your installation."
+msgstr ""
+
+#: admin/scan-page.php:433
+#: admin/setup-page.php:1171
+#: admin/setup-page.php:1575
+msgid "Cookie"
+msgstr ""
+
+#: admin/scan-page.php:434
+msgid "Was in"
+msgstr ""
+
+#: admin/scan-page.php:447
+msgid "A service registered for it probably blocks something that no longer loads. The plugin removes nothing by itself."
+msgstr ""
+
+#: admin/scan-page.php:448
+msgid "Check first whether the cookie still appears:"
+msgstr ""
+
+#: admin/scan-page.php:449
+msgid "The collection is only added to, so an old finding stays. Empty it above and visit your shop again."
+msgstr ""
+
+#: admin/scan-page.php:466
+msgid "Open - regardless of whether anything has changed"
+msgstr ""
+
+#: admin/scan-page.php:469
+msgid "Everything that was found is assigned to a service."
+msgstr ""
+
+#: admin/scan-page.php:481
+msgid "Scripts without a service"
+msgstr ""
+
+#: admin/scan-page.php:485
+msgid "External servers without a service"
+msgstr ""
+
+#: admin/scan-page.php:489
+msgid "External servers the plugin cannot hold back"
+msgstr ""
+
+#: admin/scan-page.php:493
+msgid "Cookies that no service explains"
+msgstr ""
+
+#: admin/scan-page.php:497
+msgid "Services without a valid category - held back, never releasable"
+msgstr ""
+
+#: admin/scan-page.php:505
+msgid "Edit in the setup assistant"
+msgstr ""
+
+#. translators: %s: Liste von Dienstnamen.
+#: admin/settings-page.php:520
+#, php-format
+msgid "This name occurs more than once, in different categories: %s. The same service would be treated differently depending on the entry. Decide which category applies and delete the other rows."
+msgstr ""
+
+#. translators: %d: Anzahl der doppelten Dienste.
+#: admin/settings-page.php:551
+#, php-format
+msgid "%d service is listed twice - same identifier, same name. It therefore appears twice in the banner."
+msgid_plural "%d services are listed twice - same identifier, same name. They therefore appear more than once in the banner."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/settings-page.php:557
+msgid "Your wording is kept; script handles and cookie names are combined. Only entries sharing an identifier and a name are merged."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/settings-page.php:566
+#, php-format
+msgid "Merge %d duplicate entry"
+msgid_plural "Merge %d duplicate entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/settings-page.php:706
+#: admin/settings-page.php:2196
+#: admin/tabs.php:85
+msgid "Services"
+msgstr ""
+
+#: admin/settings-page.php:708
+msgid "Every service that sets cookies or sends data to third parties belongs here. What is not listed here is not blocked. The \"Scan\" tab finds candidates for you."
+msgstr ""
+
+#: admin/settings-page.php:732
+msgid "Add service"
+msgstr ""
+
+#: admin/settings-page.php:736
+msgid "Save services"
+msgstr ""
+
+#: admin/settings-page.php:751
+msgid "Banner texts"
+msgstr ""
+
+#: admin/settings-page.php:765
+msgid "How long the decision is stored"
+msgstr ""
+
+#: admin/settings-page.php:768
+msgid "days"
+msgstr ""
+
+#: admin/settings-page.php:773
+msgid "How long the browser keeps the decision. A change to your services asks visitors again regardless of this value."
+msgstr ""
+
+#: admin/settings-page.php:810
+msgid "Validity on subdomains"
+msgstr ""
+
+#. translators: %s: von WordPress gesetzte Cookie-Domain.
+#: admin/settings-page.php:817
+#, php-format
+msgid "WordPress already sets a cookie domain here (%s), so the consent applies on all subdomains anyway. An entry below takes precedence but is rarely needed."
+msgstr ""
+
+#: admin/settings-page.php:826
+msgid "Share consent"
+msgstr ""
+
+#: admin/settings-page.php:831
+msgid "A consent given on this website should also apply on subdomains"
+msgstr ""
+
+#: admin/settings-page.php:835
+msgid "Domain:"
+msgstr ""
+
+#. translators: 1: Vorschlagswert, 2: Hostname dieser Website.
+#: admin/settings-page.php:844
+#, php-format
+msgid "%1$s is a suggestion - please check it. Only %2$s or a domain above it is permitted. On a subdomain that is not yours, leave this off."
+msgstr ""
+
+#: admin/settings-page.php:851
+msgid "If the browser rejects the domain, the decision is stored for this host only. A wrong entry costs the shared consent, never the consent itself."
+msgstr ""
+
+#: admin/settings-page.php:854
+msgid "Please leave this off for shared domains."
+msgstr ""
+
+#: admin/settings-page.php:855
+msgid "If your website itself runs under a provider's subdomain (yourname.provider.com, for instance), you share the parent domain with websites that are not yours. Anyone who can set cookies there can also write a consent cookie for your site. The plugin recognises cookies from other installations and rejects them, but that is no protection against deliberate forgery - the check value is in the source of every page."
+msgstr ""
+
+#: admin/settings-page.php:868
+msgid "Configuration archive"
+msgstr ""
+
+#: admin/settings-page.php:870
+msgid "Which services, purposes and texts applied at which time - the record for a supervisory authority. Nothing about individual visitors is stored."
+msgstr ""
+
+#: admin/settings-page.php:873
+msgid "Deleting the plugin deletes this archive with it."
+msgstr ""
+
+#: admin/settings-page.php:874
+msgid "Back it up beforehand if you still need it for an ongoing or expected review."
+msgstr ""
+
+#: admin/settings-page.php:879
+msgid "Download archive as CSV"
+msgstr ""
+
+#: admin/settings-page.php:881
+msgid "One row per service and configuration state. It records what was configured when."
+msgstr ""
+
+#. translators: %s: Hostname dieser Website.
+#: admin/settings-page.php:898
+#, php-format
+msgid "Not saved: your website runs on %s, and a cookie can only be set for this host or a domain above it. The browser would discard anything else."
+msgstr ""
+
+#: admin/settings-page.php:918
+msgid "Saved. The configuration has changed in substance - all consents given so far are therefore invalid, and the banner appears again for every visitor."
+msgstr ""
+
+#: admin/settings-page.php:926
+msgid "Saved. The scope of the consent has not changed; existing consents remain valid."
+msgstr ""
+
+#: admin/settings-page.php:967
+msgid "Privacy Policy"
+msgstr ""
+
+#: admin/settings-page.php:974
+#: frontend/banner.php:864
+msgid "Legal notice"
+msgstr ""
+
+#: admin/settings-page.php:1130
+msgid "The banner has no link to the privacy policy and the legal notice. Both must stay reachable while the banner is displayed."
+msgstr ""
+
+#: admin/settings-page.php:1132
+msgid "The banner has no link to the privacy policy. The page must stay reachable while the banner is displayed."
+msgstr ""
+
+#: admin/settings-page.php:1134
+msgid "The banner has no link to the legal notice. The page must stay reachable while the banner is displayed."
+msgstr ""
+
+#: admin/settings-page.php:1139
+msgid "Enter it below, or store it under Settings > Privacy and the plugin uses it."
+msgstr ""
+
+#: admin/settings-page.php:1185
+msgid "Incomplete mandatory details"
+msgstr ""
+
+#: admin/settings-page.php:1186
+msgid "These services are missing details that have to be named in the banner:"
+msgstr ""
+
+#: admin/settings-page.php:1394
+msgid "No category selected: the service is held back, but the banner offers no switch for it - the visitor can never release it."
+msgstr ""
+
+#: admin/settings-page.php:1395
+#: admin/settings-page.php:1414
+msgid "Section 25(1) TDDDG; Art. 6(1)(a) GDPR"
+msgstr ""
+
+#. translators: %s: Bezeichner der Kategorie.
+#: admin/settings-page.php:1411
+#, php-format
+msgid "The category \"%s\" no longer exists: the service is held back, but the banner offers no switch for it - the visitor can never release it."
+msgstr ""
+
+#: admin/settings-page.php:1438
+msgid "This service cannot be held back by this plugin."
+msgstr ""
+
+#: admin/settings-page.php:1439
+#: admin/settings-page.php:1470
+#: admin/settings-page.php:1520
+msgid "Section 25(1) TDDDG"
+msgstr ""
+
+#. translators: %s: Die betroffenen Hostnamen, durch Komma getrennt.
+#: admin/settings-page.php:1467
+#, php-format
+msgid "This server has no PHP extension \"intl\", so %s only matches if the page spells it exactly as entered here. Ask your host to enable it, or enter both notations."
+msgstr ""
+
+#: admin/settings-page.php:1506
+msgid "No cookie names entered: withdrawal cannot delete any cookie of this service. Enter the names, or tick \"sets no cookies\" below."
+msgstr ""
+
+#: admin/settings-page.php:1507
+msgid "Art. 7(3) GDPR"
+msgstr ""
+
+#: admin/settings-page.php:1519
+msgid "Neither a script handle nor an iframe host nor an inline script: this service is named, but nothing is held back."
+msgstr ""
+
+#: admin/settings-page.php:1714
+msgid "New service"
+msgstr ""
+
+#: admin/settings-page.php:1723
+msgid "needs attention"
+msgstr ""
+
+#: admin/settings-page.php:1776
+msgid "How to serve the files yourself"
+msgstr ""
+
+#: admin/settings-page.php:1778
+msgid "Open the address listed under \"Script hosts\" - the Google Fonts CSS file, for instance - in a browser."
+msgstr ""
+
+#: admin/settings-page.php:1779
+msgid "Download the font files linked in it and place them in your theme, usually under /fonts."
+msgstr ""
+
+#: admin/settings-page.php:1780
+msgid "In the CSS file, replace every external address with the local path and include that file in your theme - instead of the provider's address."
+msgstr ""
+
+#: admin/settings-page.php:1781
+msgid "Then remove this service here: nothing goes to a third party any more, so no consent is needed."
+msgstr ""
+
+#: admin/settings-page.php:1784
+msgid "Separate plugins offer ready-made packages. Afterwards check the source of your page: the external address must be gone."
+msgstr ""
+
+#: admin/settings-page.php:1790
+msgid "Detailed instructions"
+msgstr ""
+
+#: admin/settings-page.php:1799
+msgid "What the banner says"
+msgstr ""
+
+#: admin/settings-page.php:1800
+msgid "Your visitor reads these details before deciding."
+msgstr ""
+
+#: admin/settings-page.php:1805
+msgid "Name"
+msgstr ""
+
+#: admin/settings-page.php:1811
+#: admin/setup-page.php:1514
+#: admin/setup-page.php:2403
+msgid "Category"
+msgstr ""
+
+#: admin/settings-page.php:1834
+msgid "- No category assigned (held back, cannot be released) -"
+msgstr ""
+
+#. translators: %s: Bezeichner der Kategorie, die es nicht mehr gibt.
+#: admin/settings-page.php:1840
+#, php-format
+msgid "Category \"%s\" no longer exists (held back, cannot be released)"
+msgstr ""
+
+#: admin/settings-page.php:1859
+msgid "e.g. Google Ireland Limited"
+msgstr ""
+
+#: admin/settings-page.php:1866
+msgid "e.g. 2 years"
+msgstr ""
+
+#: admin/settings-page.php:1873
+msgid "Describe it concretely. \"Improving the user experience\" is not enough."
+msgstr ""
+
+#: admin/settings-page.php:1880
+msgid "Only what you can back up: what reaches the provider, and when."
+msgstr ""
+
+#: admin/settings-page.php:1895
+#: frontend/banner.php:692
+#: frontend/banner.php:697
+msgid "Transfer to a third country"
+msgstr ""
+
+#: admin/settings-page.php:1897
+msgctxt "option: transfer to a third country"
+msgid "no"
+msgstr ""
+
+#: admin/settings-page.php:1898
+msgctxt "option: transfer to a third country"
+msgid "yes"
+msgstr ""
+
+#: admin/settings-page.php:1899
+#: admin/settings-page.php:1992
+msgctxt "option: safeguard for the transfer"
+msgid "The provider states nothing about this"
+msgstr ""
+
+#: admin/settings-page.php:1974
+msgid "Destination country, e.g. USA"
+msgstr ""
+
+#: admin/settings-page.php:1988
+msgid "- none entered -"
+msgstr ""
+
+#: admin/settings-page.php:1999
+msgid "What is blocked and deleted on withdrawal"
+msgstr ""
+
+#: admin/settings-page.php:2002
+msgid "nothing entered yet: this service is only named, not held back."
+msgstr ""
+
+#: admin/settings-page.php:2009
+msgid "Cookie names (one per line, trailing * allowed)"
+msgstr ""
+
+#: admin/settings-page.php:2013
+msgid "Without these names, withdrawal cannot delete the cookies."
+msgstr ""
+
+#: admin/settings-page.php:2035
+msgid "This service sets no cookies"
+msgstr ""
+
+#: admin/settings-page.php:2038
+msgid "Tick this only if the provider documents it. Unknown is not the same as none."
+msgstr ""
+
+#: admin/settings-page.php:2043
+msgid "Script handles (wp_enqueue_script)"
+msgstr ""
+
+#: admin/settings-page.php:2049
+msgid "iframe hosts"
+msgstr ""
+
+#: admin/settings-page.php:2056
+msgid "Script hosts (in post content)"
+msgstr ""
+
+#: admin/settings-page.php:2061
+msgid "For snippets pasted straight into a post or an HTML block. They have no script handle."
+msgstr ""
+
+#: admin/settings-page.php:2067
+msgid "Inline script (tag manager, pixel)"
+msgstr ""
+
+#: admin/settings-page.php:2076
+msgid "Remove service"
+msgstr ""
+
+#: admin/settings-page.php:2088
+msgid "Heading"
+msgstr ""
+
+#: admin/settings-page.php:2093
+msgid "Consent text"
+msgstr ""
+
+#: admin/settings-page.php:2098
+msgid "Changes to this text increase the configuration version - it is part of what is being consented to."
+msgstr ""
+
+#: admin/settings-page.php:2117
+msgid "The default text names the GDPR, not a national provision - those differ by country. Add yours in the field below."
+msgstr ""
+
+#: admin/settings-page.php:2122
+msgid "Legal reference (optional)"
+msgstr ""
+
+#: admin/settings-page.php:2127
+msgid "Appears below the consent text. For example Section 25 TDDDG in Germany, Section 165 TKG in Austria."
+msgstr ""
+
+#: admin/settings-page.php:2130
+msgid "Changing it does not ask your visitors again."
+msgstr ""
+
+#: admin/settings-page.php:2135
+msgid "Label for \"Save selection\""
+msgstr ""
+
+#: admin/settings-page.php:2140
+msgid "Label of the withdrawal button"
+msgstr ""
+
+#: admin/settings-page.php:2145
+msgid "Labels for accept / reject"
+msgstr ""
+
+#: admin/settings-page.php:2152
+msgid "Not editable. Supervisory authorities object to banners in which rejection is renamed, hidden or removed."
+msgstr ""
+
+#: admin/settings-page.php:2157
+msgid "Privacy policy (URL)"
+msgstr ""
+
+#: admin/settings-page.php:2161
+msgid "Leave empty to use the page stored under Settings > Privacy."
+msgstr ""
+
+#: admin/settings-page.php:2165
+msgid "Legal notice (URL)"
+msgstr ""
+
+#: admin/settings-page.php:2185
+msgid "No entries yet."
+msgstr ""
+
+#: admin/settings-page.php:2194
+msgid "Point in time (UTC)"
+msgstr ""
+
+#: admin/setup-page.php:798
+msgid "The collector is switched on."
+msgstr ""
+
+#: admin/setup-page.php:799
+msgid "The collector is switched off."
+msgstr ""
+
+#. translators: %d: Anzahl Seiten.
+#: admin/setup-page.php:806
+#, php-format
+msgid "%d page recorded"
+msgid_plural "%d pages recorded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:817
+msgid "Switch off"
+msgstr ""
+
+#: admin/setup-page.php:817
+msgid "Switch on"
+msgstr ""
+
+#: admin/setup-page.php:827
+msgid "Visit your shop while logged in: home page, a product page, the cart, the checkout. Some services only report a few seconds after loading - stay a moment."
+msgstr ""
+
+#: admin/setup-page.php:831
+msgid "What is recorded - and what your customers notice of it"
+msgstr ""
+
+#: admin/setup-page.php:833
+msgid "Your customers notice nothing of it."
+msgstr ""
+
+#: admin/setup-page.php:834
+msgid "It only loads while you are logged in. A visitor receives the page unchanged."
+msgstr ""
+
+#: admin/setup-page.php:837
+msgid "Stored are host names, cookie names and the page path - no cookie contents, no parameters, no page contents."
+msgstr ""
+
+#: admin/setup-page.php:840
+msgid "It also finds what passes WordPress by: fonts embedded by your theme, scripts from a tag manager, payment services at the checkout."
+msgstr ""
+
+#: admin/setup-page.php:858
+msgid "Your page calls these servers before the visitor has decided - and the plugin cannot reach those calls."
+msgstr ""
+
+#: admin/setup-page.php:865
+msgid "What you can do about it - one of these is enough"
+msgstr ""
+
+#: admin/setup-page.php:868
+msgid "Serve the file from your own server. For Google fonts this is the usual route - after that no consent is needed at all."
+msgstr ""
+
+#: admin/setup-page.php:871
+msgid "Remove the embedding from your theme if you do not need the service."
+msgstr ""
+
+#: admin/setup-page.php:874
+msgid "Ask your service provider to register the script properly (wp_enqueue_script). It then appears above and can be blocked."
+msgstr ""
+
+#: admin/setup-page.php:880
+msgid "Why the plugin can do nothing here - and why you cannot enter it as a service"
+msgstr ""
+
+#: admin/setup-page.php:882
+msgid "A script can only be held back if the plugin learns about it beforehand: scripts registered with WordPress properly, and embeds in your pages such as videos and maps."
+msgstr ""
+
+#: admin/setup-page.php:885
+msgid "What is listed here is neither: it sits straight in a theme file, or another script loads it later. The plugin sees the call but can no longer reach it."
+msgstr ""
+
+#: admin/setup-page.php:888
+msgid "An entry in the banner would promise the visitor that this loads only after consent. That is not true here, so adoption is not offered."
+msgstr ""
+
+#: admin/setup-page.php:901
+msgid "These cookies are on your visitors' devices but belong to no service - and therefore do not appear in the banner. Cookies that belong together are listed in one row: you decide once for the whole group."
+msgstr ""
+
+#: admin/setup-page.php:905
+msgid "The origin search at the top of this page looks up which extension a cookie name comes from."
+msgstr ""
+
+#: admin/setup-page.php:929
+msgid "External servers belonging to a registered service"
+msgstr ""
+
+#: admin/setup-page.php:934
+msgid "Cookies already listed in a service"
+msgstr ""
+
+#: admin/setup-page.php:939
+msgid "Scripts from your own server"
+msgstr ""
+
+#: admin/setup-page.php:941
+msgid "From WordPress, your theme or a plugin on your own server. They send nothing to third parties by themselves - but a plugin on your server can still set cookies."
+msgstr ""
+
+#: admin/setup-page.php:990
+msgid "Visitors are asked again the next time they come - you do not have to do anything for that."
+msgstr ""
+
+#: admin/setup-page.php:991
+msgid "Adopt several services in one go: every adoption resets the banner for all visitors."
+msgstr ""
+
+#: admin/setup-page.php:1012
+msgid "Use this when your website has changed - an extension removed, an embed taken out. Findings never expire by themselves. After deleting, recording starts afresh on your next visit."
+msgstr ""
+
+#: admin/setup-page.php:1016
+msgid "Both only delete the findings, never the services you have entered."
+msgstr ""
+
+#: admin/setup-page.php:1031
+msgid "Collector findings: the cookies and foreign addresses found while visiting your website."
+msgstr ""
+
+#: admin/setup-page.php:1032
+msgid "Recorded scripts: the scripts your website registered, the list the analysis above is built from."
+msgstr ""
+
+#: admin/setup-page.php:1037
+msgid "Delete collector findings"
+msgstr ""
+
+#: admin/setup-page.php:1042
+msgid "Delete recorded scripts"
+msgstr ""
+
+#: admin/setup-page.php:1075
+msgid "Origin search: which extension does a cookie come from?"
+msgstr ""
+
+#: admin/setup-page.php:1088
+msgid "No cookie recorded yet. Visit your shop while the collector runs; then the search can look up where the names come from."
+msgstr ""
+
+#. translators: 1: gefunden, 2: gesucht.
+#: admin/setup-page.php:1106
+#, php-format
+msgid "Location found for %1$d of %2$d cookies."
+msgstr ""
+
+#. translators: %d: Prozent.
+#: admin/setup-page.php:1116
+#, php-format
+msgid "The search has reached %d %% of your files."
+msgstr ""
+
+#. translators: %s: Name der Erweiterung.
+#: admin/setup-page.php:1124
+#, php-format
+msgid "Last at: %s."
+msgstr ""
+
+#: admin/setup-page.php:1132
+msgid "Each click searches for a few seconds. You can stop and continue later; nothing runs in the background."
+msgstr ""
+
+#: admin/setup-page.php:1138
+msgid "Continue searching"
+msgstr ""
+
+#: admin/setup-page.php:1143
+msgid "Discard search"
+msgstr ""
+
+#: admin/setup-page.php:1172
+msgid "Comes from"
+msgstr ""
+
+#: admin/setup-page.php:1186
+msgid "not searched yet"
+msgstr ""
+
+#: admin/setup-page.php:1192
+msgid "not found yet"
+msgstr ""
+
+#: admin/setup-page.php:1193
+msgid "not found in any extension"
+msgstr ""
+
+#: admin/setup-page.php:1215
+msgid "For the cookies without a location, everywhere has been searched. They come from a script loaded later in the browser, or from outside your installation."
+msgstr ""
+
+#. translators: 1: gelesen, 2: gesamt.
+#: admin/setup-page.php:1222
+#, php-format
+msgid "\"Not found yet\" means exactly that here: the search has read only %1$s of %2$s files. A location may still turn up."
+msgstr ""
+
+#: admin/setup-page.php:1239
+msgid "Search my extensions for the origin"
+msgstr ""
+
+#: admin/setup-page.php:1240
+msgid "Search again"
+msgstr ""
+
+#: admin/setup-page.php:1248
+msgid "Searches your plugins and themes for the recorded cookie names, in stages, only while you start it."
+msgstr ""
+
+#. translators: %s: Datum.
+#: admin/setup-page.php:1253
+#, php-format
+msgid "Searched on %s."
+msgstr ""
+
+#: admin/setup-page.php:1354
+msgid "Files read"
+msgstr ""
+
+#. translators: 1: gelesen, 2: gesamt.
+#: admin/setup-page.php:1356
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: admin/setup-page.php:1361
+msgid "Not read: folders"
+msgstr ""
+
+#. translators: %s: Anzahl.
+#: admin/setup-page.php:1363
+#, php-format
+msgid "%s files in node_modules, .git, language folders and the Composer autoloader - no delivered code is there"
+msgstr ""
+
+#: admin/setup-page.php:1367
+msgid "Not read: size"
+msgstr ""
+
+#. translators: %s: Anzahl.
+#: admin/setup-page.php:1369
+#, php-format
+msgid "%s files over 2 MB - bundled scripts whose reading costs more than the rare hit is worth"
+msgstr ""
+
+#: admin/setup-page.php:1373
+msgid "Not read: file type"
+msgstr ""
+
+#: admin/setup-page.php:1373
+msgid "everything except PHP and JavaScript"
+msgstr ""
+
+#: admin/setup-page.php:1375
+msgid "Not searched"
+msgstr ""
+
+#. translators: %d: Zeichenzahl.
+#: admin/setup-page.php:1377
+#, php-format
+msgid "cookie names under %d characters - short names such as \"_ga\" hit bundled scripts by chance"
+msgstr ""
+
+#. translators: %s: Cookiename.
+#: admin/setup-page.php:1386
+#, php-format
+msgid "Location %s"
+msgstr ""
+
+#: admin/setup-page.php:1410
+msgid "What was found"
+msgstr ""
+
+#: admin/setup-page.php:1411
+#: admin/setup-page.php:1576
+#: admin/setup-page.php:1597
+msgid "Found on"
+msgstr ""
+
+#: admin/setup-page.php:1412
+msgid "Belongs to"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:1429
+#, php-format
+msgid "%d cookie"
+msgid_plural "%d cookies that belong together"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Name der Erweiterung.
+#: admin/setup-page.php:1445
+#, php-format
+msgid "Found in the code of: %s"
+msgstr ""
+
+#. translators: %s: Speicherdauer.
+#: admin/setup-page.php:1466
+#: admin/setup-page.php:2303
+#: frontend/banner.php:802
+#, php-format
+msgid "Storage period: %s"
+msgstr ""
+
+#: admin/setup-page.php:1474
+#: admin/setup-page.php:1516
+#: admin/setup-page.php:2405
+msgid "- please choose -"
+msgstr ""
+
+#. translators: %s: Dienstname.
+#: admin/setup-page.php:1481
+#, php-format
+msgid "Create new: %s (recommended)"
+msgstr ""
+
+#. translators: %s: Dienstname.
+#: admin/setup-page.php:1494
+#, php-format
+msgid "Add to \"%s\""
+msgstr ""
+
+#: admin/setup-page.php:1501
+msgid "New service with its own name"
+msgstr ""
+
+#: admin/setup-page.php:1506
+msgid "Only for \"New service\": name in the banner"
+msgstr ""
+
+#: admin/setup-page.php:1509
+msgid "Without a name nothing is created"
+msgstr ""
+
+#: admin/setup-page.php:1544
+msgid "Which category is the right one?"
+msgstr ""
+
+#: admin/setup-page.php:1547
+#: includes/registry.php:35
+msgid "Necessary"
+msgstr ""
+
+#: admin/setup-page.php:1548
+msgid "without it the shop does not work: cart, login, checkout. The visitor CANNOT reject it - when in doubt, choose another category."
+msgstr ""
+
+#: admin/setup-page.php:1551
+#: includes/registry.php:41
+msgid "Statistics"
+msgstr ""
+
+#: admin/setup-page.php:1552
+msgid "counts and evaluates how the site is used."
+msgstr ""
+
+#: admin/setup-page.php:1555
+#: includes/registry.php:47
+msgid "Marketing"
+msgstr ""
+
+#: admin/setup-page.php:1556
+msgid "serves advertising or the attribution of where a visitor came from."
+msgstr ""
+
+#: admin/setup-page.php:1559
+#: includes/registry.php:53
+msgid "External media"
+msgstr ""
+
+#: admin/setup-page.php:1560
+msgid "embedded content from third parties such as videos or maps."
+msgstr ""
+
+#: admin/setup-page.php:1564
+msgid "A shop needs very few. Anything for evaluation, advertising or recognition is not necessary - not even if your business depends on it."
+msgstr ""
+
+#: admin/setup-page.php:1596
+msgid "Server"
+msgstr ""
+
+#: admin/setup-page.php:1599
+msgid "Assignment"
+msgstr ""
+
+#: admin/setup-page.php:1678
+msgid "Stylesheets that load from elsewhere"
+msgstr ""
+
+#: admin/setup-page.php:1682
+msgid "These stylesheets fetch something from an external server, and the plugin does NOT hold that back - it does not read inside a stylesheet. Everything listed here loads without consent."
+msgstr ""
+
+#: admin/setup-page.php:1685
+msgid "What helps: serve the font or image yourself, or remove the reference in the theme - many themes have a setting for it."
+msgstr ""
+
+#: admin/setup-page.php:1692
+msgid "Stylesheet"
+msgstr ""
+
+#: admin/setup-page.php:1693
+msgid "Loads from"
+msgstr ""
+
+#: admin/setup-page.php:1694
+msgid "How"
+msgstr ""
+
+#: admin/setup-page.php:1706
+msgid "loads another stylesheet (@import)"
+msgstr ""
+
+#: admin/setup-page.php:1707
+msgid "loads a font or image (url())"
+msgstr ""
+
+#: admin/setup-page.php:1746
+msgid "Analysis"
+msgstr ""
+
+#: admin/setup-page.php:1751
+msgid "What your website actually loads and sets, in three states: to be decided here, to be fixed elsewhere, settled. Only what you confirm is adopted."
+msgstr ""
+
+#. translators: %d: Anzahl offener Funde.
+#: admin/setup-page.php:1762
+#, php-format
+msgid "To be decided (%d)"
+msgstr ""
+
+#: admin/setup-page.php:1771
+msgid "Nothing open. Visit the product page, cart and checkout as well - payment services often only turn up there."
+msgstr ""
+
+#: admin/setup-page.php:1805
+msgid "From an external server, or a service we recognise - the cases in which data leaves your website or cookies are set."
+msgstr ""
+
+#. translators: %d: Anzahl der zugehoerigen Server.
+#: admin/setup-page.php:1828
+#, php-format
+msgid "%d further external server belongs to a script in the list above and is settled with it."
+msgid_plural "%d further external servers belong to scripts in the list above and are settled with them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:1839
+msgid "Which servers those are"
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:1848
+#, php-format
+msgid "The plugin cannot hold this back (%d)"
+msgstr ""
+
+#: admin/setup-page.php:1856
+msgid "Nothing found that gets past DT-PM Consent."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:1868
+#, php-format
+msgid "Settled (%d)"
+msgstr ""
+
+#: admin/setup-page.php:1875
+msgid "Nothing yet."
+msgstr ""
+
+#: admin/setup-page.php:1879
+msgid "Show - there is nothing to do here"
+msgstr ""
+
+#: admin/setup-page.php:1885
+msgid "Clean up"
+msgstr ""
+
+#: admin/setup-page.php:1912
+msgid "But nothing has been recorded yet."
+msgstr ""
+
+#: admin/setup-page.php:1913
+msgid "Switch the collector on and visit your website - until then this result says nothing at all."
+msgstr ""
+
+#. translators: %d: number of pages.
+#: admin/setup-page.php:1926
+#, php-format
+msgid "This is based on %d page seen so far:"
+msgid_plural "This is based on %d pages seen so far:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of further pages.
+#: admin/setup-page.php:1939
+#, php-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:1944
+msgid "A page nobody has visited has not been examined."
+msgstr ""
+
+#. translators: %d: number of scripts.
+#: admin/setup-page.php:1975
+#, php-format
+msgid "%d recorded script is not offered here:"
+msgid_plural "%d recorded scripts are not offered here:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:1985
+msgid "WordPress loads these only while you are logged in - a visitor never receives them, so they cannot store anything on a visitor's device. They were recorded because the collector itself only runs for administrators."
+msgstr ""
+
+#: admin/setup-page.php:1998
+msgid "Suggestion"
+msgstr ""
+
+#. translators: %s: Hostname.
+#: admin/setup-page.php:2039
+#, php-format
+msgid "Loaded by %s"
+msgstr ""
+
+#. translators: %s: Name der Erweiterung.
+#: admin/setup-page.php:2046
+#, php-format
+msgid "From the plugin %s"
+msgstr ""
+
+#. translators: %s: Name des Designs.
+#: admin/setup-page.php:2053
+#, php-format
+msgid "From your theme %s"
+msgstr ""
+
+#: admin/setup-page.php:2057
+msgid "From WordPress itself"
+msgstr ""
+
+#: admin/setup-page.php:2062
+#: admin/setup-page.php:2214
+msgid "Cannot be placed"
+msgstr ""
+
+#. translators: %s: Liste von Seitenpfaden.
+#: admin/setup-page.php:2133
+#, php-format
+msgid "Seen on: %s"
+msgstr ""
+
+#: admin/setup-page.php:2138
+msgid "Where you have looked so far. Other pages can load it too."
+msgstr ""
+
+#: admin/setup-page.php:2199
+msgid "Where it was seen cannot be stated:"
+msgstr ""
+
+#: admin/setup-page.php:2200
+msgid "your addresses carry no page names, so every page of this site has the same path (Settings, Permalinks)."
+msgstr ""
+
+#: admin/setup-page.php:2207
+msgid "External server"
+msgstr ""
+
+#: admin/setup-page.php:2208
+msgid "WordPress itself"
+msgstr ""
+
+#: admin/setup-page.php:2209
+msgid "Your theme"
+msgstr ""
+
+#: admin/setup-page.php:2210
+msgid "A plugin on your website"
+msgstr ""
+
+#: admin/setup-page.php:2211
+msgid "Without a file of its own"
+msgstr ""
+
+#: admin/setup-page.php:2252
+msgid "Please check these details: after adoption they stand in your banner as your own statement."
+msgstr ""
+
+#: admin/setup-page.php:2288
+msgid "Probably technically necessary - please check."
+msgstr ""
+
+#. translators: %s: Land.
+#: admin/setup-page.php:2312
+#: admin/setup-page.php:2321
+#, php-format
+msgid "Transfer to a third country: %s"
+msgstr ""
+
+#. translators: 1: Belegquelle, 2: Datum der Prüfung.
+#: admin/setup-page.php:2330
+#, php-format
+msgid "Source: %1$s (checked on %2$s)"
+msgstr ""
+
+#: admin/setup-page.php:2340
+msgid "Not recognised"
+msgstr ""
+
+#: admin/setup-page.php:2342
+msgid "Not in our list. We do not guess - enter the name, and the details afterwards under \"Services\"."
+msgstr ""
+
+#: admin/setup-page.php:2348
+msgid "Name in the banner"
+msgstr ""
+
+#: admin/setup-page.php:2352
+msgid "Without a name nothing is adopted"
+msgstr ""
+
+#: admin/setup-page.php:2378
+msgid "No category is preselected here, on purpose."
+msgstr ""
+
+#: admin/setup-page.php:2379
+msgid "Whether this may run without consent depends on where its script loads: only in the checkout, or on every page. That is your decision."
+msgstr ""
+
+#: admin/setup-page.php:2424
+msgid "The recording has been deleted."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2451
+#, php-format
+msgid "%d cookie assigned. It now appears in the banner."
+msgid_plural "%d cookies assigned. They now appear in the banner."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:2455
+msgid "All consents given so far are therefore invalid; the banner appears again."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2468
+#, php-format
+msgid "%d cookie was not assigned: the name was missing for \"New service\"."
+msgid_plural "%d cookies were not assigned: the name was missing for \"New service\"."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2489
+#, php-format
+msgid "%d cookie was NOT assigned: no category was selected."
+msgid_plural "%d cookies were NOT assigned: no category was selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:2493
+msgid "Without a category the banner has no switch for it: held back, and nobody can release it. The rows stay open."
+msgstr ""
+
+#: admin/setup-page.php:2503
+msgid "Nothing was assigned. Choose a target in the \"Belongs to\" column and press \"Assign selected\" again."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2514
+#, php-format
+msgid "%d cookie is still open."
+msgid_plural "%d cookies are still open."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2551
+#, php-format
+msgid "%d service adopted. All consents given so far are therefore invalid."
+msgid_plural "%d services adopted. All consents given so far are therefore invalid."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2570
+#, php-format
+msgid "%d further identifier was assigned to a service that already exists, instead of creating it a second time."
+msgid_plural "%d further identifiers were assigned to services that already exist, instead of creating them again."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2593
+#, php-format
+msgid "%d entry was NOT adopted: no category was selected."
+msgid_plural "%d entries were NOT adopted: no category was selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:2597
+msgid "For Google Tag Manager, reCAPTCHA and Cloudflare the category is deliberately left open - it depends on what you use them for. Choose it and adopt again."
+msgstr ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2610
+#, php-format
+msgid "%d entry was not adopted because no name was entered."
+msgid_plural "%d entries were not adopted because no name was entered."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl.
+#: admin/setup-page.php:2633
+#, php-format
+msgid "%d ticked entry is no longer among the recorded scripts and was not adopted."
+msgid_plural "%d ticked entries are no longer among the recorded scripts and were not adopted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/setup-page.php:2637
+msgid "The recording has changed since this page was opened. Reload the page and adopt again."
+msgstr ""
+
+#: admin/tabs.php:73
+msgid "Overview"
+msgstr ""
+
+#: admin/tabs.php:77
+msgid "Setup"
+msgstr ""
+
+#: admin/tabs.php:93
+msgid "Archive"
+msgstr ""
+
+#: admin/tabs.php:274
+msgid "Sections"
+msgstr ""
+
+#: admin/tabs.php:327
+msgid "Visit your shop while logged in: home page, a product page, the cart, the checkout. Payment services often turn up only at the checkout."
+msgstr ""
+
+#: admin/tabs.php:330
+msgid "Visit your website while logged in, and open the pages that matter to you - the start page and a few typical ones."
+msgstr ""
+
+#: admin/tabs.php:359
+msgid "Technical details"
+msgstr ""
+
+#: admin/vorschau.php:148
+msgid "Preview"
+msgstr ""
+
+#: admin/vorschau.php:149
+msgid "This is how the banner looks for your visitors. It updates when you leave a field - nothing is saved until you click the button."
+msgstr ""
+
+#: admin/vorschau.php:152
+msgid "The preview could not be updated. Your entries are unaffected."
+msgstr ""
+
+#: frontend/banner.php:495
+msgid "(always active)"
+msgstr ""
+
+#. translators: %s: Aufzaehlung der Dienste mit ihren Anbietern.
+#: frontend/banner.php:525
+#, php-format
+msgid "Services: %s"
+msgstr ""
+
+#: frontend/banner.php:533
+msgid "Show purpose, storage period and cookies"
+msgstr ""
+
+#. translators: %s: Anbietername.
+#: frontend/banner.php:778
+#, php-format
+msgid "Provider: %s"
+msgstr ""
+
+#. translators: %s: Zweckbeschreibung.
+#: frontend/banner.php:786
+#, php-format
+msgid "Purpose: %s"
+msgstr ""
+
+#. translators: %s: was beim Anbieter ankommt und wann.
+#: frontend/banner.php:794
+#, php-format
+msgid "Data transfer: %s"
+msgstr ""
+
+#: frontend/banner.php:823
+msgid "a third country"
+msgstr ""
+
+#. translators: %s: Zielland der Übermittlung.
+#: frontend/banner.php:827
+#, php-format
+msgid "Transfer to %s"
+msgstr ""
+
+#: frontend/banner.php:859
+msgid "Privacy policy"
+msgstr ""
+
+#: frontend/blocking.php:1042
+msgid "a third-party provider"
+msgstr ""
+
+#: frontend/policy.php:194
+msgid "No services that set cookies or transfer data to third parties are currently registered for this website."
+msgstr ""
+
+#: includes/archive.php:125
+msgid "Plugin activation"
+msgstr ""
+
+#: includes/archive.php:126
+msgid "Change via the settings page"
+msgstr ""
+
+#: includes/archive.php:127
+msgid "Duplicate services merged"
+msgstr ""
+
+#: includes/archive.php:128
+msgid "Scope of the consent changed"
+msgstr ""
+
+#: includes/archive.php:129
+msgid "Adopted from the setup assistant"
+msgstr ""
+
+#: includes/archive.php:130
+msgid "Cookie assignment from the setup assistant"
+msgstr ""
+
+#: includes/archive.php:131
+msgid "Update: frozen default texts removed"
+msgstr ""
+
+#: includes/archive.php:132
+msgid "Legal page created and linked"
+msgstr ""
+
+#: includes/archive.php:152
+msgid "Change via the MCP bridge"
+msgstr ""
+
+#. translators: %s: Name eines bekannten Dienstes.
+#: includes/detection.php:1042
+#, php-format
+msgid "Belongs to %s - the service loads from there as well."
+msgstr ""
+
+#. translators: 1: Name eines bekannten Dienstes, 2: was von dort geladen wird.
+#: includes/detection.php:1046
+#, php-format
+msgid "Belongs to %1$s - the service loads %2$s from there."
+msgstr ""
+
+#: includes/dienste-texte.php:24
+msgid "Measures and evaluates visitor behaviour in order to analyse how the website is used."
+msgstr ""
+
+#: includes/dienste-texte.php:26
+msgid "2 years for _ga and _ga_<property ID>, 24 hours for _gid."
+msgstr ""
+
+#: includes/dienste-texte.php:28
+msgid "Google Ireland Limited, Dublin, Ireland"
+msgstr ""
+
+#: includes/dienste-texte.php:30
+msgid "The cookie _ga_<property ID> carries the ID of your property in its name and must therefore be added by hand."
+msgstr ""
+
+#: includes/dienste-texte.php:32
+msgid "Loads and manages further scripts."
+msgstr ""
+
+#: includes/dienste-texte.php:34
+msgid "Which data is processed in doing so depends solely on which services are set up in the container."
+msgstr ""
+
+#: includes/dienste-texte.php:36
+msgid "The container itself sets no cookie."
+msgstr ""
+
+#: includes/dienste-texte.php:38
+msgid "The category is left open because it cannot be determined here: the container measures nothing itself but loads other services. Add the loaded services individually - then the plugin also holds back what the container starts, not just the container."
+msgstr ""
+
+#: includes/dienste-texte.php:40
+msgid "Google Fonts (loaded externally)"
+msgstr ""
+
+#: includes/dienste-texte.php:42
+msgid "Loads fonts from Google servers."
+msgstr ""
+
+#: includes/dienste-texte.php:44
+msgid "In doing so the visitor's IP address is transmitted to Google."
+msgstr ""
+
+#: includes/dienste-texte.php:46
+msgid "Anyone who serves the fonts locally instead needs no consent for them and has the matter off the table. That is usually the better way."
+msgstr ""
+
+#: includes/dienste-texte.php:48
+msgid "the font files themselves"
+msgstr ""
+
+#: includes/dienste-texte.php:50
+msgid "WooCommerce - cart and session"
+msgstr ""
+
+#: includes/dienste-texte.php:52
+msgid "Remembers the contents of the cart and assigns the session to the right customer. Without these cookies the ordering process does not work."
+msgstr ""
+
+#: includes/dienste-texte.php:54
+msgid "woocommerce_cart_hash and woocommerce_items_in_cart: session. wp_woocommerce_session_: 2 days."
+msgstr ""
+
+#: includes/dienste-texte.php:56
+msgid "Operator of this website"
+msgstr ""
+
+#: includes/dienste-texte.php:58
+msgid "Strictly necessary for the ordering process and therefore not deselectable. The service belongs in the list all the same - the banner has to state what is being set."
+msgstr ""
+
+#: includes/dienste-texte.php:60
+msgid "WooCommerce - order attribution (Sourcebuster)"
+msgstr ""
+
+#: includes/dienste-texte.php:62
+msgid "Records which source a visitor arrived through and assigns the later order to that source."
+msgstr ""
+
+#: includes/dienste-texte.php:64
+msgid "This service is missing from many ready-made cookie lists because WooCommerce introduced it later. It is the most common blind spot in WooCommerce shops."
+msgstr ""
+
+#: includes/dienste-texte.php:66
+msgid "Playback of embedded videos."
+msgstr ""
+
+#: includes/dienste-texte.php:68
+msgid "Data is transmitted to Google as soon as the player loads."
+msgstr ""
+
+#: includes/dienste-texte.php:70
+msgid "VISITOR_INFO1_LIVE and __Secure-YNID: 6 months. __Secure-YENID: 13 months. PREF: 8 months from last use. YSC: session."
+msgstr ""
+
+#: includes/dienste-texte.php:72
+msgid "Embedding via youtube-nocookie.com requires consent as well - the player is loaded from a Google server, and the IP address is transmitted in the process."
+msgstr ""
+
+#: includes/dienste-texte.php:74
+msgid "Delivery and measurement of advertising, including on other websites, and attribution of orders to ads."
+msgstr ""
+
+#: includes/dienste-texte.php:76
+msgid "IDE: 13 months in the EEA and the United Kingdom, 24 months elsewhere. RUL: 12 months. DSID: 2 weeks. test_cookie: 15 minutes."
+msgstr ""
+
+#: includes/dienste-texte.php:78
+msgid "Distinguishes human visitors from automated access, typically on forms and at the checkout."
+msgstr ""
+
+#: includes/dienste-texte.php:80
+msgid "Google states no storage period for _GRECAPTCHA (checked on 2026-08-26)."
+msgstr ""
+
+#: includes/dienste-texte.php:82
+msgid "Google describes _GRECAPTCHA as necessary for risk analysis. Whether its use is therefore permitted without consent is disputed; the transmission to Google takes place in any case. The category is left open - no plugin may take that decision off your hands."
+msgstr ""
+
+#: includes/dienste-texte.php:84
+msgid "Matomo (self-hosted)"
+msgstr ""
+
+#: includes/dienste-texte.php:86
+msgid "Measures and evaluates how the website is used."
+msgstr ""
+
+#: includes/dienste-texte.php:88
+msgid "_pk_id: 13 months. _pk_ref: 6 months. _pk_ses and _pk_cvar: 30 minutes. _pk_testcookie: expires immediately."
+msgstr ""
+
+#: includes/dienste-texte.php:90
+msgid "These details apply to a self-hosted installation. Anyone using Matomo Cloud has a provider and, depending on the location, a transfer - then provider and third country have to be added by hand."
+msgstr ""
+
+#: includes/dienste-texte.php:92
+msgid "Protection against automated access and load balancing. Set by the upstream service, not by the website itself."
+msgstr ""
+
+#: includes/dienste-texte.php:94
+msgid "__cf_bm: 30 minutes without activity. __cflb: session, at most 24 hours. cf_ob_info and cf_use_ob: 30 seconds. For the remaining ones Cloudflare states no period."
+msgstr ""
+
+#: includes/dienste-texte.php:96
+msgid "The category is left open. Security cookies are widely regarded as strictly necessary - whether that applies here depends on what you use Cloudflare for. This plugin does not make that classification for you."
+msgstr ""
+
+#: includes/dienste-texte.php:98
+msgid "Measures which visitors buy something after seeing an ad on Facebook or Instagram, and builds audiences for further advertising."
+msgstr ""
+
+#: includes/dienste-texte.php:100
+msgid "The attribution happens at Meta, not on this website."
+msgstr ""
+
+#: includes/dienste-texte.php:102
+msgid "_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: open the developer tools, section \"Application\" or \"Storage\", then Cookies, column \"Expires\"."
+msgstr ""
+
+#: includes/dienste-texte.php:104
+msgid "Meta Platforms Ireland Limited, Block J, Serpentine Avenue, Dublin 4, Ireland"
+msgstr ""
+
+#: includes/dienste-texte.php:106
+msgid "The pixel sets these two cookies on YOUR domain - they therefore appear in the cookie list of your own shop. Meta also sets cookies on facebook.com (among them fr); those are not listed here because Meta publishes no reliable list of them with names and periods. If you load the pixel through Google Tag Manager, this plugin only holds it back if you keep it here as a service of its own - blocking the container alone is not always enough."
+msgstr ""
+
+#: includes/dienste-texte.php:108
+msgid "Displays a map."
+msgstr ""
+
+#: includes/dienste-texte.php:110
+msgid "The visitor's IP address is transmitted to Google as soon as the map loads."
+msgstr ""
+
+#: includes/dienste-texte.php:112
+msgid "On your own domain the map sets no cookie. When its servers are called, Google sets cookies on its own domains; for NID Google states 6 months from last use. Google does not publish a map-specific list (checked on 2026-08-27)."
+msgstr ""
+
+#: includes/dienste-texte.php:114
+msgid "The usual embedding goes through www.google.com/maps/embed. This plugin distinguishes embedded content by server only - and reCAPTCHA also lives on google.com. Blocking by server alone would therefore break forms and is deliberately not entered here. A workable way: load the map only after consent and show a preview image with a link until then."
+msgstr ""
+
+#: includes/dienste-texte.php:116
+msgid "Data is transmitted to Vimeo as soon as the player loads."
+msgstr ""
+
+#: includes/dienste-texte.php:118
+msgid "vuid: 2 years. player: 1 year. flags: 1 year. player_clearance: 7 days."
+msgstr ""
+
+#: includes/dienste-texte.php:120
+msgid "Vimeo sets these cookies on its own domain, not on yours - they therefore do not appear in the cookie list of your own shop. They require consent all the same: what matters is the storing of and access to information on the visitor's device, not the domain the cookie belongs to. Vimeo also names cookies that only occur in special cases (password protection, webinar registration, registration form) as well as Cloudflare cookies; see the Cloudflare entry for those. Note: \"player\" and \"flags\" are very generic names. If the setup assistant finds a cookie of that name on your own domain, it will suggest Vimeo - and that may be wrong. Confirm the suggestion only if you actually use Vimeo."
+msgstr ""
+
+#: includes/dienste-texte.php:122
+msgid "Trusted Shops (Trustbadge and widgets)"
+msgstr ""
+
+#: includes/dienste-texte.php:124
+msgid "Displays trust marks and reviews."
+msgstr ""
+
+#: includes/dienste-texte.php:126
+msgid "The component is loaded from Trusted Shops servers."
+msgstr ""
+
+#: includes/dienste-texte.php:128
+msgid "Trusted Shops states that embedding widgets sets no cookies as a rule; the exceptions are Trustbadge AI+ and the #trstd login. For TRSTD_ID_TOKEN_METADATA Trusted Shops states 400 days from a successful login. For the remaining cookies Trusted Shops states no storage period (checked on 2026-08-27)."
+msgstr ""
+
+#: includes/dienste-texte.php:130
+msgid "Trusted Shops SE, Cologne, Germany"
+msgstr ""
+
+#: includes/dienste-texte.php:132
+msgid "The provider is based in Germany, so no third country is entered. Check this again if you use Trustbadge AI+ - further processors may be added there. The source writes the metadata cookie as \"TRSTD_ID_TOKEN + _METADATA\"; the name entered here, TRSTD_ID_TOKEN_METADATA, is the obvious reading and should be verified against your own installation."
+msgstr ""
+
+#: includes/dienste-texte.php:134
+msgid "Polylang (language selection)"
+msgstr ""
+
+#: includes/dienste-texte.php:136
+msgid "Remembers the language chosen by the visitor so that the website appears in that language on the next visit."
+msgstr ""
+
+#: includes/dienste-texte.php:138
+msgid "pll_language: 1 year in the delivered state. The filter pll_cookie_expiration can change it - check whether that has happened in your installation."
+msgstr ""
+
+#: includes/dienste-texte.php:140
+msgid "WP SYNTEX, S.A.R.L., 8 rue Joseph Cugnot, 38307 Bourgoin-Jallieu, France"
+msgstr ""
+
+#: includes/dienste-texte.php:142
+msgid "A cookie that only records the language chosen by the visitor is widely regarded as strictly necessary. If the name is changed through the constant PLL_COOKIE, this plugin no longer recognises the cookie - enter the changed name by hand in that case."
+msgstr ""
+
+#: includes/dienste-texte.php:144
+msgid "WPML and WooCommerce Multilingual (language and currency)"
+msgstr ""
+
+#: includes/dienste-texte.php:146
+msgid "Remembers the chosen language and - in the shop - the chosen currency, so that both survive a page change."
+msgstr ""
+
+#: includes/dienste-texte.php:148
+msgid "WPML lists its cookies with names and purposes but states no storage period for any of them (checked on 2026-08-27). The actual period can be read off your own installation in the browser."
+msgstr ""
+
+#: includes/dienste-texte.php:150
+msgid "OnTheGoSystems Limited, 22/F 3 Lockhart Road, Wanchai, Hong Kong, China"
+msgstr ""
+
+#: includes/dienste-texte.php:152
+msgid "Language and currency selection are widely regarded as strictly necessary. Automatic language redirection by browser language is a different matter: there the visitor's choice is not stored, an assignment is made instead - examine that case separately if you have the redirection switched on. wp-wpml_current_admin_language_ carries a checksum in its name and is therefore entered as a prefix."
+msgstr ""
+
+#: includes/dienste-texte.php:154
+msgid "Handles the payment."
+msgstr ""
+
+#: includes/dienste-texte.php:156
+msgid "The button and the payment form are loaded from PayPal servers on every page that shows them."
+msgstr ""
+
+#: includes/dienste-texte.php:158
+msgid "PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg"
+msgstr ""
+
+#: includes/dienste-texte.php:160
+msgid "The category is left open. Whether the script is strictly necessary depends on where it loads - in the checkout of a customer who has chosen PayPal it serves the requested service, on every page of the shop it does not. PayPal names cookie categories but no cookie names and no storage periods, so those fields say \"no information\" here instead of an invented number."
+msgstr ""
+
+#: includes/dienste-texte.php:162
+msgid "images and the insights script"
+msgstr ""
+
+#: includes/dienste-texte.php:164
+msgid "the card fields of the advanced card checkout"
+msgstr ""
+
+#: includes/dienste-texte.php:166
+msgid "Handles the payment and shows the payment options."
+msgstr ""
+
+#: includes/dienste-texte.php:168
+msgid "The script is loaded from Klarna servers."
+msgstr ""
+
+#: includes/dienste-texte.php:170
+msgid "Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden"
+msgstr ""
+
+#: includes/dienste-texte.php:172
+msgid "The category is left open, for the same reason as with the other payment providers. The cookie list Klarna publishes describes klarna.com itself and not the checkout in a merchant shop - cookie names and storage periods therefore say \"no information\" here."
+msgstr ""
+
+#: includes/dienste-texte.php:174
+msgid "Shows the Apple Pay button and handles the payment with it."
+msgstr ""
+
+#: includes/dienste-texte.php:176
+msgid "The script is loaded from an Apple server."
+msgstr ""
+
+#: includes/dienste-texte.php:178
+msgid "Apple Distribution International Limited, Ireland"
+msgstr ""
+
+#: includes/dienste-texte.php:180
+msgid "Apple Pay has no extension of its own - it is a button inside the checkouts of other providers, among them PayPal and Mollie. The category is left open for the same reason as there. Apple names no cookies and no storage periods for Apple Pay."
+msgstr ""
+
+#: includes/dienste-texte.php:182
+msgid "Shows the Google Pay button and handles the payment with it."
+msgstr ""
+
+#: includes/dienste-texte.php:184
+msgid "The script is loaded from a Google server."
+msgstr ""
+
+#: includes/dienste-texte.php:186
+msgid "Google Ireland Limited"
+msgstr ""
+
+#: includes/dienste-texte.php:188
+msgid "Google Pay has no extension of its own either - it is a button inside the checkouts of other providers. The category is left open for the same reason. Google publishes no list of cookies for it."
+msgstr ""
+
+#: includes/dienste-texte.php:190
+msgid "Handles the payment and renders the card fields."
+msgstr ""
+
+#: includes/dienste-texte.php:192
+msgid "The script is loaded from a Mollie server."
+msgstr ""
+
+#: includes/dienste-texte.php:194
+msgid "Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Netherlands"
+msgstr ""
+
+#: includes/dienste-texte.php:196
+msgid "The category is left open, for the same reason as with the other payment providers. Mollie’s privacy statement names no legal entity, no cookie names and no storage periods; only the company details of the imprint are documented."
+msgstr ""
+
+#: includes/dienste-texte.php:198
+msgid "The script is loaded from a Stripe server on every page that shows a payment form."
+msgstr ""
+
+#: includes/dienste-texte.php:200
+msgid "Stripe Payments Europe, Limited, Ireland"
+msgstr ""
+
+#: includes/dienste-texte.php:202
+msgid "The category is left open, for the same reason as with the other payment providers. Stripe refers to its dashboard for cookie names and storage periods instead of naming them, so those fields say \"no information\" here. The transfer to third countries is the one statement Stripe does document."
+msgstr ""
+
+#: includes/dienste-texte.php:204
+msgid "Handles the payment and shows the Amazon Pay button."
+msgstr ""
+
+#: includes/dienste-texte.php:206
+msgid "The script is loaded from an Amazon server."
+msgstr ""
+
+#: includes/dienste-texte.php:208
+msgid "Amazon Payments Europe, S.C.A., 38 avenue J.F. Kennedy, L-1855 Luxembourg"
+msgstr ""
+
+#: includes/dienste-texte.php:210
+msgid "The category is left open, for the same reason as with the other payment providers. Amazon states that it uses cookies for Amazon Pay but names neither the cookies nor their storage periods."
+msgstr ""
+
+#: includes/dienste-texte.php:212
+msgid "Stores the visitor's consent decision, so that only the services consented to are loaded and the banner does not appear again on every page."
+msgstr ""
+
+#: includes/dienste-texte.php:214
+msgid "365 days by default. The period can be changed in the plugin settings."
+msgstr ""
+
+#: includes/dienste-texte.php:216
+msgid "DT PM GmbH, Forckenbeckstr. 10, 48431 Rheine, Germany"
+msgstr ""
+
+#. translators: %s: Name der Erweiterung.
+#: includes/origin.php:817
+#, php-format
+msgid "comes from %s"
+msgstr ""
+
+#: includes/origin.php:825
+msgid "not found in any installed extension"
+msgstr ""
+
+#: includes/origin.php:828
+msgid "origin not yet determined"
+msgstr ""
+
+#: includes/registry.php:36
+msgid "Required for the website to perform its basic functions. Without these cookies the site does not work."
+msgstr ""
+
+#: includes/registry.php:42
+msgid "Analysis of usage in order to improve the website."
+msgstr ""
+
+#: includes/registry.php:48
+msgid "Delivery and measurement of advertising, including on other websites."
+msgstr ""
+
+#: includes/registry.php:54
+msgid "Embedded content from third-party providers, such as videos or maps."
+msgstr ""
+
+#: includes/registry.php:90
+msgid "Your consent"
+msgstr ""
+
+#: includes/registry.php:91
+msgid "We use cookies and embed third-party services. Some of them are required to operate the website; everything else is used only with your consent. By giving it, you also consent to the storing of and access to information on your device and to the subsequent processing of your data (Art. 6(1)(a) GDPR). You can withdraw your consent at any time. Withdrawal does not affect the lawfulness of processing carried out before it."
+msgstr ""
+
+#: includes/registry.php:92
+msgid "Settings"
+msgstr ""
+
+#: includes/registry.php:93
+msgid "Save selection"
+msgstr ""
+
+#: includes/registry.php:94
+msgid "Cookie settings"
+msgstr ""
+
+#. translators: %s: Name des Anbieters, etwa "YouTube".
+#: includes/registry.php:100
+#, php-format
+msgid "This content is provided by %s. Loading it transmits data to the provider, including your IP address."
+msgstr ""
+
+#: includes/registry.php:101
+msgid "Load content"
+msgstr ""
+
+#: includes/registry.php:107
+msgid "Your decision could not be saved. Please allow cookies for this website and try again. As long as nothing can be saved, everything remains blocked."
+msgstr ""
+
+#: includes/registry.php:160
+msgid "Accept all"
+msgstr ""
+
+#: includes/registry.php:161
+msgid "Reject all"
+msgstr ""
+
+#: includes/registry.php:180
+msgid "Press Escape to reject all."
+msgstr ""
+
+#: includes/registry.php:181
+msgid "Press Escape to close this dialog."
+msgstr ""
+
+#: includes/registry.php:2132
+msgid "The provider states nothing about this. You can enter it yourself in the service list."
+msgstr ""
+
+#: includes/registry.php:2178
+msgid "Adequacy decision of the European Commission"
+msgstr ""
+
+#: includes/registry.php:2179
+msgid "Standard contractual clauses of the European Commission"
+msgstr ""
+
+#: admin/js/policy-block.js:24
+#: admin/js/policy-block.js:46
+msgid "Cookie declaration"
+msgstr ""
+
+#: admin/js/policy-block.js:25
+msgid "Lists the registered services with provider, purpose, storage period, third country and cookie names - from the same source as the banner."
+msgstr ""
+
+#: admin/js/policy-block.js:52
+msgid "When the page is displayed, all registered services appear here with provider, purpose, storage period, third country and cookie names. The details come from the same source as the banner and change with it - they are not copied into this post."
+msgstr ""

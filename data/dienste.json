@@ -1,0 +1,1581 @@
+{
+    "schema": 1,
+    "dienste": [
+        {
+            "id": "google-analytics-4",
+            "name": "Google Analytics 4",
+            "category": "statistics",
+            "purpose": "Measures and evaluates visitor behaviour in order to analyse how the website is used.",
+            "note": "The cookie _ga_<property ID> carries the ID of your property in its name and must therefore be added by hand.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "2 years for _ga and _ga_<property ID>, 24 hours for _gid.",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [
+                "_ga",
+                "_ga_*",
+                "_gid"
+            ],
+            "handle_patterns": [
+                "google-analytics",
+                "googleanalytics",
+                "ga4"
+            ],
+            "host_patterns": [
+                "google-analytics.com",
+                "analytics.google.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://business.safety.google/adscookies/",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://support.google.com/analytics/answer/12159447 - am 13.09.2026 gelesen. Google beschreibt Analytics dort als Dienst, der Daten der Website sammelt und daraus Berichte zur Nutzung erstellt."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "google-tag-manager",
+            "name": "Google Tag Manager",
+            "category": "",
+            "purpose": "Loads and manages further scripts.",
+            "data_transfer": "Which data is processed in doing so depends solely on which services are set up in the container.",
+            "note": "The category is left open because it cannot be determined here: the container measures nothing itself but loads other services. Add the loaded services individually - then the plugin also holds back what the container starts, not just the container.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "The container itself sets no cookie.",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [],
+            "sets_no_cookies": true,
+            "handle_patterns": [
+                "google-tag-manager",
+                "gtm",
+                "gtag"
+            ],
+            "host_patterns": [
+                "googletagmanager.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://business.safety.google/adscookies/ - Google führt dort für den Container kein eigenes Cookie auf.",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://support.google.com/tagmanager/answer/6102821 - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Google beschreibt den Tag Manager dort als Werkzeug, um Tags auf der Website einzurichten und zu verwalten, ohne den Code der Website zu aendern."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/"
+                },
+                "sets_no_cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/ - Google fuehrt dort fuer den Container kein eigenes Cookie auf. Dieselbe Quelle belegt duration."
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "google-fonts-extern",
+            "name": "Google Fonts (loaded externally)",
+            "category": "external_media",
+            "purpose": "Loads fonts from Google servers.",
+            "data_transfer": "In doing so the visitor's IP address is transmitted to Google.",
+            "note": "Anyone who serves the fonts locally instead needs no consent for them and has the matter off the table. That is usually the better way.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "keine-angabe",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [],
+            "handle_patterns": [
+                "google-fonts",
+                "googlefonts"
+            ],
+            "host_patterns": [
+                "fonts.googleapis.com",
+                "fonts.gstatic.com"
+            ],
+            "iframe_hosts": [],
+            "blockable": true,
+            "selfhost": true,
+            "source": "LG München I, Urteil vom 20.01.2022, Az. 3 O 17493/20 (Übermittlung der IP-Adresse ohne Einwilligung).",
+            "checked": "2026-08-26",
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.google.com/fonts/docs/getting_started - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Google zeigt dort die Einbindung ueber fonts.googleapis.com - die Schriften kommen von Google-Servern."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "bringt_mit": {
+                    "art": "messung",
+                    "quelle": "Abruf von https://fonts.googleapis.com/css2?family=Inter am 09.09.2026; das ausgelieferte Stylesheet nennt genau einen weiteren Host: fonts.gstatic.com."
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            },
+            "bringt_mit": [
+                {
+                    "host": "fonts.gstatic.com",
+                    "was": "the font files themselves"
+                }
+            ]
+        },
+        {
+            "id": "woocommerce-warenkorb",
+            "name": "WooCommerce - cart and session",
+            "category": "necessary",
+            "purpose": "Remembers the contents of the cart and assigns the session to the right customer. Without these cookies the ordering process does not work.",
+            "note": "Strictly necessary for the ordering process and therefore not deselectable. The service belongs in the list all the same - the banner has to state what is being set.",
+            "provider": "Operator of this website",
+            "duration": "woocommerce_cart_hash and woocommerce_items_in_cart: session. wp_woocommerce_session_: 2 days.",
+            "third_country": false,
+            "third_country_name": "",
+            "cookies": [
+                "woocommerce_cart_hash",
+                "woocommerce_items_in_cart",
+                "wp_woocommerce_session_"
+            ],
+            "handle_patterns": [
+                "wc-cart-fragments",
+                "woocommerce-cart-fragments",
+                "wc-cart",
+                "wc-checkout"
+            ],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://woocommerce.com/document/woocommerce-cookies/",
+            "checked": "2026-08-26",
+            "belege": {
+                "provider": {
+                    "art": "messung",
+                    "quelle": "Messung mit docker/messung-woocommerce-wegwerf.sh am 09.09.2026, WooCommerce 11.1.0 auf WordPress 7.1: woocommerce_items_in_cart und woocommerce_cart_hash liegen mit Domain localhost auf dem Host des Betreibers, beide fuer die Sitzung."
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://woocommerce.com/document/woocommerce-cookies/"
+                },
+                "third_country": {
+                    "art": "messung",
+                    "quelle": "Messung mit docker/messung-woocommerce-wegwerf.sh am 09.09.2026, WooCommerce 11.1.0 auf WordPress 7.1: woocommerce_items_in_cart und woocommerce_cart_hash liegen mit Domain localhost auf dem Host des Betreibers, beide fuer die Sitzung."
+                },
+                "third_country_name": {
+                    "art": "messung",
+                    "quelle": "Messung mit docker/messung-woocommerce-wegwerf.sh am 09.09.2026, WooCommerce 11.1.0 auf WordPress 7.1: woocommerce_items_in_cart und woocommerce_cart_hash liegen mit Domain localhost auf dem Host des Betreibers, beide fuer die Sitzung."
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://woocommerce.com/document/woocommerce-cookies/"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                }
+            }
+        },
+        {
+            "id": "woocommerce-auftragszuordnung",
+            "name": "WooCommerce - order attribution (Sourcebuster)",
+            "category": "marketing",
+            "purpose": "Records which source a visitor arrived through and assigns the later order to that source.",
+            "note": "This service is missing from many ready-made cookie lists because WooCommerce introduced it later. It is the most common blind spot in WooCommerce shops.",
+            "provider": "keine-angabe",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [
+                "sbjs_current",
+                "sbjs_current_add",
+                "sbjs_first",
+                "sbjs_first_add",
+                "sbjs_migrations",
+                "sbjs_session",
+                "sbjs_udata"
+            ],
+            "handle_patterns": [
+                "sourcebuster",
+                "wc-order-attribution"
+            ],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://wp-kama.com/plugin/woocommerce/hook/wc_order_attribution_cookie_lifetime_months - dort ist der Standardwert 0.00001 Monate dokumentiert, was Sourcebuster auf Sitzungsdauer zwingt.",
+            "checked": "2026-08-26",
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://woocommerce.com/document/order-attribution-tracking/ - am 13.09.2026 gelesen. WooCommerce beschreibt dort, dass die Herkunft des Besuchs per Cookie festgehalten und der Bestellung zugeordnet wird."
+                },
+                "provider": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "beobachtung",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                }
+            }
+        },
+        {
+            "id": "youtube",
+            "name": "YouTube",
+            "category": "external_media",
+            "purpose": "Playback of embedded videos.",
+            "data_transfer": "Data is transmitted to Google as soon as the player loads.",
+            "note": "Embedding via youtube-nocookie.com requires consent as well - the player is loaded from a Google server, and the IP address is transmitted in the process.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "VISITOR_INFO1_LIVE and __Secure-YNID: 6 months. __Secure-YENID: 13 months. PREF: 8 months from last use. YSC: session.",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [
+                "VISITOR_INFO1_LIVE",
+                "YSC",
+                "PREF",
+                "__Secure-YNID",
+                "__Secure-YENID"
+            ],
+            "handle_patterns": [
+                "youtube"
+            ],
+            "host_patterns": [
+                "youtube.com",
+                "youtube-nocookie.com",
+                "ytimg.com"
+            ],
+            "iframe_hosts": [
+                "youtube.com",
+                "youtube-nocookie.com",
+                "youtu.be"
+            ],
+            "source": "https://policies.google.com/technologies/cookies",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.google.com/youtube/player_parameters - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Google beschreibt dort, wie der YouTube-Player in eine Website eingebettet wird."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/technologies/cookies"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/technologies/cookies"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "iframe_hosts": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "google-ads",
+            "name": "Google Ads / DoubleClick",
+            "category": "marketing",
+            "purpose": "Delivery and measurement of advertising, including on other websites, and attribution of orders to ads.",
+            "note": "",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "IDE: 13 months in the EEA and the United Kingdom, 24 months elsewhere. RUL: 12 months. DSID: 2 weeks. test_cookie: 15 minutes.",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [
+                "IDE",
+                "DSID",
+                "RUL",
+                "test_cookie"
+            ],
+            "handle_patterns": [
+                "google-ads",
+                "gtag-ads",
+                "google-conversion"
+            ],
+            "host_patterns": [
+                "doubleclick.net",
+                "googleadservices.com",
+                "googlesyndication.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://business.safety.google/adscookies/",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name",
+                "note"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/ - am 13.09.2026 gelesen. Google nennt dort Auslieferung und Darstellung von Anzeigen auch auf Partnerseiten, Messung der Wirksamkeit und das Conversion-Cookie."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://business.safety.google/adscookies/"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "google-recaptcha",
+            "name": "Google reCAPTCHA",
+            "category": "",
+            "purpose": "Distinguishes human visitors from automated access, typically on forms and at the checkout.",
+            "note": "Google describes _GRECAPTCHA as necessary for risk analysis. Whether its use is therefore permitted without consent is disputed; the transmission to Google takes place in any case. The category is left open - no plugin may take that decision off your hands.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "Google states no storage period for _GRECAPTCHA (checked on 2026-08-26).",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [
+                "_GRECAPTCHA"
+            ],
+            "handle_patterns": [
+                "recaptcha"
+            ],
+            "host_patterns": [
+                "recaptcha.net"
+            ],
+            "iframe_hosts": [],
+            "source": "https://developers.google.com/recaptcha/docs/faq",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.google.com/recaptcha/docs/faq"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.google.com/recaptcha/docs/faq"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "matomo-selbst-betrieben",
+            "name": "Matomo (self-hosted)",
+            "category": "statistics",
+            "purpose": "Measures and evaluates how the website is used.",
+            "note": "These details apply to a self-hosted installation. Anyone using Matomo Cloud has a provider and, depending on the location, a transfer - then provider and third country have to be added by hand.",
+            "provider": "Operator of this website",
+            "duration": "_pk_id: 13 months. _pk_ref: 6 months. _pk_ses and _pk_cvar: 30 minutes. _pk_testcookie: expires immediately.",
+            "third_country": false,
+            "third_country_name": "",
+            "cookies": [
+                "_pk_id",
+                "_pk_ses",
+                "_pk_ref",
+                "_pk_cvar",
+                "_pk_testcookie"
+            ],
+            "handle_patterns": [
+                "matomo",
+                "piwik"
+            ],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://matomo.org/faq/general/faq_146/",
+            "checked": "2026-08-26",
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/ - am 13.09.2026 gelesen. Matomo beschreibt dort die Cookies seines Zaehlcodes, die Interaktionen auf der Website fuer die Auswertung erfassen."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/"
+                },
+                "third_country_name": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/"
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://matomo.org/faq/general/faq_146/"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                }
+            }
+        },
+        {
+            "id": "cloudflare",
+            "name": "Cloudflare",
+            "category": "",
+            "purpose": "Protection against automated access and load balancing. Set by the upstream service, not by the website itself.",
+            "note": "The category is left open. Security cookies are widely regarded as strictly necessary - whether that applies here depends on what you use Cloudflare for. This plugin does not make that classification for you.",
+            "provider": "Cloudflare, Inc., USA",
+            "duration": "__cf_bm: 30 minutes without activity. __cflb: session, at most 24 hours. cf_ob_info and cf_use_ob: 30 seconds. For the remaining ones Cloudflare states no period.",
+            "third_country": true,
+            "third_country_name": "USA",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [
+                "__cf_bm",
+                "__cflb",
+                "__cfruid",
+                "_cfuvid",
+                "cf_clearance"
+            ],
+            "handle_patterns": [],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/",
+            "checked": "2026-08-26",
+            "eigennamen": [
+                "name",
+                "provider"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/ - am 13.09.2026 gelesen. Cloudflare nennt dort Schutz vor schaedlichem Verkehr, Lastverteilung (__cflb) und dass Cloudflare die Cookies setzt."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                },
+                "third_country_name": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+                }
+            }
+        },
+        {
+            "id": "meta-pixel",
+            "name": "Meta Pixel (Facebook)",
+            "category": "marketing",
+            "purpose": "Measures which visitors buy something after seeing an ad on Facebook or Instagram, and builds audiences for further advertising.",
+            "data_transfer": "The attribution happens at Meta, not on this website.",
+            "note": "The pixel sets these two cookies on YOUR domain - they therefore appear in the cookie list of your own shop. Meta also sets cookies on facebook.com (among them fr); those are not listed here because Meta publishes no reliable list of them with names and periods. If you load the pixel through Google Tag Manager, this plugin only holds it back if you keep it here as a service of its own - blocking the container alone is not always enough.",
+            "provider": "Meta Platforms Ireland Limited, Block J, Serpentine Avenue, Dublin 4, Ireland",
+            "duration": "_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: open the developer tools, section \"Application\" or \"Storage\", then Cookies, column \"Expires\".",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [
+                "_fbp",
+                "_fbc"
+            ],
+            "handle_patterns": [
+                "facebook-pixel",
+                "meta-pixel",
+                "fbevents",
+                "woocommerce-facebook",
+                "facebook-for-woocommerce"
+            ],
+            "host_patterns": [
+                "connect.facebook.net",
+                "facebook.net",
+                "facebook.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc (Namen _fbp und _fbc; 90 Tage für _fbc). Zur fehlenden Dauer von _fbp: Cookie-Richtlinie von Meta, https://www.facebook.com/privacy/policies/cookies/, am 27.08.2026 durchgesehen - dort keine Dauerangabe.",
+            "checked": "2026-08-27",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.facebook.com/docs/meta-pixel/ - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Meta nennt dort das Erfassen der Aktivitaet auf der Website, das Messen der Wirksamkeit von Anzeigen und das Bilden eigener Zielgruppen fuer Werbung."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://www.facebook.com/legal/terms/businesstools - am 09.10.2026 gelesen. Abschnitt 5.a nennt fuer den EWR Meta Platforms Ireland Limited als den fuer die Business Tools - dazu gehoert der Pixel - verantwortlichen Vertragspartner. Das Dokument belegt die Gesellschaft, nicht die Cookiedauern; dafuer bleibt 'source' stehen."
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc / https://www.facebook.com/privacy/policies/cookies/"
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                }
+            }
+        },
+        {
+            "id": "google-maps",
+            "name": "Google Maps",
+            "category": "external_media",
+            "purpose": "Displays a map.",
+            "data_transfer": "The visitor's IP address is transmitted to Google as soon as the map loads.",
+            "note": "The usual embedding goes through www.google.com/maps/embed. This plugin distinguishes embedded content by server only - and reCAPTCHA also lives on google.com. Blocking by server alone would therefore break forms and is deliberately not entered here. A workable way: load the map only after consent and show a preview image with a link until then.",
+            "provider": "Google Ireland Limited, Dublin, Ireland",
+            "duration": "On your own domain the map sets no cookie. When its servers are called, Google sets cookies on its own domains; for NID Google states 6 months from last use. Google does not publish a map-specific list (checked on 2026-08-27).",
+            "third_country": true,
+            "third_country_name": "keine-angabe",
+            "garantie": "angemessenheitsbeschluss",
+            "cookies": [],
+            "handle_patterns": [
+                "google-maps",
+                "googlemaps",
+                "gmaps"
+            ],
+            "host_patterns": [
+                "maps.googleapis.com",
+                "maps.google.com",
+                "maps.gstatic.com"
+            ],
+            "iframe_hosts": [
+                "maps.google.com"
+            ],
+            "source": "https://policies.google.com/technologies/cookies (NID, 6 Monate); zur Übertragung der IP-Adresse beim Abruf von Google-Servern LG München I, Urteil vom 20.01.2022, Az. 3 O 17493/20.",
+            "checked": "2026-08-27",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://developers.google.com/maps/documentation/embed/get-started - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Google beschreibt dort das Einbetten einer interaktiven Karte in eine Webseite."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/technologies/cookies"
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "iframe_hosts": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://policies.google.com/privacy/frameworks"
+                }
+            }
+        },
+        {
+            "id": "vimeo",
+            "name": "Vimeo",
+            "category": "external_media",
+            "purpose": "Playback of embedded videos.",
+            "data_transfer": "Data is transmitted to Vimeo as soon as the player loads.",
+            "note": "Vimeo sets these cookies on its own domain, not on yours - they therefore do not appear in the cookie list of your own shop. They require consent all the same: what matters is the storing of and access to information on the visitor's device, not the domain the cookie belongs to. Vimeo also names cookies that only occur in special cases (password protection, webinar registration, registration form) as well as Cloudflare cookies; see the Cloudflare entry for those. Note: \"player\" and \"flags\" are very generic names. If the setup assistant finds a cookie of that name on your own domain, it will suggest Vimeo - and that may be wrong. Confirm the suggestion only if you actually use Vimeo.",
+            "provider": "Vimeo.com, Inc., 330 West 34th Street, 10th Floor, New York, NY 10001, USA",
+            "duration": "vuid: 2 years. player: 1 year. flags: 1 year. player_clearance: 7 days.",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [
+                "vuid",
+                "player",
+                "flags",
+                "player_clearance"
+            ],
+            "handle_patterns": [
+                "vimeo"
+            ],
+            "host_patterns": [
+                "vimeo.com",
+                "player.vimeo.com",
+                "vimeocdn.com"
+            ],
+            "iframe_hosts": [
+                "vimeo.com",
+                "player.vimeo.com"
+            ],
+            "source": "https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies",
+            "checked": "2026-08-27",
+            "eigennamen": [
+                "name",
+                "provider"
+            ],
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies - am 13.09.2026 gelesen. Belegt ist nur der Zweck; der Uebermittlungssatz steht seit 0.37.0 in data_transfer. Vimeo beschreibt dort seinen einbettbaren Videoplayer und die Cookies, die er setzt."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://vimeo.com/legal/privacy/policy.md - am 09.10.2026 gelesen. Dort genannt als die verantwortliche Gesellschaft. Dasselbe Dokument nennt einen Vertreter in der EU (Bending Spoons S.p.A., Via Nino Bonnet 10, 20154 Milano, Italien) sowie Standardvertragsklauseln und das EU-US Data Privacy Framework - beides gehoert zur Uebermittlungsfrage und damit in die juristische Durchsicht, nicht in dieses Feld."
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies"
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "iframe_hosts": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                }
+            }
+        },
+        {
+            "id": "trusted-shops",
+            "name": "Trusted Shops (Trustbadge and widgets)",
+            "category": "external_media",
+            "purpose": "Displays trust marks and reviews.",
+            "data_transfer": "The component is loaded from Trusted Shops servers.",
+            "note": "The provider is based in Germany, so no third country is entered. Check this again if you use Trustbadge AI+ - further processors may be added there. The source writes the metadata cookie as \"TRSTD_ID_TOKEN + _METADATA\"; the name entered here, TRSTD_ID_TOKEN_METADATA, is the obvious reading and should be verified against your own installation.",
+            "provider": "Trusted Shops SE, Cologne, Germany",
+            "duration": "Trusted Shops states that embedding widgets sets no cookies as a rule; the exceptions are Trustbadge AI+ and the #trstd login. For TRSTD_ID_TOKEN_METADATA Trusted Shops states 400 days from a successful login. For the remaining cookies Trusted Shops states no storage period (checked on 2026-08-27).",
+            "third_country": false,
+            "third_country_name": "",
+            "cookies": [
+                "TRSTD_ID_TOKEN",
+                "TRSTD_ID_TOKEN_METADATA",
+                "TRSTD_CC",
+                "TRSTD_CV"
+            ],
+            "handle_patterns": [
+                "trustbadge",
+                "trusted-shops",
+                "trustedshops"
+            ],
+            "host_patterns": [
+                "trustedshops.com",
+                "trustedshops.de",
+                "trustedshops.eu",
+                "etrusted.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies",
+            "checked": "2026-08-27",
+            "belege": {
+                "provider": {
+                    "art": "nicht-pruefbar",
+                    "quelle": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies"
+                },
+                "duration": {
+                    "art": "nicht-pruefbar",
+                    "quelle": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies"
+                },
+                "third_country": {
+                    "art": "nicht-pruefbar",
+                    "quelle": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies"
+                },
+                "third_country_name": {
+                    "art": "nicht-pruefbar",
+                    "quelle": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies"
+                },
+                "cookies": {
+                    "art": "nicht-pruefbar",
+                    "quelle": "https://help.etrusted.com/hc/de/articles/28996215262226-Arbeitshilfe-Datenschutz-Informationen-zu-Cookies"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "host_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                }
+            }
+        },
+        {
+            "id": "polylang",
+            "name": "Polylang (language selection)",
+            "category": "necessary",
+            "purpose": "Remembers the language chosen by the visitor so that the website appears in that language on the next visit.",
+            "note": "A cookie that only records the language chosen by the visitor is widely regarded as strictly necessary. If the name is changed through the constant PLL_COOKIE, this plugin no longer recognises the cookie - enter the changed name by hand in that case.",
+            "provider": "WP SYNTEX, S.A.R.L., 8 rue Joseph Cugnot, 38307 Bourgoin-Jallieu, France",
+            "duration": "pll_language: 1 year in the delivered state. The filter pll_cookie_expiration can change it - check whether that has happened in your installation.",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [
+                "pll_language"
+            ],
+            "handle_patterns": [],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://polylang.pro/doc/is-polylang-compatible-with-the-eu-cookie-law/",
+            "checked": "2026-08-27",
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://polylang.pro/doc/is-polylang-compatible-with-the-eu-cookie-law/ - am 13.09.2026 gelesen. Polylang schreibt dort, dass ein Cookie die gewaehlte Sprache fuer den naechsten Besuch speichert."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://polylang.pro/privacy-policy/ - am 09.10.2026 gelesen. Dort genannt als die verantwortliche Gesellschaft, mit Anschrift und Handelsregistereintrag RCS 819 143 645 Vienne."
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://polylang.pro/doc/is-polylang-compatible-with-the-eu-cookie-law/"
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://polylang.pro/doc/is-polylang-compatible-with-the-eu-cookie-law/"
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                }
+            }
+        },
+        {
+            "id": "wpml",
+            "name": "WPML and WooCommerce Multilingual (language and currency)",
+            "category": "necessary",
+            "purpose": "Remembers the chosen language and - in the shop - the chosen currency, so that both survive a page change.",
+            "note": "Language and currency selection are widely regarded as strictly necessary. Automatic language redirection by browser language is a different matter: there the visitor's choice is not stored, an assignment is made instead - examine that case separately if you have the redirection switched on. wp-wpml_current_admin_language_ carries a checksum in its name and is therefore entered as a prefix.",
+            "provider": "OnTheGoSystems Limited, 22/F 3 Lockhart Road, Wanchai, Hong Kong, China",
+            "duration": "WPML lists its cookies with names and purposes but states no storage period for any of them (checked on 2026-08-27). The actual period can be read off your own installation in the browser.",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [
+                "wp-wpml_current_language",
+                "wp-wpml_current_admin_language_",
+                "_icl_visitor_lang_js",
+                "wpml_browser_redirect_test",
+                "client_currency",
+                "client_currency_language",
+                "_wcml_order_currency",
+                "_wcml_reports_currency",
+                "_wcml_dashboard_currency"
+            ],
+            "handle_patterns": [
+                "wpml"
+            ],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "https://wpml.org/documentation/support/browser-cookies-stored-wpml/",
+            "checked": "2026-08-27",
+            "belege": {
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://wpml.org/documentation/support/browser-cookies-stored-wpml/ - am 13.09.2026 gelesen. WPML nennt dort das Cookie fuer die aktuelle Sprache und client_currency fuer die gewaehlte Waehrung ueber Seiten hinweg."
+                },
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://wpml.org/documentation/privacy-policy-and-gdpr-compliance/ - am 09.10.2026 gelesen. Dort genannt als die verantwortliche Gesellschaft, mit Anschrift in Hongkong. Das Dokument nennt einen Auftragsverarbeitungsvertrag, aber keinen Uebermittlungsmechanismus; die Bewertung dieses Umstands gehoert in die juristische Durchsicht."
+                },
+                "duration": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://wpml.org/documentation/support/browser-cookies-stored-wpml/"
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://wpml.org/documentation/support/browser-cookies-stored-wpml/"
+                },
+                "handle_patterns": {
+                    "art": "beobachtung",
+                    "quelle": "nicht aufgeschrieben (Bestand vor der Umstellung)"
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                }
+            }
+        },
+        {
+            "id": "paypal",
+            "name": "PayPal",
+            "category": "",
+            "purpose": "Handles the payment.",
+            "data_transfer": "The button and the payment form are loaded from PayPal servers on every page that shows them.",
+            "note": "The category is left open. Whether the script is strictly necessary depends on where it loads - in the checkout of a customer who has chosen PayPal it serves the requested service, on every page of the shop it does not. PayPal names cookie categories but no cookie names and no storage periods, so those fields say \"no information\" here instead of an invented number.",
+            "provider": "PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "ppcp-smart-button",
+                "ppcp-checkout-block",
+                "ppcp-fraudnet",
+                "ppcp-vault-component",
+                "wc-ppcp-sdk-v6-boot",
+                "ppcp-advanced-card-checkout-block",
+                "wc-ppcp-sdk-v6-blocks"
+            ],
+            "host_patterns": [
+                "www.paypal.com",
+                "www.paypalobjects.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://www.paypal.com/de/webapps/mpp/imprint",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "bringt_mit": [
+                {
+                    "host": "www.paypalobjects.com",
+                    "was": "images and the insights script"
+                },
+                {
+                    "host": "js.braintreegateway.com",
+                    "was": "the card fields of the advanced card checkout"
+                }
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://www.paypal.com/de/webapps/mpp/imprint"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, assets/ppcp-applepay-js-boot.js:1 (www.paypal.com/sdk/js)"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "messung",
+                    "quelle": "Zwei Messungen, zwei Kassenarten. Abnahme-Instanz 11.09.2026, Blockkasse: ppcp-advanced-card-checkout-block und wc-ppcp-sdk-v6-blocks. Wegwerf-Instanz 12.09.2026, klassische Kasse, Weg Startseite-Produkt-Warenkorb-Kasse: wc-ppcp-sdk-v6-boot auf /cart und /checkout, und sonst NICHTS - die anderen sechs sind auf diesem Weg nicht aufgetreten. Sie bleiben aufgezaehlt (woocommerce-paypal-payments 4.1.3, wp_enqueue_script in modules/ppcp-button, ppcp-blocks, ppcp-sdk-v6), weil eine Kennung, die in einer anderen Einstellung laedt, ungeblockt laedt, wenn sie hier fehlt. Was aufgezaehlt und nicht gemessen ist, ist eine Moeglichkeit."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, assets/ppcp-blocks-js-checkout-block.js:1; modules/ppcp-axo/src/AxoModule.php:196"
+                },
+                "bringt_mit": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, assets/ppcp-blocks-js-advanced-card-checkout-block.js:1 (js.braintreegateway.com/web/)"
+                }
+            }
+        },
+        {
+            "id": "klarna",
+            "name": "Klarna",
+            "category": "",
+            "purpose": "Handles the payment and shows the payment options.",
+            "data_transfer": "The script is loaded from Klarna servers.",
+            "note": "The category is left open, for the same reason as with the other payment providers. The cookie list Klarna publishes describes klarna.com itself and not the checkout in a merchant shop - cookie names and storage periods therefore say \"no information\" here.",
+            "provider": "Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "klarna",
+                "klarnapayments"
+            ],
+            "host_patterns": [
+                "klarnacdn.net",
+                "js.klarna.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://cdn.klarna.com/1.0/shared/content/legal/terms/de-DE/privacy",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://cdn.klarna.com/1.0/shared/content/legal/terms/de-DE/privacy"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "klarna-payments-for-woocommerce 4.13.0, classes/class-kp-assets.php:53 und :61"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "messung",
+                    "quelle": "Wegwerf-Instanz 12.09.2026, Weg Startseite-Produkt-Warenkorb-Kasse, klassische Kasse mit eingestellter Klarna-Kasse: geladen haben klarna_payments (assets/js/klarna-payments.js) und klarnapayments (x.klarnacdn.net/kp/lib/v1/api.js), beide auf /checkout. Das Muster 'klarna' trifft NUR klarna_payments: Der Vergleich laeuft ueber Wortgrenzen, und klarnapayments hat keine - zugeordnet wurde es ueber seinen Host. Weil ein Host sich aendern kann und ein Shop ihn auch ueber den eigenen Server holen kann, steht klarnapayments jetzt als eigene Kennung hier. Aufgezaehlt und auf diesem Weg nicht aufgetreten: klarna-payments-block, klarna_express_button (klarna-payments-for-woocommerce 4.13.0)."
+                },
+                "host_patterns": {
+                    "art": "messung",
+                    "quelle": "Wegwerf-Instanz 12.09.2026: klarnacdn.net ist aufgetreten, als x.klarnacdn.net - das Muster trifft die Unterdomaene. js.klarna.com ist auf diesem Weg NICHT aufgetreten und bleibt aufgezaehlt aus klarna-payments-for-woocommerce 4.13.0, classes/class-kp-assets.php:61."
+                }
+            }
+        },
+        {
+            "id": "apple-pay",
+            "name": "Apple Pay",
+            "category": "",
+            "purpose": "Shows the Apple Pay button and handles the payment with it.",
+            "data_transfer": "The script is loaded from an Apple server.",
+            "note": "Apple Pay has no extension of its own - it is a button inside the checkouts of other providers, among them PayPal and Mollie. The category is left open for the same reason as there. Apple names no cookies and no storage periods for Apple Pay.",
+            "provider": "Apple Distribution International Limited, Ireland",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "applepay"
+            ],
+            "host_patterns": [
+                "applepay.cdn-apple.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://www.apple.com/legal/privacy/en-ww/",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://www.apple.com/legal/privacy/en-ww/"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, modules/ppcp-applepay/services.php:122"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "quelltext",
+                    "quelle": "Aufgezaehlt aus woocommerce-paypal-payments 4.1.3 (wc-ppcp-applepay) und mollie-payments-for-woocommerce 8.1.10 (mollie_wc_gateway_applepay, mollie_applepaydirect). GEMESSEN AM 12.09.2026 UND NICHT AUFGETRETEN: Apple Pay ist ein Knopf in der Kasse eines anderen Anbieters und erscheint erst mit gueltigen Haendlerdaten, ueber HTTPS und auf einer beim Anbieter angemeldeten Domain. Nichts davon hat eine Wegwerf-Instanz auf localhost. Eine Moeglichkeit, kein Vorkommen."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, modules/ppcp-applepay/services.php:122 (applepay.cdn-apple.com/jsapi/v1/apple-pay-sdk.js)"
+                }
+            }
+        },
+        {
+            "id": "google-pay",
+            "name": "Google Pay",
+            "category": "",
+            "purpose": "Shows the Google Pay button and handles the payment with it.",
+            "data_transfer": "The script is loaded from a Google server.",
+            "note": "Google Pay has no extension of its own either - it is a button inside the checkouts of other providers. The category is left open for the same reason. Google publishes no list of cookies for it.",
+            "provider": "Google Ireland Limited",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "googlepay"
+            ],
+            "host_patterns": [
+                "pay.google.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, modules/ppcp-googlepay/services.php:248"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "quelltext",
+                    "quelle": "Aufgezaehlt aus woocommerce-paypal-payments 4.1.3, wp_enqueue_script wc-ppcp-googlepay. GEMESSEN AM 12.09.2026 UND NICHT AUFGETRETEN, aus demselben Grund wie bei Apple Pay: ein Knopf in einer fremden Kasse, der gueltige Haendlerdaten und HTTPS braucht. Eine Moeglichkeit, kein Vorkommen."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-paypal-payments 4.1.3, modules/ppcp-googlepay/services.php:248 (pay.google.com/gp/p/js/pay.js)"
+                }
+            }
+        },
+        {
+            "id": "mollie",
+            "name": "Mollie",
+            "category": "",
+            "purpose": "Handles the payment and renders the card fields.",
+            "data_transfer": "The script is loaded from a Mollie server.",
+            "note": "The category is left open, for the same reason as with the other payment providers. Mollie’s privacy statement names no legal entity, no cookie names and no storage periods; only the company details of the imprint are documented.",
+            "provider": "Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Netherlands",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "mollie",
+                "gatewaySurcharge"
+            ],
+            "host_patterns": [
+                "js.mollie.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://www.mollie.com/de/impressum",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://www.mollie.com/de/impressum"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "mollie-payments-for-woocommerce 8.1.10, src/Assets/AssetsModule.php:110"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "messung",
+                    "quelle": "Wegwerf-Instanz 12.09.2026, Weg Startseite-Produkt-Warenkorb-Kasse mit eingestellter Mollie-Kasse: geladen hat gatewaySurcharge (public/js/gatewaySurcharge.min.js) auf /checkout. Die Vorlage hat es NICHT erkannt - Muster 'mollie' trifft den Namen nicht, und der Host ist der eigene Server. Deshalb steht die Kennung jetzt hier. Die uebrigen (mollie, mollie-components, mollie_block_index) sind aufgezaehlt aus mollie-payments-for-woocommerce 8.1.10 und auf diesem Weg NICHT aufgetreten - die Erweiterung holt ihre Verfahren ueber die Mollie-Schnittstelle, und mit einem Attrappen-Schluessel liefert sie keine."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "mollie-payments-for-woocommerce 8.1.10, src/Assets/AssetsModule.php:110 (js.mollie.com/v1/mollie.js)"
+                }
+            }
+        },
+        {
+            "id": "stripe",
+            "name": "Stripe",
+            "category": "",
+            "purpose": "Handles the payment and renders the card fields.",
+            "data_transfer": "The script is loaded from a Stripe server on every page that shows a payment form.",
+            "note": "The category is left open, for the same reason as with the other payment providers. Stripe refers to its dashboard for cookie names and storage periods instead of naming them, so those fields say \"no information\" here. The transfer to third countries is the one statement Stripe does document.",
+            "provider": "Stripe Payments Europe, Limited, Ireland",
+            "duration": "keine-angabe",
+            "third_country": true,
+            "third_country_name": "USA, India",
+            "garantie": "standardvertragsklauseln",
+            "cookies": [],
+            "handle_patterns": [
+                "stripe"
+            ],
+            "host_patterns": [
+                "js.stripe.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://stripe.com/privacy",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://stripe.com/legal/dpa"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-gateway-stripe 11.0.0, build/upe-classic.js:1 (js.stripe.com)"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://stripe.com/privacy"
+                },
+                "third_country_name": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://stripe.com/privacy"
+                },
+                "garantie": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://stripe.com/privacy"
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "messung",
+                    "quelle": "Wegwerf-Instanz 12.09.2026, Weg Startseite-Produkt-Warenkorb-Kasse: geladen haben stripe (js.stripe.com/dahlia/stripe.js), wc-stripe-upe-classic (build/upe-classic.js) und wc_stripe_express_checkout (build/express-checkout.js), alle drei auf /cart UND /checkout. Das Muster 'stripe' trifft alle drei. Stripe war das einzige Verfahren, das die Kasse auch als Auswahl angezeigt hat."
+                },
+                "host_patterns": {
+                    "art": "messung",
+                    "quelle": "Wegwerf-Instanz 12.09.2026: js.stripe.com ist aufgetreten, als js.stripe.com/dahlia/stripe.js auf /cart und /checkout."
+                }
+            }
+        },
+        {
+            "id": "amazon-pay",
+            "name": "Amazon Pay",
+            "category": "",
+            "purpose": "Handles the payment and shows the Amazon Pay button.",
+            "data_transfer": "The script is loaded from an Amazon server.",
+            "note": "The category is left open, for the same reason as with the other payment providers. Amazon states that it uses cookies for Amazon Pay but names neither the cookies nor their storage periods.",
+            "provider": "Amazon Payments Europe, S.C.A., 38 avenue J.F. Kennedy, L-1855 Luxembourg",
+            "duration": "keine-angabe",
+            "third_country": "keine-angabe",
+            "third_country_name": "keine-angabe",
+            "garantie": "keine-angabe",
+            "cookies": [],
+            "handle_patterns": [
+                "amazon-payments-advanced",
+                "amazon-pa"
+            ],
+            "host_patterns": [
+                "payments-amazon.com"
+            ],
+            "iframe_hosts": [],
+            "source": "https://pay.amazon.eu/help/201751600",
+            "checked": "2026-09-11",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "anbieterdokument",
+                    "quelle": "https://pay.amazon.eu/help/201751600"
+                },
+                "data_transfer": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-gateway-amazon-payments-advanced 2.6.2, includes/class-wc-gateway-amazon-payments-advanced.php:357"
+                },
+                "duration": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "third_country_name": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "garantie": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "cookies": {
+                    "art": "keine",
+                    "quelle": ""
+                },
+                "handle_patterns": {
+                    "art": "quelltext",
+                    "quelle": "Aufgezaehlt aus woocommerce-gateway-amazon-payments-advanced 2.6.2, wp_enqueue_script amazon_payments_advanced, amazon_payments_advanced_checkout. GEMESSEN AM 12.09.2026 UND NICHT AUFGETRETEN: Die Kasse war eingeschaltet (amazon_payments_advanced=ein), hat aber auf dem Weg Startseite-Produkt-Warenkorb-Kasse kein Skript angemeldet - der Express-Knopf braucht eine gueltige Haendlerkennung. Das ist keine Aussage darueber, dass diese Kennungen nicht laden, sondern dass dieser Lauf sie nicht hergestellt hat. Sie bleiben eine Moeglichkeit."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "woocommerce-gateway-amazon-payments-advanced 2.6.2, includes/class-wc-gateway-amazon-payments-advanced.php:357 und :361 (static-eu/static-na.payments-amazon.com/checkout.js)"
+                }
+            }
+        },
+        {
+            "id": "dt-consent",
+            "name": "DT-PM Consent",
+            "category": "necessary",
+            "purpose": "Stores the visitor's consent decision, so that only the services consented to are loaded and the banner does not appear again on every page.",
+            "provider": "DT PM GmbH, Forckenbeckstr. 10, 48431 Rheine, Germany",
+            "duration": "365 days by default. The period can be changed in the plugin settings.",
+            "third_country": false,
+            "cookies": [
+                "dt_consent"
+            ],
+            "handle_patterns": [],
+            "host_patterns": [],
+            "iframe_hosts": [],
+            "source": "readme.txt von DT Consent (FAQ: Which cookie does DT Consent set itself) und der Quelltext des Plugins",
+            "checked": "2026-09-13",
+            "eigennamen": [
+                "name"
+            ],
+            "belege": {
+                "provider": {
+                    "art": "quelltext",
+                    "quelle": "readme.txt, FAQ 'Which cookie does DT Consent set itself, and who provides the plugin?' (Firma und Anschrift); dt-consent.php, Kopfzeile Author: DT PM GmbH"
+                },
+                "purpose": {
+                    "art": "anbieterdokument",
+                    "quelle": "readme.txt von DT Consent, FAQ 'Which cookie does DT Consent set itself' - die eigene Selbstdarstellung. Wir sind hier der Anbieter, deshalb anbieterdokument und nicht quelltext."
+                },
+                "duration": {
+                    "art": "quelltext",
+                    "quelle": "includes/registry.php, dt_consent_get_cookie_lifetime(): get_option( 'dt_consent_cookie_lifetime_days', 365 ); frontend/js/consent.js setzt max-age daraus; readme.txt, FAQ zum eigenen Cookie"
+                },
+                "third_country": {
+                    "art": "quelltext",
+                    "quelle": "frontend/js/consent.js setzt das Cookie im Browser (document.cookie, SameSite=Lax); kein Aufruf an einen fremden Host. readme.txt, FAQ zum eigenen Cookie: 'sends it to no one'"
+                },
+                "cookies": {
+                    "art": "quelltext",
+                    "quelle": "dt-consent.php: define( 'DT_CONSENT_COOKIE', 'dt_consent' )"
+                },
+                "handle_patterns": {
+                    "art": "quelltext",
+                    "quelle": "MIT ABSICHT LEER. frontend/blocking.php haelt ein Skript auf, dessen Kennung ein Dienst in einer einwilligungspflichtigen Kategorie beansprucht - ohne Ausnahme fuer das eigene Skript. Truege diese Vorlage die Kennung dt-consent und landete sie in einer solchen Kategorie, hielte das Plugin sein eigenes Banner auf."
+                },
+                "host_patterns": {
+                    "art": "quelltext",
+                    "quelle": "Leer: frontend/banner.php, dt_consent_enqueue_assets() laedt Skript und Stildatei vom eigenen Server (DT_CONSENT_PLUGIN_URL)."
+                },
+                "iframe_hosts": {
+                    "art": "quelltext",
+                    "quelle": "Leer: Das Plugin bettet keinen fremden Inhalt ein."
+                }
+            }
+        }
+    ]
+}
