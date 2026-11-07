@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -366,6 +366,26 @@ longer overrides it - use the same specificity. Some themes were overriding
 the banner's own buttons, which is why this was needed.
 
 == Changelog ==
+
+= 1.1.5 =
+**Ten notices rewritten so that you can act on them.** They used to say what
+the plugin was missing. They now say what it costs you, and where to put it
+right.
+
+* **A service that is listed but not stopped.** The notice begins with the
+  part that matters: your banner asks permission for the service, but the
+  answer has no effect - it loads even when the visitor says no. It then says
+  what the plugin needs in order to recognise the service, in everyday words,
+  and where to find it. The block that holds those fields now opens by
+  itself while the notice is showing; before, it stayed shut in exactly the
+  case where you needed it.
+* **A category that no longer exists. A name entered twice. Cookies that no
+  service claims. Style files that load from somewhere else.** Same
+  treatment: what it means for your site first, the field or the page to fix
+  it in last - and no term that only a developer knows.
+* Nothing you have configured is touched, and no check decides differently
+  than before. What changed is the wording, plus the one block that now opens
+  on its own.
 
 = 1.1.4 =
 **Housekeeping after the first round of the WordPress.org review.** Nothing you

@@ -50,7 +50,7 @@
 					'p',
 					null,
 					__(
-						'When the page is displayed, all registered services appear here with provider, purpose, storage period, third country and cookie names. The details come from the same source as the banner and change with it - they are not copied into this post.',
+						'On the published page this block lists every service you have entered, with provider, purpose, storage period, third country and cookie names. The list is read from your settings each time, so it stays in step with the banner - nothing is copied into this post.',
 						'dt-pm-consent'
 					)
 				)

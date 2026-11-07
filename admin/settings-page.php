@@ -517,7 +517,7 @@ function dt_consent_render_duplicate_notice( $services ) {
 				<?php
 				printf(
 					/* translators: %s: Liste von Dienstnamen. */
-					esc_html__( 'This name occurs more than once, in different categories: %s. The same service would be treated differently depending on the entry. Decide which category applies and delete the other rows.', 'dt-pm-consent' ),
+					esc_html__( 'This name is in your list more than once, with different categories: %s. A visitor who decides is then deciding for one of the rows and not for the other. Decide which category is right and delete the other rows.', 'dt-pm-consent' ),
 					esc_html( implode( ', ', $conflicts ) )
 				);
 				?>
@@ -852,7 +852,7 @@ function dt_consent_render_cookie_domain_field() {
 				</p>
 				<p class="description" style="max-width:46em">
 					<strong><?php esc_html_e( 'Please leave this off for shared domains.', 'dt-pm-consent' ); ?></strong>
-					<?php esc_html_e( 'If your website itself runs under a provider\'s subdomain (yourname.provider.com, for instance), you share the parent domain with websites that are not yours. Anyone who can set cookies there can also write a consent cookie for your site. The plugin recognises cookies from other installations and rejects them, but that is no protection against deliberate forgery - the check value is in the source of every page.', 'dt-pm-consent' ); ?>
+					<?php esc_html_e( 'Does your website run under a provider\'s subdomain, like yourname.provider.com? Then other websites at that provider share the parent domain with you and can set cookies that your site sees as well. The plugin ignores consent cookies from another installation. Such a cookie can still be imitated, though, so a shared domain stays less dependable than one of your own.', 'dt-pm-consent' ); ?>
 				</p>
 			</td>
 		</tr>
@@ -1391,7 +1391,17 @@ function dt_consent_service_defects( $service, $categories ) {
 	if ( '' === trim( $slug ) ) {
 		$defects[] = array(
 			'key'   => 'no_category',
-			'text'  => __( 'No category selected: the service is held back, but the banner offers no switch for it - the visitor can never release it.', 'dt-pm-consent' ),
+			/*
+			 * Auch hier gilt der Befund vom 05.11.2026: erst der Mangel, dann
+			 * das Feld, in dem er behoben wird.
+			 *
+			 * „BELOW" UND NICHT „ABOVE", und das stand hier erst falsch: Die
+			 * Maengelbox wird vor dem Raster ausgegeben, das Feld „Category"
+			 * steht darunter. Gefunden hat es die Durchsicht durch das andere
+			 * Modell, nicht ich - es war derselbe Fehler, den diese Fassung
+			 * beheben soll, nur in die andere Richtung.
+			 */
+			'text'  => __( 'No category selected: the service is held back, but the banner offers no switch for it - the visitor can never release it. Pick one in the "Category" field below.', 'dt-pm-consent' ),
 			'beleg' => __( 'Section 25(1) TDDDG; Art. 6(1)(a) GDPR', 'dt-pm-consent' ),
 		);
 
@@ -1408,7 +1418,7 @@ function dt_consent_service_defects( $service, $categories ) {
 			'key'   => 'unknown_category',
 			'text'  => sprintf(
 				/* translators: %s: Bezeichner der Kategorie. */
-				__( 'The category "%s" no longer exists: the service is held back, but the banner offers no switch for it - the visitor can never release it.', 'dt-pm-consent' ),
+				__( 'The category "%s" is not in your list any more. The banner therefore shows no switch for this service, and no visitor can ever allow it - it stays blocked for everyone. Pick an existing category in the field below.', 'dt-pm-consent' ),
 				$slug
 			),
 			'beleg' => __( 'Section 25(1) TDDDG; Art. 6(1)(a) GDPR', 'dt-pm-consent' ),
@@ -1513,10 +1523,40 @@ function dt_consent_service_defects( $service, $categories ) {
 		|| ! empty( $service['script_hosts'] )
 		|| '' !== trim( (string) ( isset( $service['inline_script'] ) ? $service['inline_script'] : '' ) );
 
+	/*
+	 * DIE MELDUNG SAGT, WAS ES KOSTET - UND ZWAR OHNE FACHWORT.
+	 *
+	 * Dieser Satz ist am 05.11.2026 zweimal umgeschrieben worden, und beide
+	 * Male hat DT den Mangel benannt.
+	 *
+	 * ERSTER STAND: „Neither a script handle nor an iframe host nor an
+	 * inline script: this service is named, but nothing is held back."
+	 * Befund DT: „wir geben an, dass etwas fehlt, aber nicht was fehlt."
+	 * Dazu kam ein handfester Fehler: Die Bedingung darueber prueft VIER
+	 * Felder, der Satz nannte DREI - ausgerechnet „Script hosts" fehlte, und
+	 * genau das ist das Feld fuer ein Skript aus dem Beitragstext.
+	 *
+	 * ZWEITER STAND: alle vier Felder aufgezaehlt, „eines davon genuegt".
+	 * Befund DT: „Wer schreibt so etwas? Das versteht doch kein Mensch."
+	 * Auch richtig - aus „sagt nicht, was fehlt" war „sagt vier Fachwoerter"
+	 * geworden. „Skript-Handle" ist kein Wort, das ein Betreiber kennt; wer
+	 * es kennt, braucht die Meldung nicht.
+	 *
+	 * JETZT: Zuerst, was es den Betreiber kostet - er holt eine Einwilligung
+	 * ein, die nichts bewirkt. Das ist die einzige Zeile, die jeder
+	 * versteht, und die einzige, die zum Handeln bringt. Dann, wonach das
+	 * Plugin sucht, in Alltagsworten: eine Internetadresse. Dann, wo sie zu
+	 * finden ist: unter „Pruefung".
+	 *
+	 * KEIN FELDNAME STEHT MEHR IM SATZ, und keiner fehlt: Der Block mit den
+	 * Feldern klappt in genau diesem Fall auf (siehe weiter unten). Wer
+	 * hinsieht, sieht sie - beschriftet, mit ihren Beispielen daneben. Ein
+	 * Name im Fliesstext ist keine Hilfe, wenn das Feld daneben steht.
+	 */
 	if ( ! $blockt ) {
 		$defects[] = array(
 			'key'   => 'blocks_nothing',
-			'text'  => __( 'Neither a script handle nor an iframe host nor an inline script: this service is named, but nothing is held back.', 'dt-pm-consent' ),
+			'text'  => __( 'Your banner asks permission for this service, but the answer has no effect: the service loads even when the visitor says no. For the plugin to stop it, it has to know how to recognise it. Usually that is the internet address the service is loaded from. Under "Scan" you can see which addresses your pages load.', 'dt-pm-consent' ),
 			'beleg' => __( 'Section 25(1) TDDDG', 'dt-pm-consent' ),
 		);
 	}
@@ -1994,7 +2034,31 @@ function dt_consent_render_service_row( $index, $service, $categories, $doppelt 
 			</label>
 		</p>
 
-		<details class="dtc-service-group" <?php echo $technisch_gefuellt ? 'open' : ''; ?>>
+		<?php
+		/*
+		 * AUFGEKLAPPT, WENN DIE MELDUNG AUF DIESE FELDER ZEIGT.
+		 *
+		 * Zweiter Befund derselben Durchsicht (05.11.2026): Die Meldung
+		 * schickt den Betreiber zu diesen Feldern - und genau in dem Fall, in
+		 * dem sie erscheint, ist nichts ausgefuellt, also war dieser Block
+		 * ZU. Der Hinweis zeigte hinter eine geschlossene Klappe, und das ist
+		 * ein halber Hinweis. Seit die Meldung die Felder nicht mehr beim
+		 * Namen nennt, ist das Aufklappen sogar das Einzige, was sie zeigt.
+		 *
+		 * `$technisch_gefuellt` bleibt, was es war - sonst stuende der Block
+		 * bei jedem fertigen Dienst unnoetig offen. Dazu kommt nur der eine
+		 * Fall, in dem die Meldung hierher zeigt.
+		 */
+		$zeigt_hierher = false;
+
+		foreach ( $defects as $mangel ) {
+			if ( isset( $mangel['key'] ) && 'blocks_nothing' === $mangel['key'] ) {
+				$zeigt_hierher = true;
+				break;
+			}
+		}
+		?>
+		<details class="dtc-service-group" <?php echo ( $technisch_gefuellt || $zeigt_hierher ) ? 'open' : ''; ?>>
 			<summary>
 				<strong><?php esc_html_e( 'What is blocked and deleted on withdrawal', 'dt-pm-consent' ); ?></strong>
 				<?php if ( ! $technisch_gefuellt ) : ?>

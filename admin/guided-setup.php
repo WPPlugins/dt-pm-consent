@@ -1579,8 +1579,8 @@ function dt_consent_ablauf_point_satz( $punkt, $anzahl ) {
 			return sprintf(
 				/* translators: %d: Anzahl der Dienste. */
 				_n(
-					'%d service runs under "Necessary", although its template deliberately leaves the category open. Necessary is the only category that runs without consent - check that it is right here.',
-					'%d services run under "Necessary", although their templates deliberately leave the category open. Necessary is the only category that runs without consent - check that it is right here.',
+					'%d service is set to "Necessary". It therefore runs for every visitor, without anyone being asked. Our template leaves that decision open for this service, because it depends on your website. Check whether it is right for yours.',
+					'%d services are set to "Necessary". They therefore run for every visitor, without anyone being asked. Our templates leave that decision open for these services, because it depends on your website. Check whether it is right for yours.',
 					$anzahl,
 					'dt-pm-consent'
 				),

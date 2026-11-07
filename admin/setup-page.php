@@ -898,7 +898,7 @@ function dt_consent_render_cookie_assignment_block( $rows ) {
 	$origins = dt_consent_cookie_origins();
 	?>
 	<p class="description" style="max-width:52em">
-		<?php esc_html_e( 'These cookies are on your visitors\' devices but belong to no service - and therefore do not appear in the banner. Cookies that belong together are listed in one row: you decide once for the whole group.', 'dt-pm-consent' ); ?>
+		<?php esc_html_e( 'These cookies are on your visitors\' devices, but no service in your list claims them. They therefore do not appear in the banner, and nobody is asked about them. Cookies that belong together are shown in one row, so you decide once for all of them.', 'dt-pm-consent' ); ?>
 	</p>
 
 	<p class="description" style="max-width:52em">
@@ -1679,7 +1679,7 @@ function dt_consent_render_style_findings( $funde ) {
 
 	<div class="notice notice-warning inline">
 		<p style="max-width:52em">
-			<?php esc_html_e( 'These stylesheets fetch something from an external server, and the plugin does NOT hold that back - it does not read inside a stylesheet. Everything listed here loads without consent.', 'dt-pm-consent' ); ?>
+			<?php esc_html_e( 'These style files fetch something from another company\'s server, and they do so whether or not the visitor agreed. The plugin cannot prevent it: it does not read what is inside a style file. The way out is to put the file on your own server.', 'dt-pm-consent' ); ?>
 		</p>
 		<p style="max-width:52em">
 			<?php esc_html_e( 'What helps: serve the font or image yourself, or remove the reference in the theme - many themes have a setting for it.', 'dt-pm-consent' ); ?>
@@ -1982,7 +1982,7 @@ function dt_consent_render_nur_angemeldet_hinweis( $zeilen ) {
 		);
 		?>
 		<code><?php echo esc_html( implode( ', ', $kennungen ) ); ?></code>.
-		<?php esc_html_e( 'WordPress loads these only while you are logged in - a visitor never receives them, so they cannot store anything on a visitor\'s device. They were recorded because the collector itself only runs for administrators.', 'dt-pm-consent' ); ?>
+		<?php esc_html_e( 'These run only while you are logged in. A visitor never gets them, so nothing is stored on a visitor\'s device and nobody has to be asked. They are on this list only because the scan runs while you are logged in too.', 'dt-pm-consent' ); ?>
 	</p>
 	<?php
 }
