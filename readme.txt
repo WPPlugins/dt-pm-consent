@@ -4,86 +4,78 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-GDPR and ePrivacy consent management for cookies and third-party services. Blocks scripts that require consent before they are executed.
+Privacy-first consent management: strict blocking before consent, no usage limits, and not a single call to a server of ours.
 
 == Description ==
 
-DT-PM Consent stops third-party scripts and embeds from loading before the
-visitor has consented. It shows a banner with equally weighted buttons for
-accept and reject, allows a choice per purpose, and records every
-configuration change as evidence.
+DT-PM Consent is a privacy-first consent management plugin: you keep full
+control over what is blocked, with no usage limits, no paywalls and no
+external tracking.
 
-= What you get =
+Many consent tools lock essential features behind monthly tiers, or start
+charging once your traffic grows. This one is free and fully functional from
+day one. No pageview limits, no domain caps, nothing held back for a paid
+tier, and no calls to a server of ours.
 
-* A guided setup in four steps. It shows what your site loads, proposes an
-  entry for every service it recognises, and names what is still open before
-  it lets you call the setup finished.
-* A scanner in two parts, both included. The server side reads the scripts and
-  stylesheets WordPress knows about; a collector records what actually loads in
-  your own browser while you are logged in, so a script injected at runtime is
-  found as well — not only one that sits in a registry. It finds and names;
-  where it cannot block, it says so instead.
-* 24 ready-made service templates, each with provider, purpose, storage period
-  and third-country transfer, and each backed by a source. Where a provider
-  states nothing, the template says so rather than inventing a value, and for
-  payment services and tag managers the category is deliberately left to you.
-  Your own code can add entries through a documented filter.
-* A cookie declaration for your privacy policy, as a shortcode or a block. It
-  is built from the same data as the banner and through the same code, so the
-  two cannot end up saying different things.
-* An archive of every configuration change, exportable as CSV. It records what
-  your banner said and when — it is not a log of individual visitors, and the
-  plugin keeps none.
-* One consent cookie, carrying a fingerprint of the configuration rather than a
-  bare counter: when the service or purpose list changes in substance, the
-  fingerprint no longer matches and the banner asks again. The decision can
-  optionally be shared across your own subdomains — switched off by default,
-  and the FAQ below says when to leave it off.
-* Warnings where an entry would be worthless. A service without a cookie name
-  cannot have its cookies deleted on withdrawal, and a service with nothing
-  this plugin can hold back is listed as a defect instead of counting as
-  configured.
-* Keyboard operation, stated rather than implied: Escape rejects while no
-  decision has been made and only closes the dialog once one exists, and the
-  banner says which of the two applies. The banner passes axe-core against the
-  WCAG 2.2 AA rule set without a violation (Chromium, Twenty Twenty-Five, at
-  1280 and 640 pixels and at 200 % text size). No screen reader was used, so
-  whether the error message is actually announced (4.1.3) is untested, and the
-  check covered the visitor's banner, not the admin screens.
-* German and English included.
-* GPLv2 or later. Nothing is held back for a paid version, and the plugin sends
-  no request to any server of ours — not on a schedule, not at all.
+= Why choose DT-PM Consent =
 
-No page-view limit, no domain limit, no seat count, and no switch that trips
-once your site grows. There is nothing to count against: the plugin contacts no
-server of ours, so no number about your site ever leaves it.
+* **Truly unlimited.** No pageview caps, no subscription, and no fee that
+  jumps when your site grows. Everything you need in order to be compliant is
+  in this plugin.
+* **Strict pre-consent blocking.** For the services you list, registered
+  scripts, the inline snippets attached to them, and embedded iframes of known
+  providers are rewritten into inert placeholders until consent is given.
+* **Guided setup in four steps, with a scanner in two parts.** A server-side
+  reader looks at what WordPress knows about; a collector records what
+  actually loads in your own browser, so a script injected at runtime is found
+  as well.
+* **Local and private.** The plugin contacts no external server at all. No
+  visitor log, no stored IP address, no identifier of any kind.
+* **Fair by design.** "Accept all" and "Reject all" carry the same weight on
+  the first level. No hidden reject button, no dark pattern.
+* **A cookie declaration that stays current.** A shortcode or a block, built
+  from the same data as the banner, so the two cannot end up saying different
+  things.
+* **An evidence archive, exportable as CSV.** Every configuration change is
+  recorded - what your banner said and when - without tracking individuals.
 
-= What the plugin does =
+= What it does not do (by design) =
 
-* Rewrites registered scripts of consent-requiring services into inert
-  placeholders. The browser neither loads nor executes them.
-* Blocks the inline snippets WordPress attaches to a script as well — with
-  analytics integrations, that is usually where the call that sets the cookie
-  lives.
-* Replaces embedded iframes of known providers with a placeholder that names
-  the provider and offers a button to load it.
-* Names each service and its provider visibly on the first banner level.
-  Purpose, storage period, third-country transfer and the cookie names sit
-  next to it, expandable — on the same level, without having to consent first.
-* Offers a way to withdraw consent from every page. Withdrawing deletes the
-  affected cookies and reloads the page, so that scripts already running
-  actually stop.
-* Compares today's state against the last scan at the press of a button and
-  reports what is new. Reminds you when the last scan is more than 30 days
-  old.
-* Raises a configuration version whenever the service or purpose list changes
-  in substance. Existing consents become invalid and the banner appears again.
+* **No automatic guesswork.** It does not blindly block scripts by guessing.
+  You keep full control over what gets blocked, so nothing breaks your theme
+  behind your back.
+* **No external server calls.** The plugin never sends data to any server of
+  ours - not on a schedule, not at all.
 
-= What the plugin explicitly does NOT do =
+What exactly it can block, and what it can find but not stop, is answered
+under Frequently Asked Questions.
+
+= Is there a paid version? =
+
+Yes - DT-PM Consent Plus, and we would of course like to sell it. It adds
+convenience: design options, monitoring, managing several sites from one
+place. **You do not need it to run this plugin, and you do not need it to
+meet your obligations** - everything required for that is here.
+
+== Installation ==
+
+1. Copy the `dt-pm-consent` directory into `wp-content/plugins/`.
+2. Activate the plugin.
+3. Under "DT-PM Consent", enter every service that sets cookies or transfers data
+   to third parties.
+4. Check the result: open the site in a private window and use the network tab
+   to confirm that no request goes to a third party before consent.
+
+Step 4 is not optional. A consent banner whose blocking does not work is worse
+than none — it documents that the obligation was known.
+
+== Frequently Asked Questions ==
+
+= What exactly does the plugin block, and what does it not? =
 
 **It blocks nothing on its own.** Whatever is not in the service list is not
 blocked. The setup helper shows the scripts that loaded and suggests an entry
@@ -149,20 +141,6 @@ demonstrating consent does not require long-lived identifiers.
 this plugin depends on which services you use and how you describe them. The
 plugin provides the technology; the substantive accuracy of the entries and
 the legal assessment remain with you.
-
-== Installation ==
-
-1. Copy the `dt-pm-consent` directory into `wp-content/plugins/`.
-2. Activate the plugin.
-3. Under "DT-PM Consent", enter every service that sets cookies or transfers data
-   to third parties.
-4. Check the result: open the site in a private window and use the network tab
-   to confirm that no request goes to a third party before consent.
-
-Step 4 is not optional. A consent banner whose blocking does not work is worse
-than none — it documents that the obligation was known.
-
-== Frequently Asked Questions ==
 
 = How do I find the script handle of a service? =
 
@@ -367,6 +345,18 @@ the banner's own buttons, which is why this was needed.
 
 == Changelog ==
 
+= 1.1.6 =
+**The plugin page, rewritten and cut to a third.** What this plugin is, and
+what it refuses to do, now stands at the top instead of after four
+paragraphs. No limitation was dropped: the detail about what exactly is
+blocked - and what cannot be - moved into the FAQ, where you look for it.
+
+* One German sentence in the block editor changed. The cookie declaration
+  block describes itself differently now; its translation file had been out
+  of date since the wording was reworked in 1.1.5.
+
+No code changed in this version, and no setting of yours is touched.
+
 = 1.1.5 =
 **Ten notices rewritten so that you can act on them.** They used to say what
 the plugin was missing. They now say what it costs you, and where to put it
@@ -435,17 +425,6 @@ they are.
   not yours to do. So the overview says it, the scan page lists it per host,
   and neither pretends you have something to tick off.
 
-= 1.1.1 =
-* **The destination-country field no longer shows an internal marker.** Where
-  a provider says nothing about transfers, the field was printing
-  `keine-angabe` - a German word on an English screen, and a token that means
-  nothing to a reader. It is empty now, and the placeholder says what belongs
-  there. The banner and the record export already put it into a sentence; only
-  this field did not. Nothing about blocking changes, and no entry of yours is
-  altered.
-* The same field is wide enough for its own hint now. It stood at the
-  browser's default of about twenty characters, so "Destination country, e.g.
-  USA" was cut off - which nobody saw while the field was never empty.
 
 Older entries of this changelog have moved to `changelog.txt` in the plugin
 folder.

@@ -11,6 +11,25 @@ weil sie die Verzeichnisseite ist; dies hier ist ein Archiv, kein
 Verkaufstext. 60.000 Zeichen Fassungsgeschichte zu uebersetzen kostet
 mehr, als es irgendjemandem nuetzt.
 
+= 1.1.1 =
+Diese Fassung stand bis 1.1.5 in der readme.txt und ist am 08.11.2026
+hierher gewandert, damit 1.1.6 unter die 5.000-Zeichen-Grenze passt.
+Wiedergegeben ist die Fassung von damals, unveraendert.
+
+* **The destination-country field no longer shows an internal marker.** Where
+  a provider says nothing about transfers, the field was printing
+  `keine-angabe` - a German word on an English screen, and a token that means
+  nothing to a reader. It is empty now, and the placeholder says what belongs
+  there. The banner and the record export already put it into a sentence; only
+  this field did not. Nothing about blocking changes, and no entry of yours is
+  altered.
+* The same field is wide enough for its own hint now. It stood at the
+  browser's default of about twenty characters, so "Destination country, e.g.
+  USA" was cut off - which nobody saw while the field was never empty.
+
+Older entries of this changelog have moved to `changelog.txt` in the plugin
+folder.
+
 = 1.1.0 =
 Diese Fassung stand bis 1.1.3 in der readme.txt und ist am 02.11.2026
 hierher gewandert, damit 1.1.4 unter die 5.000-Zeichen-Grenze passt.
