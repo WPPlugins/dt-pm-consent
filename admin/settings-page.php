@@ -747,6 +747,16 @@ function dt_consent_render_dienste_tab() {
  */
 function dt_consent_render_banner_tab() {
 	$texts = dt_consent_get_texts();
+
+	/*
+	 * Die Sprache steht VOR den Textfeldern, und das ist der Punkt: Darunter
+	 * stehen die fuenf Texte, die ein Betreiber selbst schreiben kann. Dass
+	 * die anderen 39 aus einer Uebersetzungsdatei kommen, erfaehrt er damit
+	 * genau dort, wo er sich sonst fragt, warum sein Banner englisch bleibt.
+	 */
+	if ( function_exists( 'dt_consent_render_sprache_abschnitt' ) ) {
+		dt_consent_render_sprache_abschnitt();
+	}
 	?>
 	<h2><?php esc_html_e( 'Banner texts', 'dt-pm-consent' ); ?></h2>
 

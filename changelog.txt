@@ -11,6 +11,37 @@ weil sie die Verzeichnisseite ist; dies hier ist ein Archiv, kein
 Verkaufstext. 60.000 Zeichen Fassungsgeschichte zu uebersetzen kostet
 mehr, als es irgendjemandem nuetzt.
 
+= 1.1.3 =
+* **Housekeeping for the WordPress.org listing.** The plugin's text domain is
+  now `dt-pm-consent`, matching the slug the directory assigned. Nothing about
+  the plugin's behaviour changes, and nothing you have configured is touched:
+  your services, texts and record archive are stored under names that stay as
+  they are, and the `[dt_consent_cookies]` shortcode and the cookie
+  declaration block keep working in the pages you already published.
+
+= 1.1.2 =
+* **The overview no longer sends you to a page where there is nothing to
+  do.** It said "14 findings from the last scan are not assigned to any
+  service" and offered "Go to setup"; the setup then said "Nothing open:
+  every finding assigned" - and finishing it led back to the overview with
+  the same 14. The overview was counting from the scan report, which is
+  frozen at the moment of the scan, while the setup counts today's state.
+  Assigning a finding changes the second and not the first, so the number
+  only ever cleared by running another scan. Both screens now read the same
+  source: what is open today. The scan report still says what a scan found -
+  it no longer says what is still open.
+* **A third party that blocking cannot reach is now named on its own, as a
+  note.** It used to be counted into the number above, which sent you off to
+  assign it - the one thing that does not help: assigned, it would stand in
+  the banner as if it were handled and keep loading. It is not a task either,
+  because the fix is to change how the script is loaded, and that is often
+  not yours to do. So the overview says it, the scan page lists it per host,
+  and neither pretends you have something to tick off.
+
+
+Older entries of this changelog have moved to `changelog.txt` in the plugin
+folder.
+
 = 1.1.1 =
 Diese Fassung stand bis 1.1.5 in der readme.txt und ist am 08.11.2026
 hierher gewandert, damit 1.1.6 unter die 5.000-Zeichen-Grenze passt.

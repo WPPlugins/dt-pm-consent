@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -345,6 +345,36 @@ the banner's own buttons, which is why this was needed.
 
 == Changelog ==
 
+Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
+this section off at 5,000 characters, and a cut-off changelog looks like one
+that ends.
+
+= 1.1.8 =
+**Your banner can now speak your language.** Five of its texts were always
+yours to write. The rest - the two buttons, the categories, the details per
+service - comes from a translation file, and this edition carries none: the
+plugin directory builds and delivers translations itself, and it does so once
+a language reaches 90 % of all texts. Below that, nothing arrives, and the
+banner stays English.
+
+Under "Banner" there is now a table of the languages we have translated. You
+download the file for yours, upload it there, and the plugin puts it where
+WordPress reads translations from - no FTP and no folder names, as long as your
+hosting lets the plugin write there. If it does not, the plugin says so and
+names the folder, so you can copy the file yourself.
+
+* **The plugin still makes no request of its own.** You fetch the file; it
+  does not. Should WordPress.org deliver a translation later, that one
+  replaces yours - it covers more than the banner.
+* It only accepts a compiled translation file that belongs to this plugin. The
+  name of the file decides nothing; its content does. Every reason to turn a
+  file away on its content has its own test, and so has every one of the seven
+  translations we ship: they go through the same check the upload does.
+* **Correction to 1.1.6:** the changelog there mentions a corrected German
+  sentence in the block editor. That file is not in the package - the free
+  edition has carried no translations since 1.1.4. The correction reaches you
+  with a language pack, not with the update.
+
 = 1.1.6 =
 **The plugin page, rewritten and cut to a third.** What this plugin is, and
 what it refuses to do, now stands at the top instead of after four
@@ -397,34 +427,3 @@ they are.
   iframe hosts - now drop an entry that cannot be one instead of storing it.
 * Two internal names got a longer prefix so they cannot collide with another
   plugin's. One of them is a cache; it refills by itself.
-
-= 1.1.3 =
-* **Housekeeping for the WordPress.org listing.** The plugin's text domain is
-  now `dt-pm-consent`, matching the slug the directory assigned. Nothing about
-  the plugin's behaviour changes, and nothing you have configured is touched:
-  your services, texts and record archive are stored under names that stay as
-  they are, and the `[dt_consent_cookies]` shortcode and the cookie
-  declaration block keep working in the pages you already published.
-
-= 1.1.2 =
-* **The overview no longer sends you to a page where there is nothing to
-  do.** It said "14 findings from the last scan are not assigned to any
-  service" and offered "Go to setup"; the setup then said "Nothing open:
-  every finding assigned" - and finishing it led back to the overview with
-  the same 14. The overview was counting from the scan report, which is
-  frozen at the moment of the scan, while the setup counts today's state.
-  Assigning a finding changes the second and not the first, so the number
-  only ever cleared by running another scan. Both screens now read the same
-  source: what is open today. The scan report still says what a scan found -
-  it no longer says what is still open.
-* **A third party that blocking cannot reach is now named on its own, as a
-  note.** It used to be counted into the number above, which sent you off to
-  assign it - the one thing that does not help: assigned, it would stand in
-  the banner as if it were handled and keep loading. It is not a task either,
-  because the fix is to change how the script is loaded, and that is often
-  not yours to do. So the overview says it, the scan page lists it per host,
-  and neither pretends you have something to tick off.
-
-
-Older entries of this changelog have moved to `changelog.txt` in the plugin
-folder.

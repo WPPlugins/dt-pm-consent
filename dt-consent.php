@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DT-PM Consent
  * Description: GDPR and ePrivacy consent management for cookies and third-party services. Blocks scripts that require consent before they are executed.
- * Version: 1.1.6
+ * Version: 1.1.8
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: DT PM GmbH
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Kein Direktzugriff.
 }
 
-define( 'DT_CONSENT_VERSION', '1.1.6' );
+define( 'DT_CONSENT_VERSION', '1.1.8' );
 define( 'DT_CONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DT_CONSENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -69,6 +69,7 @@ define( 'DT_CONSENT_KEINE_ANGABE', 'keine-angabe' );
 // danach geladen wird, darf uebersetzen; was davor laedt, koennte eine
 // Uebersetzung anfordern, bevor der Ersatz greift.
 require_once DT_CONSENT_PLUGIN_DIR . 'includes/sprache.php';
+require_once DT_CONSENT_PLUGIN_DIR . 'includes/sprachdatei.php';
 require_once DT_CONSENT_PLUGIN_DIR . 'includes/registry.php';
 require_once DT_CONSENT_PLUGIN_DIR . 'includes/archive.php';
 // Muss NACH archive.php geladen werden: die Aktivierung schreibt den ersten
@@ -110,6 +111,7 @@ if ( is_admin() ) {
 	require_once DT_CONSENT_PLUGIN_DIR . 'admin/guided-setup.php';
 	require_once DT_CONSENT_PLUGIN_DIR . 'admin/overview-page.php';
 	require_once DT_CONSENT_PLUGIN_DIR . 'admin/settings-page.php';
+	require_once DT_CONSENT_PLUGIN_DIR . 'admin/sprache-abschnitt.php';
 	require_once DT_CONSENT_PLUGIN_DIR . 'admin/setup-page.php';
 	// Die Live-Vorschau braucht den Renderer (frontend/banner.php) und die
 	// Bereinigung der Texteingaben (admin/settings-page.php) - beide stehen darueber.

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DT-PM Consent 1.1.5\n"
+"Project-Id-Version: DT-PM Consent 1.1.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dt-pm-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgid "DT PM GmbH"
 msgstr ""
 
 #: admin/archive-export.php:103
-#: admin/settings-page.php:2257
+#: admin/settings-page.php:2267
 msgid "Version"
 msgstr ""
 
@@ -39,7 +39,7 @@ msgid "Timestamp (UTC)"
 msgstr ""
 
 #: admin/archive-export.php:105
-#: admin/settings-page.php:2259
+#: admin/settings-page.php:2269
 msgid "Reason"
 msgstr ""
 
@@ -60,28 +60,28 @@ msgid "Service category"
 msgstr ""
 
 #: admin/archive-export.php:110
-#: admin/settings-page.php:1161
-#: admin/settings-page.php:1896
+#: admin/settings-page.php:1171
+#: admin/settings-page.php:1906
 #: frontend/policy.php:288
 msgid "Provider"
 msgstr ""
 
 #: admin/archive-export.php:111
-#: admin/settings-page.php:1162
-#: admin/settings-page.php:1911
+#: admin/settings-page.php:1172
+#: admin/settings-page.php:1921
 #: frontend/banner.php:655
 msgid "Purpose"
 msgstr ""
 
 #: admin/archive-export.php:112
-#: admin/settings-page.php:1918
+#: admin/settings-page.php:1928
 #: frontend/banner.php:670
 msgid "Data transfer"
 msgstr ""
 
 #: admin/archive-export.php:113
-#: admin/settings-page.php:1163
-#: admin/settings-page.php:1903
+#: admin/settings-page.php:1173
+#: admin/settings-page.php:1913
 #: frontend/banner.php:677
 msgid "Storage period"
 msgstr ""
@@ -95,7 +95,7 @@ msgid "Destination country"
 msgstr ""
 
 #: admin/archive-export.php:116
-#: admin/settings-page.php:2026
+#: admin/settings-page.php:2036
 #: frontend/banner.php:739
 msgid "Safeguard for the transfer"
 msgstr ""
@@ -167,6 +167,8 @@ msgstr ""
 #: admin/setup-page.php:673
 #: admin/setup-page.php:720
 #: admin/setup-page.php:748
+#: admin/sprache-abschnitt.php:47
+#: admin/sprache-abschnitt.php:127
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -405,7 +407,7 @@ msgid "This is what your visitors read. \"Accept all\" and \"Reject all\" cannot
 msgstr ""
 
 #: admin/guided-setup.php:1047
-#: admin/settings-page.php:781
+#: admin/settings-page.php:791
 msgid "Save banner"
 msgstr ""
 
@@ -414,7 +416,7 @@ msgid "Privacy policy and legal notice are linked and published."
 msgstr ""
 
 #: admin/guided-setup.php:1100
-#: admin/settings-page.php:1117
+#: admin/settings-page.php:1127
 msgid "Missing legal references"
 msgstr ""
 
@@ -920,7 +922,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/settings-page.php:706
-#: admin/settings-page.php:2260
+#: admin/settings-page.php:2270
 #: admin/tabs.php:85
 msgid "Services"
 msgstr ""
@@ -937,395 +939,395 @@ msgstr ""
 msgid "Save services"
 msgstr ""
 
-#: admin/settings-page.php:751
+#: admin/settings-page.php:761
 msgid "Banner texts"
 msgstr ""
 
-#: admin/settings-page.php:765
+#: admin/settings-page.php:775
 msgid "How long the decision is stored"
 msgstr ""
 
-#: admin/settings-page.php:768
+#: admin/settings-page.php:778
 msgid "days"
 msgstr ""
 
-#: admin/settings-page.php:773
+#: admin/settings-page.php:783
 msgid "How long the browser keeps the decision. A change to your services asks visitors again regardless of this value."
 msgstr ""
 
-#: admin/settings-page.php:810
+#: admin/settings-page.php:820
 msgid "Validity on subdomains"
 msgstr ""
 
 #. translators: %s: von WordPress gesetzte Cookie-Domain.
-#: admin/settings-page.php:817
+#: admin/settings-page.php:827
 #, php-format
 msgid "WordPress already sets a cookie domain here (%s), so the consent applies on all subdomains anyway. An entry below takes precedence but is rarely needed."
 msgstr ""
 
-#: admin/settings-page.php:826
+#: admin/settings-page.php:836
 msgid "Share consent"
 msgstr ""
 
-#: admin/settings-page.php:831
+#: admin/settings-page.php:841
 msgid "A consent given on this website should also apply on subdomains"
 msgstr ""
 
-#: admin/settings-page.php:835
+#: admin/settings-page.php:845
 msgid "Domain:"
 msgstr ""
 
 #. translators: 1: Vorschlagswert, 2: Hostname dieser Website.
-#: admin/settings-page.php:844
+#: admin/settings-page.php:854
 #, php-format
 msgid "%1$s is a suggestion - please check it. Only %2$s or a domain above it is permitted. On a subdomain that is not yours, leave this off."
 msgstr ""
 
-#: admin/settings-page.php:851
+#: admin/settings-page.php:861
 msgid "If the browser rejects the domain, the decision is stored for this host only. A wrong entry costs the shared consent, never the consent itself."
 msgstr ""
 
-#: admin/settings-page.php:854
+#: admin/settings-page.php:864
 msgid "Please leave this off for shared domains."
 msgstr ""
 
-#: admin/settings-page.php:855
+#: admin/settings-page.php:865
 msgid "Does your website run under a provider's subdomain, like yourname.provider.com? Then other websites at that provider share the parent domain with you and can set cookies that your site sees as well. The plugin ignores consent cookies from another installation. Such a cookie can still be imitated, though, so a shared domain stays less dependable than one of your own."
 msgstr ""
 
-#: admin/settings-page.php:868
+#: admin/settings-page.php:878
 msgid "Configuration archive"
 msgstr ""
 
-#: admin/settings-page.php:870
+#: admin/settings-page.php:880
 msgid "Which services, purposes and texts applied at which time - the record for a supervisory authority. Nothing about individual visitors is stored."
 msgstr ""
 
-#: admin/settings-page.php:873
+#: admin/settings-page.php:883
 msgid "Deleting the plugin deletes this archive with it."
 msgstr ""
 
-#: admin/settings-page.php:874
+#: admin/settings-page.php:884
 msgid "Back it up beforehand if you still need it for an ongoing or expected review."
 msgstr ""
 
-#: admin/settings-page.php:879
+#: admin/settings-page.php:889
 msgid "Download archive as CSV"
 msgstr ""
 
-#: admin/settings-page.php:881
+#: admin/settings-page.php:891
 msgid "One row per service and configuration state. It records what was configured when."
 msgstr ""
 
 #. translators: %s: Hostname dieser Website.
-#: admin/settings-page.php:898
+#: admin/settings-page.php:908
 #, php-format
 msgid "Not saved: your website runs on %s, and a cookie can only be set for this host or a domain above it. The browser would discard anything else."
 msgstr ""
 
-#: admin/settings-page.php:918
+#: admin/settings-page.php:928
 msgid "Saved. The configuration has changed in substance - all consents given so far are therefore invalid, and the banner appears again for every visitor."
 msgstr ""
 
-#: admin/settings-page.php:926
+#: admin/settings-page.php:936
 msgid "Saved. The scope of the consent has not changed; existing consents remain valid."
 msgstr ""
 
-#: admin/settings-page.php:967
+#: admin/settings-page.php:977
 msgid "Privacy Policy"
 msgstr ""
 
-#: admin/settings-page.php:974
+#: admin/settings-page.php:984
 #: frontend/banner.php:864
 msgid "Legal notice"
 msgstr ""
 
-#: admin/settings-page.php:1130
+#: admin/settings-page.php:1140
 msgid "The banner has no link to the privacy policy and the legal notice. Both must stay reachable while the banner is displayed."
 msgstr ""
 
-#: admin/settings-page.php:1132
+#: admin/settings-page.php:1142
 msgid "The banner has no link to the privacy policy. The page must stay reachable while the banner is displayed."
 msgstr ""
 
-#: admin/settings-page.php:1134
+#: admin/settings-page.php:1144
 msgid "The banner has no link to the legal notice. The page must stay reachable while the banner is displayed."
 msgstr ""
 
-#: admin/settings-page.php:1139
+#: admin/settings-page.php:1149
 msgid "Enter it below, or store it under Settings > Privacy and the plugin uses it."
 msgstr ""
 
-#: admin/settings-page.php:1185
+#: admin/settings-page.php:1195
 msgid "Incomplete mandatory details"
 msgstr ""
 
-#: admin/settings-page.php:1186
+#: admin/settings-page.php:1196
 msgid "These services are missing details that have to be named in the banner:"
 msgstr ""
 
-#: admin/settings-page.php:1404
+#: admin/settings-page.php:1414
 msgid "No category selected: the service is held back, but the banner offers no switch for it - the visitor can never release it. Pick one in the \"Category\" field below."
 msgstr ""
 
-#: admin/settings-page.php:1405
-#: admin/settings-page.php:1424
+#: admin/settings-page.php:1415
+#: admin/settings-page.php:1434
 msgid "Section 25(1) TDDDG; Art. 6(1)(a) GDPR"
 msgstr ""
 
 #. translators: %s: Bezeichner der Kategorie.
-#: admin/settings-page.php:1421
+#: admin/settings-page.php:1431
 #, php-format
 msgid "The category \"%s\" is not in your list any more. The banner therefore shows no switch for this service, and no visitor can ever allow it - it stays blocked for everyone. Pick an existing category in the field below."
 msgstr ""
 
-#: admin/settings-page.php:1448
+#: admin/settings-page.php:1458
 msgid "This service cannot be held back by this plugin."
 msgstr ""
 
-#: admin/settings-page.php:1449
-#: admin/settings-page.php:1480
-#: admin/settings-page.php:1560
+#: admin/settings-page.php:1459
+#: admin/settings-page.php:1490
+#: admin/settings-page.php:1570
 msgid "Section 25(1) TDDDG"
 msgstr ""
 
 #. translators: %s: Die betroffenen Hostnamen, durch Komma getrennt.
-#: admin/settings-page.php:1477
+#: admin/settings-page.php:1487
 #, php-format
 msgid "This server has no PHP extension \"intl\", so %s only matches if the page spells it exactly as entered here. Ask your host to enable it, or enter both notations."
 msgstr ""
 
-#: admin/settings-page.php:1516
+#: admin/settings-page.php:1526
 msgid "No cookie names entered: withdrawal cannot delete any cookie of this service. Enter the names, or tick \"sets no cookies\" below."
 msgstr ""
 
-#: admin/settings-page.php:1517
+#: admin/settings-page.php:1527
 msgid "Art. 7(3) GDPR"
 msgstr ""
 
-#: admin/settings-page.php:1559
+#: admin/settings-page.php:1569
 msgid "Your banner asks permission for this service, but the answer has no effect: the service loads even when the visitor says no. For the plugin to stop it, it has to know how to recognise it. Usually that is the internet address the service is loaded from. Under \"Scan\" you can see which addresses your pages load."
 msgstr ""
 
-#: admin/settings-page.php:1754
+#: admin/settings-page.php:1764
 msgid "New service"
 msgstr ""
 
-#: admin/settings-page.php:1763
+#: admin/settings-page.php:1773
 msgid "needs attention"
 msgstr ""
 
-#: admin/settings-page.php:1816
+#: admin/settings-page.php:1826
 msgid "How to serve the files yourself"
 msgstr ""
 
-#: admin/settings-page.php:1818
+#: admin/settings-page.php:1828
 msgid "Open the address listed under \"Script hosts\" - the Google Fonts CSS file, for instance - in a browser."
 msgstr ""
 
-#: admin/settings-page.php:1819
+#: admin/settings-page.php:1829
 msgid "Download the font files linked in it and place them in your theme, usually under /fonts."
 msgstr ""
 
-#: admin/settings-page.php:1820
+#: admin/settings-page.php:1830
 msgid "In the CSS file, replace every external address with the local path and include that file in your theme - instead of the provider's address."
 msgstr ""
 
-#: admin/settings-page.php:1821
+#: admin/settings-page.php:1831
 msgid "Then remove this service here: nothing goes to a third party any more, so no consent is needed."
 msgstr ""
 
-#: admin/settings-page.php:1824
+#: admin/settings-page.php:1834
 msgid "Separate plugins offer ready-made packages. Afterwards check the source of your page: the external address must be gone."
 msgstr ""
 
-#: admin/settings-page.php:1830
+#: admin/settings-page.php:1840
 msgid "Detailed instructions"
 msgstr ""
 
-#: admin/settings-page.php:1839
+#: admin/settings-page.php:1849
 msgid "What the banner says"
 msgstr ""
 
-#: admin/settings-page.php:1840
+#: admin/settings-page.php:1850
 msgid "Your visitor reads these details before deciding."
 msgstr ""
 
-#: admin/settings-page.php:1845
+#: admin/settings-page.php:1855
 msgid "Name"
 msgstr ""
 
-#: admin/settings-page.php:1851
+#: admin/settings-page.php:1861
 #: admin/setup-page.php:1514
 #: admin/setup-page.php:2403
 msgid "Category"
 msgstr ""
 
-#: admin/settings-page.php:1874
+#: admin/settings-page.php:1884
 msgid "- No category assigned (held back, cannot be released) -"
 msgstr ""
 
 #. translators: %s: Bezeichner der Kategorie, die es nicht mehr gibt.
-#: admin/settings-page.php:1880
+#: admin/settings-page.php:1890
 #, php-format
 msgid "Category \"%s\" no longer exists (held back, cannot be released)"
 msgstr ""
 
-#: admin/settings-page.php:1899
+#: admin/settings-page.php:1909
 msgid "e.g. Google Ireland Limited"
 msgstr ""
 
-#: admin/settings-page.php:1906
+#: admin/settings-page.php:1916
 msgid "e.g. 2 years"
 msgstr ""
 
-#: admin/settings-page.php:1913
+#: admin/settings-page.php:1923
 msgid "Describe it concretely. \"Improving the user experience\" is not enough."
 msgstr ""
 
-#: admin/settings-page.php:1920
+#: admin/settings-page.php:1930
 msgid "Only what you can back up: what reaches the provider, and when."
 msgstr ""
 
-#: admin/settings-page.php:1935
+#: admin/settings-page.php:1945
 #: frontend/banner.php:692
 #: frontend/banner.php:697
 msgid "Transfer to a third country"
 msgstr ""
 
-#: admin/settings-page.php:1937
+#: admin/settings-page.php:1947
 msgctxt "option: transfer to a third country"
 msgid "no"
 msgstr ""
 
-#: admin/settings-page.php:1938
+#: admin/settings-page.php:1948
 msgctxt "option: transfer to a third country"
 msgid "yes"
 msgstr ""
 
-#: admin/settings-page.php:1939
-#: admin/settings-page.php:2032
+#: admin/settings-page.php:1949
+#: admin/settings-page.php:2042
 msgctxt "option: safeguard for the transfer"
 msgid "The provider states nothing about this"
 msgstr ""
 
-#: admin/settings-page.php:2014
+#: admin/settings-page.php:2024
 msgid "Destination country, e.g. USA"
 msgstr ""
 
-#: admin/settings-page.php:2028
+#: admin/settings-page.php:2038
 msgid "- none entered -"
 msgstr ""
 
-#: admin/settings-page.php:2063
+#: admin/settings-page.php:2073
 msgid "What is blocked and deleted on withdrawal"
 msgstr ""
 
-#: admin/settings-page.php:2066
+#: admin/settings-page.php:2076
 msgid "nothing entered yet: this service is only named, not held back."
 msgstr ""
 
-#: admin/settings-page.php:2073
+#: admin/settings-page.php:2083
 msgid "Cookie names (one per line, trailing * allowed)"
 msgstr ""
 
-#: admin/settings-page.php:2077
+#: admin/settings-page.php:2087
 msgid "Without these names, withdrawal cannot delete the cookies."
 msgstr ""
 
-#: admin/settings-page.php:2099
+#: admin/settings-page.php:2109
 msgid "This service sets no cookies"
 msgstr ""
 
-#: admin/settings-page.php:2102
+#: admin/settings-page.php:2112
 msgid "Tick this only if the provider documents it. Unknown is not the same as none."
 msgstr ""
 
-#: admin/settings-page.php:2107
+#: admin/settings-page.php:2117
 msgid "Script handles (wp_enqueue_script)"
 msgstr ""
 
-#: admin/settings-page.php:2113
+#: admin/settings-page.php:2123
 msgid "iframe hosts"
 msgstr ""
 
-#: admin/settings-page.php:2120
+#: admin/settings-page.php:2130
 msgid "Script hosts (in post content)"
 msgstr ""
 
-#: admin/settings-page.php:2125
+#: admin/settings-page.php:2135
 msgid "For snippets pasted straight into a post or an HTML block. They have no script handle."
 msgstr ""
 
-#: admin/settings-page.php:2131
+#: admin/settings-page.php:2141
 msgid "Inline script (tag manager, pixel)"
 msgstr ""
 
-#: admin/settings-page.php:2140
+#: admin/settings-page.php:2150
 msgid "Remove service"
 msgstr ""
 
-#: admin/settings-page.php:2152
+#: admin/settings-page.php:2162
 msgid "Heading"
 msgstr ""
 
-#: admin/settings-page.php:2157
+#: admin/settings-page.php:2167
 msgid "Consent text"
 msgstr ""
 
-#: admin/settings-page.php:2162
+#: admin/settings-page.php:2172
 msgid "Changes to this text increase the configuration version - it is part of what is being consented to."
 msgstr ""
 
-#: admin/settings-page.php:2181
+#: admin/settings-page.php:2191
 msgid "The default text names the GDPR, not a national provision - those differ by country. Add yours in the field below."
 msgstr ""
 
-#: admin/settings-page.php:2186
+#: admin/settings-page.php:2196
 msgid "Legal reference (optional)"
 msgstr ""
 
-#: admin/settings-page.php:2191
+#: admin/settings-page.php:2201
 msgid "Appears below the consent text. For example Section 25 TDDDG in Germany, Section 165 TKG in Austria."
 msgstr ""
 
-#: admin/settings-page.php:2194
+#: admin/settings-page.php:2204
 msgid "Changing it does not ask your visitors again."
 msgstr ""
 
-#: admin/settings-page.php:2199
+#: admin/settings-page.php:2209
 msgid "Label for \"Save selection\""
 msgstr ""
 
-#: admin/settings-page.php:2204
+#: admin/settings-page.php:2214
 msgid "Label of the withdrawal button"
 msgstr ""
 
-#: admin/settings-page.php:2209
+#: admin/settings-page.php:2219
 msgid "Labels for accept / reject"
 msgstr ""
 
-#: admin/settings-page.php:2216
+#: admin/settings-page.php:2226
 msgid "Not editable. Supervisory authorities object to banners in which rejection is renamed, hidden or removed."
 msgstr ""
 
-#: admin/settings-page.php:2221
+#: admin/settings-page.php:2231
 msgid "Privacy policy (URL)"
 msgstr ""
 
-#: admin/settings-page.php:2225
+#: admin/settings-page.php:2235
 msgid "Leave empty to use the page stored under Settings > Privacy."
 msgstr ""
 
-#: admin/settings-page.php:2229
+#: admin/settings-page.php:2239
 msgid "Legal notice (URL)"
 msgstr ""
 
-#: admin/settings-page.php:2249
+#: admin/settings-page.php:2259
 msgid "No entries yet."
 msgstr ""
 
-#: admin/settings-page.php:2258
+#: admin/settings-page.php:2268
 msgid "Point in time (UTC)"
 msgstr ""
 
@@ -2067,6 +2069,93 @@ msgstr[1] ""
 msgid "The recording has changed since this page was opened. Reload the page and adopt again."
 msgstr ""
 
+#: admin/sprache-abschnitt.php:169
+msgid "No file was selected."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:172
+msgid "The file did not arrive completely. Please try again."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:175
+msgid "The file could not be removed."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:179
+msgid "This plugin may not write to the folder WordPress reads translations from. Ask your hosting, or copy the file there yourself."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:188
+msgid "The file was not accepted."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:209
+msgid "Language of the banner"
+msgstr ""
+
+#. translators: %s: name of the language.
+#: admin/sprache-abschnitt.php:223
+#, php-format
+msgid "The translation for %s is in place. The banner uses it from the next page view."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:233
+msgid "The translation was removed."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:240
+msgid "This website runs in English, and so does the banner."
+msgstr ""
+
+#. translators: %s: name of the language.
+#: admin/sprache-abschnitt.php:244
+#, php-format
+msgid "The banner speaks %s, from a translation placed here."
+msgstr ""
+
+#. translators: %s: name of the language.
+#: admin/sprache-abschnitt.php:250
+#, php-format
+msgid "This website runs in %s, but no translation for it is available. The banner therefore speaks English - except for the five fields below, which you can write yourself."
+msgstr ""
+
+#. translators: %s: link to the download page.
+#: admin/sprache-abschnitt.php:261
+#, php-format
+msgid "Five texts of the banner are yours to write, below. Everything else - the two buttons, the categories, the details per service - comes from a translation file. You can download ours at %s and place it here."
+msgstr ""
+
+#: admin/sprache-abschnitt.php:270
+#: admin/sprache-abschnitt.php:312
+msgid "Language"
+msgstr ""
+
+#: admin/sprache-abschnitt.php:271
+msgid "Placed here"
+msgstr ""
+
+#: admin/sprache-abschnitt.php:286
+msgid "yes"
+msgstr ""
+
+#: admin/sprache-abschnitt.php:298
+msgid "Remove"
+msgstr ""
+
+#: admin/sprache-abschnitt.php:344
+msgid "Translation file"
+msgstr ""
+
+#: admin/sprache-abschnitt.php:347
+msgid "Upload translation"
+msgstr ""
+
+#. translators: %s: path of the folder WordPress reads translations from.
+#: admin/sprache-abschnitt.php:354
+#, php-format
+msgid "The file is stored in %s - the folder WordPress reads first. Should WordPress.org deliver a translation of its own later, it replaces this one. That is intended: it covers more than ours."
+msgstr ""
+
 #: admin/tabs.php:73
 msgid "Overview"
 msgstr ""
@@ -2687,6 +2776,46 @@ msgstr ""
 
 #: includes/registry.php:2348
 msgid "Standard contractual clauses of the European Commission"
+msgstr ""
+
+#: includes/sprachdatei.php:403
+msgid "Please choose a language"
+msgstr ""
+
+#: includes/sprachdatei.php:454
+msgid "This language is not one of the languages offered here."
+msgstr ""
+
+#: includes/sprachdatei.php:457
+msgid "The file is empty. Nothing was saved."
+msgstr ""
+
+#: includes/sprachdatei.php:460
+msgid "The file is larger than 512 KB. A translation of this plugin is well below that, so this is not one."
+msgstr ""
+
+#: includes/sprachdatei.php:463
+msgid "This is not a compiled translation file. Expected is a .mo file - the name of the file decides nothing, its content does."
+msgstr ""
+
+#: includes/sprachdatei.php:466
+msgid "This translation file does not belong to this plugin. Its texts do not match ours."
+msgstr ""
+
+#: includes/sprachdatei.php:469
+msgid "The file could not be written. Nothing was changed."
+msgstr ""
+
+#. translators: %s: path of the folder WordPress reads translations from.
+#: includes/sprachdatei.php:585
+#, php-format
+msgid "The folder %s does not exist and could not be created. Your hosting does not allow this plugin to write there."
+msgstr ""
+
+#. translators: %s: path of the folder WordPress reads translations from.
+#: includes/sprachdatei.php:597
+#, php-format
+msgid "The folder %s is not writable. Your hosting does not allow this plugin to write there."
 msgstr ""
 
 #: admin/js/policy-block.js:24
