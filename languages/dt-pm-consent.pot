@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DT-PM Consent 1.1.8\n"
+"Project-Id-Version: DT-PM Consent 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dt-pm-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -103,7 +103,7 @@ msgstr ""
 #: admin/archive-export.php:117
 #: admin/guided-setup.php:832
 #: admin/guided-setup.php:996
-#: admin/scan-page.php:267
+#: admin/scan-page.php:283
 #: admin/setup-page.php:1816
 #: frontend/banner.php:751
 msgid "Cookies"
@@ -155,6 +155,7 @@ msgstr ""
 #: admin/archive-export.php:451
 #: admin/guided-setup.php:357
 #: admin/guided-setup.php:385
+#: admin/kauffassung-hinweis.php:294
 #: admin/scan-page.php:32
 #: admin/scan-page.php:66
 #: admin/settings-page.php:76
@@ -387,7 +388,7 @@ msgid "Every adoption changes the scope of the consent: consents so far become i
 msgstr ""
 
 #: admin/guided-setup.php:985
-#: admin/scan-page.php:265
+#: admin/scan-page.php:281
 #: admin/setup-page.php:1803
 msgid "Scripts"
 msgstr ""
@@ -601,6 +602,57 @@ msgstr ""
 msgid "Start the guided setup"
 msgstr ""
 
+#: admin/kauffassung-hinweis.php:208
+#: admin/kauffassung-hinweis.php:234
+msgid "DT-PM Consent Plus"
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:209
+msgid "Try Plus"
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:237
+msgid "This plugin is complete. Everything you need in order to meet your obligations is here, and nothing has been held back for a paid edition."
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:240
+msgid "What Plus adds is work it takes off you:"
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:243
+msgid "This plugin scans when you ask it to. Plus watches on a schedule and tells you when something new turns up."
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:244
+msgid "This plugin leaves the look of the banner to your own CSS. Plus has fields for it."
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:245
+msgid "This plugin is set up one site at a time. Plus keeps several sites in one place."
+msgstr ""
+
+#. translators: %s: link to our page about the paid edition.
+#: admin/kauffassung-hinweis.php:252
+#, php-format
+msgid "You can run it for three months without paying. A free account at %s is needed to download it, but no payment and no card. When the three months are over it falls back to what this plugin does on its own - nothing you configured is lost, and nothing here stops working."
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:260
+msgid "Look at Plus"
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:266
+msgid "Not interested?"
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:269
+msgid "Then this entry has no business sitting in your menu. The button below removes it for good. Nothing else changes, and the entry disappears on its own anyway as soon as Plus is active."
+msgstr ""
+
+#: admin/kauffassung-hinweis.php:275
+msgid "Hide this menu entry"
+msgstr ""
+
 #: admin/overview-page.php:147
 msgid "No service has been registered yet. As long as the list is empty, the plugin blocks nothing."
 msgstr ""
@@ -748,150 +800,150 @@ msgstr ""
 msgid "Configuration version: %d. It increases when you change services or the consent text - consents so far become invalid."
 msgstr ""
 
-#: admin/scan-page.php:147
+#: admin/scan-page.php:163
 msgid "Your setup has never been scanned. A scan compares what your website loads today with what is in your service list."
 msgstr ""
 
 #. translators: %s: Datum der letzten Prüfung.
-#: admin/scan-page.php:152
+#: admin/scan-page.php:168
 #, php-format
 msgid "Your setup was last scanned on %s. Since then a plugin update may have brought along a new third-party service."
 msgstr ""
 
-#: admin/scan-page.php:160
+#: admin/scan-page.php:176
 msgid "Scan now"
 msgstr ""
 
-#: admin/scan-page.php:167
+#: admin/scan-page.php:183
 msgid "Remind me later"
 msgstr ""
 
-#: admin/scan-page.php:188
+#: admin/scan-page.php:204
 #: admin/tabs.php:81
 msgid "Scan"
 msgstr ""
 
-#: admin/scan-page.php:191
+#: admin/scan-page.php:207
 msgid "Compares what your website loads with your service list and with the last scan. It changes nothing."
 msgstr ""
 
-#: admin/scan-page.php:196
+#: admin/scan-page.php:212
 msgid "For the scan to see anything, it has to be given something to see."
 msgstr ""
 
-#: admin/scan-page.php:197
+#: admin/scan-page.php:213
 msgid "Visit your shop first while logged in - home page, product, cart, checkout. Payment services often appear only at the checkout."
 msgstr ""
 
-#: admin/scan-page.php:204
+#: admin/scan-page.php:220
 msgid "Run scan now"
 msgstr ""
 
-#: admin/scan-page.php:209
+#: admin/scan-page.php:225
 msgid "No scan report is available yet."
 msgstr ""
 
-#: admin/scan-page.php:218
+#: admin/scan-page.php:234
 msgid "The scan has completed. The report is below."
 msgstr ""
 
 #. translators: %s: Datum.
-#: admin/scan-page.php:226
+#: admin/scan-page.php:242
 #, php-format
 msgid "Report of %s"
 msgstr ""
 
-#: admin/scan-page.php:246
+#: admin/scan-page.php:262
 msgid "That was the first scan. It recorded today's state; comparison starts with the next one. Whatever is already open is listed further down."
 msgstr ""
 
-#: admin/scan-page.php:258
+#: admin/scan-page.php:274
 msgid "Nothing has changed since the last scan."
 msgstr ""
 
-#: admin/scan-page.php:266
+#: admin/scan-page.php:282
 msgid "External servers"
 msgstr ""
 
-#: admin/scan-page.php:272
+#: admin/scan-page.php:288
 msgid "New since the last scan"
 msgstr ""
 
-#: admin/scan-page.php:274
+#: admin/scan-page.php:290
 msgid "This is the part that needs a decision. Check in the setup assistant whether a service has to be created for it."
 msgstr ""
 
-#: admin/scan-page.php:282
+#: admin/scan-page.php:298
 msgid "Not seen this time"
 msgstr ""
 
-#: admin/scan-page.php:284
+#: admin/scan-page.php:300
 msgid "That does not mean it is gone."
 msgstr ""
 
-#: admin/scan-page.php:285
+#: admin/scan-page.php:301
 msgid "It did not appear this time - perhaps you did not visit the checkout. The plugin deletes nothing by itself."
 msgstr ""
 
-#: admin/scan-page.php:426
+#: admin/scan-page.php:442
 msgid "Extension no longer installed"
 msgstr ""
 
-#: admin/scan-page.php:428
+#: admin/scan-page.php:444
 msgid "The origin search had determined a location for these cookies. The extension they were found in no longer exists on your installation."
 msgstr ""
 
-#: admin/scan-page.php:433
+#: admin/scan-page.php:449
 #: admin/setup-page.php:1171
 #: admin/setup-page.php:1575
 msgid "Cookie"
 msgstr ""
 
-#: admin/scan-page.php:434
+#: admin/scan-page.php:450
 msgid "Was in"
 msgstr ""
 
-#: admin/scan-page.php:447
+#: admin/scan-page.php:463
 msgid "A service registered for it probably blocks something that no longer loads. The plugin removes nothing by itself."
 msgstr ""
 
-#: admin/scan-page.php:448
+#: admin/scan-page.php:464
 msgid "Check first whether the cookie still appears:"
 msgstr ""
 
-#: admin/scan-page.php:449
+#: admin/scan-page.php:465
 msgid "The collection is only added to, so an old finding stays. Empty it above and visit your shop again."
 msgstr ""
 
-#: admin/scan-page.php:466
+#: admin/scan-page.php:482
 msgid "Open - regardless of whether anything has changed"
 msgstr ""
 
-#: admin/scan-page.php:469
+#: admin/scan-page.php:485
 msgid "Everything that was found is assigned to a service."
 msgstr ""
 
-#: admin/scan-page.php:481
+#: admin/scan-page.php:497
 msgid "Scripts without a service"
 msgstr ""
 
-#: admin/scan-page.php:485
+#: admin/scan-page.php:501
 msgid "External servers without a service"
 msgstr ""
 
-#: admin/scan-page.php:489
+#: admin/scan-page.php:505
 msgid "External servers the plugin cannot hold back"
 msgstr ""
 
-#: admin/scan-page.php:493
+#: admin/scan-page.php:509
 msgid "Cookies that no service explains"
 msgstr ""
 
-#: admin/scan-page.php:497
+#: admin/scan-page.php:513
 msgid "Services without a valid category - held back, never releasable"
 msgstr ""
 
-#: admin/scan-page.php:505
+#: admin/scan-page.php:521
 msgid "Edit in the setup assistant"
 msgstr ""
 

@@ -102,6 +102,22 @@ function dt_consent_render_scan_reminder() {
 	}
 
 	/*
+	 * NICHT AUF DER SEITE ZUR KAUFFASSUNG (1.2.1).
+	 *
+	 * Ihre Kennung beginnt mit "dt-consent-", deshalb zaehlt
+	 * dt_consent_is_own_admin_page() sie zu den eigenen Seiten - zu Recht,
+	 * sie ist eine. Nur ist sie die einzige, auf der nichts einzustellen ist:
+	 * ein Text, ein Verweis, ein Knopf.
+	 *
+	 * Ein oranger Kasten darueber, der zu einer Pruefung auffordert, waere
+	 * dort schlicht im Weg. Gemeldet hat es die Durchsicht durch ein anderes
+	 * Modell am 15.11.2026.
+	 */
+	if ( dt_consent_kauffassung_seite_slug() === $page ) {
+		return;
+	}
+
+	/*
 	 * NICHT IM GEFUEHRTEN ABLAUF (0.33.1).
 	 *
 	 * Der Ablauf ist ein Weg mit vier Schritten, und der erste sagt genau

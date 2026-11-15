@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.8
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,10 +56,29 @@ under Frequently Asked Questions.
 
 = Is there a paid version? =
 
-Yes - DT-PM Consent Plus, and we would of course like to sell it. It adds
-convenience: design options, monitoring, managing several sites from one
-place. **You do not need it to run this plugin, and you do not need it to
-meet your obligations** - everything required for that is here.
+Yes - DT-PM Consent Plus, and we would of course like to sell it. **You do not
+need it to run this plugin, and you do not need it to meet your obligations** -
+everything required for that is here.
+
+What it adds is work it takes off you. This plugin scans when you ask it to;
+Plus watches on a schedule and tells you when something new turns up. This
+plugin leaves the banner's looks to your own CSS; Plus has fields for it. This
+plugin is set up per site; Plus keeps several sites in one place.
+
+**You can run it for three months without paying.** You need a free account at
+dt-pm.eu to download it, but no payment and no card. Install it next to this
+plugin and press the button that starts the free period - once per domain, and
+only when a human presses it.
+
+When the three months are over, it falls back to what this plugin does on its
+own. Nothing you configured is lost and nothing of this plugin stops working -
+Plus never replaces the free edition, it only adds to it.
+
+This plugin shows one thing for Plus: a line in its own menu, called "Try
+Plus". That is the whole of it - no notice across the screen you are working
+on, no box on your dashboard, and nothing that counts how often you looked.
+The page behind the line has a button that removes the line for good, and it
+disappears by itself as soon as Plus is active.
 
 == Installation ==
 
@@ -349,6 +368,19 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
+= 1.2.1 =
+**The paid edition now has one line in the menu, and nothing else.** It is
+called "Try Plus", and the page behind it says what Plus adds - and, first,
+what this plugin does without it.
+
+* **One button on that page removes the line for good.** It also disappears on
+  its own as soon as Plus is active: whoever paid sees no advertising.
+* **Still no request of its own.** The link goes to our page and carries
+  nothing that would say which installation it came from - no key, no version,
+  no parameter at all.
+* No notice over your screen and no box on your dashboard. Both would be
+  allowed; neither fits a plugin whose point is that it stays out of the way.
+
 = 1.1.8 =
 **Your banner can now speak your language.** Five of its texts were always
 yours to write. The rest - the two buttons, the categories, the details per
@@ -406,24 +438,3 @@ right.
 * Nothing you have configured is touched, and no check decides differently
   than before. What changed is the wording, plus the one block that now opens
   on its own.
-
-= 1.1.4 =
-**Housekeeping after the first round of the WordPress.org review.** Nothing you
-have configured is touched: your services, texts and record archive stay as
-they are.
-
-* **A snippet of your own can no longer break the page.** Where a necessary
-  service carries its own snippet, a closing script tag inside it - which
-  several providers' installation instructions include - used to end the tag
-  early, and the rest of it landed in the page as markup, banner included. The
-  snippet is now written so that cannot happen, on every WordPress version this
-  plugin supports.
-* **The check for third-party fonts now looks in the right places.** Where a
-  site keeps its plugins or themes outside `wp-content`, style files there were
-  not examined at all, and the check reported nothing found. It now resolves
-  those directories too.
-* The page address the collector records is cleaned before it is stored, and
-  the service fields that take one entry per line - script handles, script and
-  iframe hosts - now drop an entry that cannot be one instead of storing it.
-* Two internal names got a longer prefix so they cannot collide with another
-  plugin's. One of them is a cache; it refills by itself.

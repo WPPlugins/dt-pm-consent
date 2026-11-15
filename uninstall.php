@@ -121,6 +121,13 @@ $dt_consent_options = array(
 	 * Schritt 3 eines Shops, den es nicht mehr gibt.
 	 */
 	'dt_consent_ablauf',
+	/*
+	 * Der Schalter, mit dem der Betreiber die Zeile im Menue ausgeblendet hat,
+	 * die auf die Kauffassung verweist (admin/kauffassung-hinweis.php). Sie
+	 * entsteht nur, wenn er den Knopf gedrueckt hat - und gehoert deshalb
+	 * genauso geloescht wie jede andere seiner Entscheidungen.
+	 */
+	'dt_consent_kauffassung_aus',
 );
 
 foreach ( $dt_consent_options as $dt_consent_option ) {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DT-PM Consent
  * Description: GDPR and ePrivacy consent management for cookies and third-party services. Blocks scripts that require consent before they are executed.
- * Version: 1.1.8
+ * Version: 1.2.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: DT PM GmbH
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Kein Direktzugriff.
 }
 
-define( 'DT_CONSENT_VERSION', '1.1.8' );
+define( 'DT_CONSENT_VERSION', '1.2.1' );
 define( 'DT_CONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DT_CONSENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -120,6 +120,9 @@ if ( is_admin() ) {
 	// Muss NACH settings-page.php geladen werden: der Export haengt am
 	// Nachweis-Tab, der dort gerendert wird.
 	require_once DT_CONSENT_PLUGIN_DIR . 'admin/archive-export.php';
+	// Die Zeile im Menue, die auf die Kauffassung verweist. Ohne Abhaengigkeit
+	// zu den Seiten darueber, deshalb zuletzt.
+	require_once DT_CONSENT_PLUGIN_DIR . 'admin/kauffassung-hinweis.php';
 }
 
 register_activation_hook( __FILE__, 'dt_consent_activate' );

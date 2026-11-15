@@ -11,6 +11,27 @@ weil sie die Verzeichnisseite ist; dies hier ist ein Archiv, kein
 Verkaufstext. 60.000 Zeichen Fassungsgeschichte zu uebersetzen kostet
 mehr, als es irgendjemandem nuetzt.
 
+= 1.1.4 =
+**Housekeeping after the first round of the WordPress.org review.** Nothing you
+have configured is touched: your services, texts and record archive stay as
+they are.
+
+* **A snippet of your own can no longer break the page.** Where a necessary
+  service carries its own snippet, a closing script tag inside it - which
+  several providers' installation instructions include - used to end the tag
+  early, and the rest of it landed in the page as markup, banner included. The
+  snippet is now written so that cannot happen, on every WordPress version this
+  plugin supports.
+* **The check for third-party fonts now looks in the right places.** Where a
+  site keeps its plugins or themes outside `wp-content`, style files there were
+  not examined at all, and the check reported nothing found. It now resolves
+  those directories too.
+* The page address the collector records is cleaned before it is stored, and
+  the service fields that take one entry per line - script handles, script and
+  iframe hosts - now drop an entry that cannot be one instead of storing it.
+* Two internal names got a longer prefix so they cannot collide with another
+  plugin's. One of them is a cache; it refills by itself.
+
 = 1.1.3 =
 * **Housekeeping for the WordPress.org listing.** The plugin's text domain is
   now `dt-pm-consent`, matching the slug the directory assigned. Nothing about
