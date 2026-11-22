@@ -162,11 +162,30 @@
 	cursor: pointer;
 }
 
+/* LINKS UND RECHTS STEHEN HIER NICHT, UND DAS HAT EINEN GRUND
+
+   Seit dem 21.11.2026 liegt ein hebraeischer Katalog im Bestand, und
+   Hebraeisch laeuft von rechts nach links. WordPress setzt dann von selbst
+   dir="rtl" auf das Seitengeruest; der Text dreht sich also, die
+   Abstaende aber nicht - eine Angabe mit "left" bleibt links, auch wenn
+   links das Ende der Zeile ist.
+
+   Die Angaben unten heissen deshalb -inline-start. Sie richten sich nach
+   der Leserichtung der Seite und verhalten sich in den 32 linkslaeufigen
+   Sprachen genau wie bisher.
+
+   EINE STELLE IST ABSICHTLICH NICHT UMGESTELLT: das `left: 1rem` des
+   Widerrufsknopfes weiter unten. Welche Ecke er bekommt, ist eine
+   Entscheidung ueber das Aussehen der Website und keine technische, und
+   sie steht noch aus (BEFUND-banner-rechtslaeufig-2026-11-21.md).
+   Entscheidung DT vom 22.11.2026: "die drei umstellen". */
+
 /* Die Kennzeichnung der Pflichtkategorie ist bewusst zurückhaltend, aber
    nicht versteckt: Der Besucher soll erkennen können, WARUM dieser Schalter
    nicht bedienbar ist, statt ihn für defekt zu halten. */
+
 .dtc-category__hint {
-	margin-left: 0.375rem;
+	margin-inline-start: 0.375rem;
 	font-weight: 400;
 	font-size: 0.8125rem;
 	color: #64748b;
@@ -213,7 +232,7 @@
  * verschwindet auf hellem Grund.
  */
 .dtc-category__details {
-	margin-left: 1.75rem;
+	margin-inline-start: 1.75rem;
 }
 
 .dtc-category__summary {
@@ -532,7 +551,7 @@
 .dtc-banner__fehler {
 	margin: 0 0 1em;
 	padding: .7em .9em;
-	border-left: 4px solid #a4262c;
+	border-inline-start: 4px solid #a4262c;
 	background: #fdf3f4;
 	color: #5c1418;
 	font-size: .95em;

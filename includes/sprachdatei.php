@@ -52,19 +52,83 @@ if ( ! defined( 'ABSPATH' ) ) {
  * in der jeweiligen Sprache — so, wie ihn ein Betreiber erwartet, der diese
  * Sprache spricht.
  *
+ * ───────────────────────────────────────────────────────────────────────────
+ * WARUM HIER 33 SPRACHEN STEHEN UND NICHT SIEBEN
+ *
+ * Diese Tabelle entscheidet, welche Datei das Hochladefeld annimmt. Steht
+ * eine Sprache nicht darin, weist `dt_consent_sprachdatei_pruefen()` sie mit
+ * `dt_consent_sprache_unbekannt` ab — und der Betreiber liest "This language
+ * is not one of the languages offered here."
+ *
+ * Bis zur 1.2.1 standen sieben Sprachen darin, während im Repository
+ * zwischen elf und 33 Kataloge lagen. Für einen Kunden der FREIEN Fassung
+ * war der Unterschied entscheidend: Ihr Paket enthält seit 1.1.4 überhaupt
+ * keinen Katalog (Auflage des Plugin Review Teams vom 02.11.2026), also ist
+ * das Hochladefeld der einzige Weg zu einer anderen Sprache. Eine Sprache,
+ * die wir zum Herunterladen anbieten und hier nicht aufführen, ist deshalb
+ * kein Schönheitsfehler, sondern eine Datei, die niemand benutzen kann.
+ *
+ * Gemeldet hat das die Durchsicht durch ein anderes Modell zur 1.2.1
+ * (PRUEFUNG-MODELL-1.2.1-2026-11-15.md). Gesammelt wurden die Sprachen in
+ * `DT-206`; die Liste stand am 22.11.2026 mit 33 Katalogen.
+ *
+ * DIE NAMEN SIND NICHT VON MIR, und das ist Absicht: Sie sind das Feld
+ * `native_name` aus `api.wordpress.org/translations/core/1.0/`, am
+ * 22.11.2026 gelesen. Ein Betreiber liest damit genau den Namen, den auch
+ * die Sprachauswahl von WordPress ihm zeigt. Die sieben alten Einträge
+ * stimmten damit bereits überein.
+ *
+ * DIE REIHENFOLGE IST DIE DER KENNUNG, nicht die des Namens. Sie ist die
+ * Reihenfolge der Auswahlliste im Hochladeformular
+ * (`dt_consent_sprachdatei_auswahl()`), und über drei Schriften hinweg gibt
+ * es keine Namensordnung, die ein Betreiber erraten könnte. Die Kennung
+ * dagegen steht im Dateinamen, den er gerade heruntergeladen hat.
+ *
+ * WELCHE SPRACHEN BEWUSST FEHLEN: Maltesisch, Irisch, Montenegrinisch und
+ * Rätoromanisch, weil WordPress sie nicht führt — eine Website lässt sich
+ * darauf nicht stellen. Kurdisch, weil es für die Rechtsbegriffe keine
+ * belegbare Quelle gibt. Begründungen im Vorgang `DT-206`.
+ *
  * @since 1.1.7
+ * @since 1.2.2 26 weitere Sprachen; die Namen aus WordPress selbst.
  *
  * @return array<string,string> Kennung => Name.
  */
 function dt_consent_angebotene_sprachen() {
 	return array(
+		'bg_BG' => 'Български',
+		'bs_BA' => 'Bosanski',
+		'ca'    => 'Català',
+		'cs_CZ' => 'Čeština',
+		'cy'    => 'Cymraeg',
+		'da_DK' => 'Dansk',
 		'de_DE' => 'Deutsch',
+		'el'    => 'Ελληνικά',
 		'es_ES' => 'Español',
+		'et'    => 'Eesti',
+		'eu'    => 'Euskara',
+		'fi'    => 'Suomi',
 		'fr_FR' => 'Français',
+		'gl_ES' => 'Galego',
+		'he_IL' => 'עִבְרִית',
+		'hr'    => 'Hrvatski',
+		'hu_HU' => 'Magyar',
+		'is_IS' => 'Íslenska',
 		'it_IT' => 'Italiano',
+		'lt_LT' => 'Lietuvių kalba',
+		'lv'    => 'Latviešu valoda',
+		'nb_NO' => 'Norsk bokmål',
 		'nl_NL' => 'Nederlands',
+		'nn_NO' => 'Norsk nynorsk',
 		'pl_PL' => 'Polski',
+		'pt_PT' => 'Português',
 		'ro_RO' => 'Română',
+		'sk_SK' => 'Slovenčina',
+		'sl_SI' => 'Slovenščina',
+		'sr_RS' => 'Српски језик',
+		'sv_SE' => 'Svenska',
+		'tr_TR' => 'Türkçe',
+		'uk'    => 'Українська',
 	);
 }
 
@@ -120,9 +184,10 @@ function dt_consent_sprachdatei_name( $kennung ) {
  *
  * Die Zahlen stehen hier nachgezählt und nicht geschätzt, und sie veralten:
  * Ein Katalog, der über 512 Kilobyte wächst, macht diese Grenze still falsch.
- * Dagegen hält ein Prüffall — SprachdateiTest schickt die sieben
- * ausgelieferten Kataloge durch dieselbe Prüfung, die der Upload benutzt, und
- * die Grenze ist Teil davon.
+ * Dagegen hält ein Prüffall — SprachdateiTest schickt jeden ausgelieferten
+ * Katalog durch dieselbe Prüfung, die der Upload benutzt, und die Grenze ist
+ * Teil davon. Er nimmt dafür die Schlüssel von
+ * dt_consent_angebotene_sprachen() und wächst damit von selbst mit.
  *
  * @since 1.1.7
  *
@@ -185,8 +250,8 @@ function dt_consent_mo_urtexte( $inhalt ) {
 	 *   de 12 04 95   niedrigstes Byte zuerst   -> 'V'
 	 *   95 04 12 de   höchstes Byte zuerst      -> 'N'
 	 *
-	 * Die erste Zeile ist der Normalfall; alle sieben Kataloge, die dieses
-	 * Plugin mitbringt, und alles, was msgfmt auf einem gewöhnlichen Rechner
+	 * Die erste Zeile ist der Normalfall; jeder Katalog, den dieses Plugin
+	 * mitbringt, und alles, was msgfmt auf einem gewöhnlichen Rechner
 	 * schreibt, sehen so aus.
 	 *
 	 * BEFUND DER DURCHSICHT ZU 1.1.7: Hier stand die Zuordnung vertauscht.
@@ -197,7 +262,7 @@ function dt_consent_mo_urtexte( $inhalt ) {
 	 *
 	 * Aufgefallen ist es nicht, weil der Prüffall-Helfer denselben Tausch
 	 * hatte und damit ein Format baute, das es in der Wirklichkeit nicht
-	 * gibt. Deshalb schickt SprachdateiTest jetzt zusätzlich die sieben
+	 * gibt. Deshalb schickt SprachdateiTest jetzt zusätzlich die
 	 * ausgelieferten Kataloge selbst durch die Prüfung: Ein von Hand gebauter
 	 * Prüfling kann denselben Denkfehler zweimal enthalten, eine echte Datei
 	 * nicht.
@@ -313,7 +378,8 @@ function dt_consent_sprachdatei_ordnerliste() {
  * ein Betreiber liest — nicht die Auswahlliste darunter.
  *
  * Die verglich weiter gegen die Kennung der Website. Auf einer Website in
- * `es_MX` passte damit keine der sieben Optionen, und der Browser nimmt in
+ * `es_MX` passte damit keine der damals sieben Optionen, und der Browser
+ * nimmt in
  * diesem Fall die erste: Deutsch. Ein Betreiber, der die spanische Datei
  * hochlädt, ohne die Auswahl zu bemerken, legt sie als deutsche ab — die
  * Prüfung kann das nicht auffangen, weil sie den Inhalt der Datei gegen die
@@ -324,7 +390,8 @@ function dt_consent_sprachdatei_ordnerliste() {
  * sie wird hier mit demselben Helfer gestellt — `es_MX` führt auf `es_ES`,
  * `de_AT` und `de_DE_formal` auf `de_DE`.
  *
- * Bleibt eine Website übrig, zu der keine der sieben passt, gibt diese
+ * Bleibt eine Website übrig, zu der keine der angebotenen Sprachen passt,
+ * gibt diese
  * Funktion '' zurück. Dann wird nichts vorausgewählt, und der Betreiber muss
  * wählen. Das ist richtig so: Eine Vorauswahl, die nur die erste Option
  * nimmt, sieht wie eine Antwort aus und ist keine.
@@ -362,13 +429,15 @@ function dt_consent_sprachdatei_vorauswahl( $kennung = null ) {
  * zweiten Mal dieselbe Form: ein Kommentar, der etwas behauptet, das die
  * Oberfläche nicht tut.
  *
- * `dt_consent_sprachdatei_vorauswahl()` gibt '' zurück, wenn keine der sieben
- * Sprachen zur Website passt, und daneben stand, dann werde nichts
+ * `dt_consent_sprachdatei_vorauswahl()` gibt '' zurück, wenn keine der
+ * angebotenen Sprachen zur Website passt, und daneben stand, dann werde nichts
  * vorausgewählt und der Betreiber müsse wählen. Das stimmt nicht. Eine
  * Auswahlliste ohne Platzhalter hat immer etwas ausgewählt — bei '' nimmt der
  * Browser die erste Option, und das ist Deutsch. Betroffen war jede Website,
- * deren Sprache wir nicht anbieten: `cs_CZ`, `ja`, `pt_BR`, und auch jedes
- * Englisch.
+ * deren Sprache wir nicht anbieten: damals `cs_CZ`, `ja`, `pt_BR`, und auch
+ * jedes Englisch. Seit 1.2.2 werden `cs_CZ` und `pt_BR` bedient — der
+ * Platzhalter bleibt trotzdem nötig, denn er gilt für jede Sprache, die
+ * nicht in der Tabelle steht.
  *
  * Das ist genau der Schaden, den der zweite Durchgang für `es_MX` gemeldet
  * hat, nur für die übrigen Sprachen: Wer eine Datei hochlädt, ohne auf die
@@ -377,7 +446,7 @@ function dt_consent_sprachdatei_vorauswahl( $kennung = null ) {
  * Deshalb gibt es jetzt einen Platzhalter, und deshalb steht die Liste hier
  * und nicht in der Oberfläche: Was in der Oberfläche steht, hält kein
  * Prüffall — gemessen hat der dritte Durchgang, dass sich die Auswahl dort
- * zurückdrehen lässt, ohne dass einer der 1338 Fälle rot wird.
+ * zurückdrehen lässt, ohne dass einer der damals 1338 Fälle rot wird.
  *
  * Der Platzhalter trägt den leeren Wert. Wird er doch abgeschickt, weist
  * `dt_consent_sprachdatei_pruefen()` ihn als unbekannte Sprache ab — die

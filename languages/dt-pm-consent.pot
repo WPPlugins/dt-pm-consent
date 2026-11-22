@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DT-PM Consent 1.2.1\n"
+"Project-Id-Version: DT-PM Consent 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dt-pm-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2830,42 +2830,42 @@ msgstr ""
 msgid "Standard contractual clauses of the European Commission"
 msgstr ""
 
-#: includes/sprachdatei.php:403
+#: includes/sprachdatei.php:467
 msgid "Please choose a language"
 msgstr ""
 
-#: includes/sprachdatei.php:454
+#: includes/sprachdatei.php:518
 msgid "This language is not one of the languages offered here."
 msgstr ""
 
-#: includes/sprachdatei.php:457
+#: includes/sprachdatei.php:521
 msgid "The file is empty. Nothing was saved."
 msgstr ""
 
-#: includes/sprachdatei.php:460
+#: includes/sprachdatei.php:524
 msgid "The file is larger than 512 KB. A translation of this plugin is well below that, so this is not one."
 msgstr ""
 
-#: includes/sprachdatei.php:463
+#: includes/sprachdatei.php:527
 msgid "This is not a compiled translation file. Expected is a .mo file - the name of the file decides nothing, its content does."
 msgstr ""
 
-#: includes/sprachdatei.php:466
+#: includes/sprachdatei.php:530
 msgid "This translation file does not belong to this plugin. Its texts do not match ours."
 msgstr ""
 
-#: includes/sprachdatei.php:469
+#: includes/sprachdatei.php:533
 msgid "The file could not be written. Nothing was changed."
 msgstr ""
 
 #. translators: %s: path of the folder WordPress reads translations from.
-#: includes/sprachdatei.php:585
+#: includes/sprachdatei.php:649
 #, php-format
 msgid "The folder %s does not exist and could not be created. Your hosting does not allow this plugin to write there."
 msgstr ""
 
 #. translators: %s: path of the folder WordPress reads translations from.
-#: includes/sprachdatei.php:597
+#: includes/sprachdatei.php:661
 #, php-format
 msgid "The folder %s is not writable. Your hosting does not allow this plugin to write there."
 msgstr ""

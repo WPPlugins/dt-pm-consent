@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,11 +74,9 @@ When the three months are over, it falls back to what this plugin does on its
 own. Nothing you configured is lost and nothing of this plugin stops working -
 Plus never replaces the free edition, it only adds to it.
 
-This plugin shows one thing for Plus: a line in its own menu, called "Try
-Plus". That is the whole of it - no notice across the screen you are working
-on, no box on your dashboard, and nothing that counts how often you looked.
-The page behind the line has a button that removes the line for good, and it
-disappears by itself as soon as Plus is active.
+Plus appears in one place: a "Try Plus" entry in this plugin's menu. There is
+no notice and no dashboard widget. The page behind the entry has a button that
+removes it for good, and the entry is absent while Plus is active.
 
 == Installation ==
 
@@ -368,18 +366,27 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
-= 1.2.1 =
-**The paid edition now has one line in the menu, and nothing else.** It is
-called "Try Plus", and the page behind it says what Plus adds - and, first,
-what this plugin does without it.
+= 1.2.2 =
+**The language table under "Banner" now lists every language we have
+translated.** It named seven, while the download page offered more - and a
+file for one of the others was turned away on upload.
 
-* **One button on that page removes the line for good.** It also disappears on
-  its own as soon as Plus is active: whoever paid sees no advertising.
-* **Still no request of its own.** The link goes to our page and carries
-  nothing that would say which installation it came from - no key, no version,
-  no parameter at all.
-* No notice over your screen and no box on your dashboard. Both would be
-  allowed; neither fits a plugin whose point is that it stays out of the way.
+* **26 languages added**, Norwegian in both written forms: Basque,
+  Bosnian, Bulgarian, Catalan, Croatian, Czech, Danish, Estonian, Finnish,
+  Galician, Greek, Hebrew, Hungarian, Icelandic, Latvian, Lithuanian,
+  Norwegian (Bokmål, Nynorsk), Portuguese, Serbian, Slovak, Slovenian,
+  Swedish, Turkish, Ukrainian, Welsh.
+* **A regional variant finds its language.** A Brazilian site is offered the
+  Portuguese file, a Swiss one the German file.
+* **The banner's spacing follows the reading direction.** Three rules in its
+  stylesheet changed accordingly, which is what Hebrew needs.
+
+= 1.2.1 =
+* New menu entry "Try Plus", with a page about the paid edition.
+* A button on that page removes the entry for good. It is also absent while
+  Plus is active.
+* The link on that page carries no parameters. The plugin still makes no
+  request of its own.
 
 = 1.1.8 =
 **Your banner can now speak your language.** Five of its texts were always
