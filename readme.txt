@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -366,6 +366,17 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
+= 1.2.3 =
+**The withdrawal button follows the reading direction.** In Hebrew it sat in
+the bottom left corner, where a reader of that language does not look for it;
+it now sits bottom right there, and stays bottom left everywhere else.
+
+* **Two indents followed it.** The service list and the category description
+  were indented from the left by a shorthand rule that names no side, so the
+  earlier pass had missed them. All three indents under a category now move
+  together.
+* Nothing changes in the 32 languages that read left to right.
+
 = 1.2.2 =
 **The language table under "Banner" now lists every language we have
 translated.** It named seven, while the download page offered more - and a
@@ -426,22 +437,3 @@ blocked - and what cannot be - moved into the FAQ, where you look for it.
 
 No code changed in this version, and no setting of yours is touched.
 
-= 1.1.5 =
-**Ten notices rewritten so that you can act on them.** They used to say what
-the plugin was missing. They now say what it costs you, and where to put it
-right.
-
-* **A service that is listed but not stopped.** The notice begins with the
-  part that matters: your banner asks permission for the service, but the
-  answer has no effect - it loads even when the visitor says no. It then says
-  what the plugin needs in order to recognise the service, in everyday words,
-  and where to find it. The block that holds those fields now opens by
-  itself while the notice is showing; before, it stayed shut in exactly the
-  case where you needed it.
-* **A category that no longer exists. A name entered twice. Cookies that no
-  service claims. Style files that load from somewhere else.** Same
-  treatment: what it means for your site first, the field or the page to fix
-  it in last - and no term that only a developer knows.
-* Nothing you have configured is touched, and no check decides differently
-  than before. What changed is the wording, plus the one block that now opens
-  on its own.

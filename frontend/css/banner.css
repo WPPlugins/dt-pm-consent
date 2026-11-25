@@ -174,11 +174,22 @@
    der Leserichtung der Seite und verhalten sich in den 32 linkslaeufigen
    Sprachen genau wie bisher.
 
-   EINE STELLE IST ABSICHTLICH NICHT UMGESTELLT: das `left: 1rem` des
-   Widerrufsknopfes weiter unten. Welche Ecke er bekommt, ist eine
-   Entscheidung ueber das Aussehen der Website und keine technische, und
-   sie steht noch aus (BEFUND-banner-rechtslaeufig-2026-11-21.md).
-   Entscheidung DT vom 22.11.2026: "die drei umstellen". */
+   Entscheidung DT vom 22.11.2026: "die drei umstellen" - gemeint waren
+   der Hinweis, die Einrueckung der Dienstliste und der Balken am
+   Fehlerhinweis. Entscheidung DT vom 23.11.2026: auch der
+   Widerrufsknopf. Er trug `left: 1rem` und klebte damit in Hebraeisch
+   unten links statt unten rechts; jetzt heisst die Angabe
+   `inset-inline-start`.
+
+   ZWEI WEITERE STELLEN SIND DABEI AUFGEFALLEN, und sie sind der Grund,
+   warum der Prueffall seit dem 23.11.2026 auch Kurzformen liest:
+   `.dtc-category__description` und `.dtc-category__services` rueckten
+   ueber eine `margin`-Kurzform mit VIER Werten ein - der vierte ist der
+   linke Rand. Ein Muster, das nur nach `margin-left` sucht, sieht ihn
+   nicht. Beide standen neben `.dtc-category__details`, das am
+   22.11.2026 umgestellt worden war: Drei Geschwister, dieselbe
+   Einrueckung von 1.75rem, und eines davon haette sich in Hebraeisch
+   als einziges mitgedreht. */
 
 /* Die Kennzeichnung der Pflichtkategorie ist bewusst zurückhaltend, aber
    nicht versteckt: Der Besucher soll erkennen können, WARUM dieser Schalter
@@ -192,7 +203,8 @@
 }
 
 .dtc-category__description {
-	margin: 0.375rem 0 0 1.75rem;
+	margin: 0.375rem 0 0;
+	margin-inline-start: 1.75rem;
 	font-size: 0.875rem;
 	color: #475569;
 }
@@ -220,7 +232,8 @@
  * Interaktion sichtbar. Eine Zeile statt einer Liste aus Bloecken.
  */
 .dtc-category__services {
-	margin: 0.25rem 0 0 1.75rem;
+	margin: 0.25rem 0 0;
+	margin-inline-start: 1.75rem;
 	font-size: 0.8125rem;
 	color: #64748b;
 }
@@ -439,7 +452,7 @@
 
 .dtc-revoke.dtc-revoke.dtc-revoke.dtc-revoke {
 	position: fixed;
-	left: 1rem;
+	inset-inline-start: 1rem;
 	bottom: 1rem;
 	z-index: 999998;
 	padding: 0.5rem 0.875rem;
