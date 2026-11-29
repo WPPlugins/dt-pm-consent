@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -366,6 +366,31 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
+= 1.2.5 =
+**Service texts we supplied now follow the language of the page.** When you
+set up a service from our list, its texts were copied once - in whatever
+language was loaded at that moment - and stayed that way. A translation that
+arrived later never reached the service. Now these texts are translated when
+the page is built, so they appear in the language your visitor is reading.
+
+* **Today that means German.** The other 32 languages have the banner's own
+  texts translated, not the texts of the service list. That work is still
+  ahead. Until then those services stay in the language they were set up in.
+* **It works from the English originals.** A service you set up while your
+  admin area was in German had its texts copied in German, and they stay
+  German whatever language the page is in. Texts copied in English follow the
+  page.
+* **Your own wording is not translated.** It is not in our translation files,
+  so it passes through unchanged.
+* **No one has to consent again.** What your visitors see changes, what is
+  stored does not - and consent is tied to what is stored.
+* The name you gave a service stays as you set it, in every language.
+* **The "Try Plus" button did not open the page it promises.** It pointed at
+  an address that leads to the price list; it now opens the page that explains
+  the three free months.
+* Two texts in the admin area were reworded. They said something costs you,
+  where nothing is paid.
+
 = 1.2.3 =
 **The withdrawal button follows the reading direction.** In Hebrew it sat in
 the bottom left corner, where a reader of that language does not look for it;
@@ -398,42 +423,3 @@ file for one of the others was turned away on upload.
   Plus is active.
 * The link on that page carries no parameters. The plugin still makes no
   request of its own.
-
-= 1.1.8 =
-**Your banner can now speak your language.** Five of its texts were always
-yours to write. The rest - the two buttons, the categories, the details per
-service - comes from a translation file, and this edition carries none: the
-plugin directory builds and delivers translations itself, and it does so once
-a language reaches 90 % of all texts. Below that, nothing arrives, and the
-banner stays English.
-
-Under "Banner" there is now a table of the languages we have translated. You
-download the file for yours, upload it there, and the plugin puts it where
-WordPress reads translations from - no FTP and no folder names, as long as your
-hosting lets the plugin write there. If it does not, the plugin says so and
-names the folder, so you can copy the file yourself.
-
-* **The plugin still makes no request of its own.** You fetch the file; it
-  does not. Should WordPress.org deliver a translation later, that one
-  replaces yours - it covers more than the banner.
-* It only accepts a compiled translation file that belongs to this plugin. The
-  name of the file decides nothing; its content does. Every reason to turn a
-  file away on its content has its own test, and so has every one of the seven
-  translations we ship: they go through the same check the upload does.
-* **Correction to 1.1.6:** the changelog there mentions a corrected German
-  sentence in the block editor. That file is not in the package - the free
-  edition has carried no translations since 1.1.4. The correction reaches you
-  with a language pack, not with the update.
-
-= 1.1.6 =
-**The plugin page, rewritten and cut to a third.** What this plugin is, and
-what it refuses to do, now stands at the top instead of after four
-paragraphs. No limitation was dropped: the detail about what exactly is
-blocked - and what cannot be - moved into the FAQ, where you look for it.
-
-* One German sentence in the block editor changed. The cookie declaration
-  block describes itself differently now; its translation file had been out
-  of date since the wording was reworked in 1.1.5.
-
-No code changed in this version, and no setting of yours is touched.
-

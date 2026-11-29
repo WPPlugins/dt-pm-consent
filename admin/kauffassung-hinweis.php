@@ -97,12 +97,29 @@ function dt_consent_kauffassung_seite_slug() {
  * Ohne Parameter, ohne Kennung, ohne Fassungsnummer: Der Verweis darf nicht
  * verraten, von welcher Installation er angeklickt wurde.
  *
+ * ──────────────────────────────────────────────────────────────────────────────
+ * DIESE ADRESSE FÜHRTE NICHT DORTHIN, WO DER KNOPF ES VERSPRICHT
+ *
+ * Sie zeigte auf `/compliance/dt-consent/plus/`. Gemeldet hat es DT am
+ * 28.11.2026, nicht das Plugin: „der link zu plus testen im Bakend des
+ * plugins geht ins leere". Gemessen an diesem Tag: 404.
+ *
+ * Einen Tag später antwortete dieselbe Adresse mit 301 auf die Preisseite —
+ * jemand hat eine Weiterleitung angelegt. Für diesen Knopf ist auch das
+ * falsch: Er heißt „Plus testen", und eine Preisliste erklärt nicht das
+ * Testen. Das tut `/compliance/dt-consent/testen/` (Überschrift: „DT-PM
+ * Consent drei Monate im vollen Umfang testen"). Dorthin geht er jetzt.
+ *
+ * Gegen den nächsten toten Verweis: `tools/pruefe-aussenlinks.sh` ruft jede
+ * Adresse auf, die dieses Plugin nach außen anbietet. Ein Prüffall kann das
+ * nicht — er hat kein Netz.
+ *
  * @since 1.2.1
  *
  * @return string
  */
 function dt_consent_kauffassung_adresse() {
-	return 'https://dt-pm.eu/compliance/dt-consent/plus/';
+	return 'https://dt-pm.eu/compliance/dt-consent/testen/';
 }
 
 /**

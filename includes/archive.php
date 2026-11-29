@@ -179,7 +179,7 @@ function dt_consent_archive_reason_label( $reason ) {
  * ein Archiv mit dutzenden Vollkopien wäre schnell unhandlich. Der Hash
  * genügt, um später zu belegen, dass ein bestimmter Stand aktiv war.
  */
-function dt_consent_archive_entry( $version, $categories, $services, $texts, $reason ) {
+function dt_consent_archive_entry( $version, $categories, $services, $texts, $reason, $hash = null ) {
 	$stripped = array();
 
 	foreach ( $services as $service ) {
@@ -220,7 +220,43 @@ function dt_consent_archive_entry( $version, $categories, $services, $texts, $re
 		'version'        => (int) $version,
 		'timestamp'      => gmdate( 'c' ),
 		'reason'         => sanitize_text_field( (string) $reason ),
-		'hash'           => dt_consent_config_hash( $categories, $services, $texts ),
+		/*
+		 * ──────────────────────────────────────────────────────────────────
+		 * DER HASH KOMMT VON AUSSEN, WENN DER AUFRUFER IHN KENNT (B-1 der
+		 * Durchsicht zu 1.2.5)
+		 *
+		 * Zwei verschiedene Dinge stehen in diesem Eintrag, und sie haben
+		 * verschiedene Quellen:
+		 *
+		 *   `services` haelt fest, WAS DEM BESUCHER VORLAG - also die Texte in
+		 *   der Sprache, die der Eintrag neben sich notiert.
+		 *
+		 *   `hash` sagt, WELCHE KONFIGURATION das war. Er muss sprachunabhaengig
+		 *   sein und aus DENSELBEN EINGABEN entstehen wie der Wert, den
+		 *   dt_consent_config_fingerprint() bei jedem Seitenaufruf rechnet.
+		 *
+		 *   Nicht derselbe WERT: Der Fingerabdruck sind 16 Zeichen ueber
+		 *   Installationsschluessel, Umfangsgeneration und diesem Hash. Gleich
+		 *   sein muessen die Eingaben - gespeicherte Kategorien, gespeicherte
+		 *   Dienste, gespeicherte Texte.
+		 *
+		 * Bis zum 28.11.2026 rechnete diese Zeile ihn aus den uebergebenen
+		 * Diensten. Seit die Ausgabe uebersetzte Texte liefert, waren das die
+		 * uebersetzten - und damit hing der Hash an der Sprache dessen, der
+		 * gespeichert hat. Die Folgen waren beide still:
+		 *
+		 * dt_consent_archiv_braucht_aktivierungseintrag() vergleicht den Hash
+		 * der letzten Zeile mit dem der GESPEICHERTEN Konfiguration. Auf einer
+		 * deutschen Seite stimmten die nie ueberein, also entstand bei jeder
+		 * Reaktivierung eine weitere Zeile - genau der Fehler vom 25.10.2026,
+		 * den diese Funktion verhindern soll.
+		 *
+		 * Und im Nachweisexport stand unter `konfigurations_hash` ein Wert, der
+		 * zu keiner Einwilligung passt.
+		 */
+		'hash'           => null === $hash
+			? dt_consent_config_hash( $categories, $services, $texts )
+			: (string) $hash,
 		'categories'     => $categories,
 		'services'       => $stripped,
 		'texts'          => $texts,
@@ -250,12 +286,45 @@ function dt_consent_archive_current_configuration( $reason = '' ) {
 		$archive = array();
 	}
 
+	$kategorien  = dt_consent_get_categories();
+	$gespeichert = dt_consent_get_services();
+	$texte       = dt_consent_get_texts();
+
+	/*
+	 * ────────────────────────────────────────────────────────────────────────
+	 * UND DIE TEXTE FUER DEN HASH SIND DIE GESPEICHERTEN (B-1 des zweiten
+	 * Laufs der Durchsicht zu 1.2.5)
+	 *
+	 * `dt_consent_get_texts()` mischt die VORGABEN unter die gespeicherten
+	 * Texte, und die kommen uebersetzt aus dem Katalog. Fuer den EINTRAG ist
+	 * das richtig: Er haelt fest, was auf der Seite stand, und nennt seine
+	 * Sprache daneben.
+	 *
+	 * Fuer den HASH ist es falsch, und zwar seit es ihn gibt. Er soll sagen,
+	 * WELCHE Konfiguration vorlag, und muss dafuer dasselbe ergeben wie
+	 * dt_consent_config_fingerprint() aus denselben Eingaben rechnet - und die nimmt
+	 * ausdruecklich die gespeicherten Texte, "weil die Vorgaben an der Sprache
+	 * haengen". Gemessen am 28.11.2026: Mit get_texts() wichen die beiden
+	 * Werte auch auf einer englischen Seite voneinander ab.
+	 */
+	$texte_fuer_hash = dt_consent_stored_texts();
+
 	$eintrag = dt_consent_archive_entry(
 		dt_consent_get_config_version(),
-		dt_consent_get_categories(),
-		dt_consent_get_services(),
-		dt_consent_get_texts(),
-		$reason
+		$kategorien,
+		// DAS ARCHIV HAELT DEN ANGEZEIGTEN TEXT, in der Sprache, die der
+		// Eintrag neben sich notiert - so steht es an dt_consent_archive_entry().
+		// Seit die Dienste ihre mitgelieferten Texte uebersetzt ausgeben, muss
+		// die Aufloesung also auch hier durch; sonst stuende im Nachweis etwas
+		// anderes, als dem Besucher vorgelegt wurde.
+		dt_consent_dienste_angezeigt( $gespeichert ),
+		$texte,
+		$reason,
+		// DER HASH DAGEGEN AUS DEM GESPEICHERTEN STAND, nicht aus dem
+		// angezeigten: Er muss sprachunabhaengig sein und aus denselben Eingaben
+		// entstehen wie der Fingerabdruck jedes Seitenaufrufs. Begruendung an
+		// dt_consent_archive_entry().
+		dt_consent_config_hash( $kategorien, $gespeichert, $texte_fuer_hash )
 	);
 
 	$archive[] = $eintrag;

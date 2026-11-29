@@ -198,7 +198,10 @@ function dt_consent_render_banner() {
 	dt_consent_gib_banner_aus(
 		dt_consent_get_texts(),
 		dt_consent_get_categories(),
-		dt_consent_get_services(),
+		// Mitgelieferte Texte in der Sprache der Seite (DT-321). Begruendung
+		// an dt_consent_dienste_angezeigt(); der Fingerabdruck bleibt davon
+		// unberuehrt, weil er den gespeicherten Text liest.
+		dt_consent_dienste_angezeigt( dt_consent_get_services() ),
 		(string) get_privacy_policy_url()
 	);
 }

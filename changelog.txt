@@ -11,6 +11,51 @@ weil sie die Verzeichnisseite ist; dies hier ist ein Archiv, kein
 Verkaufstext. 60.000 Zeichen Fassungsgeschichte zu uebersetzen kostet
 mehr, als es irgendjemandem nuetzt.
 
+# Diese zwei Fassungen standen bis 1.2.4 in der readme.txt und sind am
+# 27.11.2026 hierher gewandert: Der Abschnitt dort lag mit dem Eintrag zu
+# 1.2.4 bei 5151 Zeichen, und WordPress.org schneidet bei 5.000 ab. Nach
+# der zweiten Durchsicht wurde der Eintrag genauer und damit laenger, und
+# 1.1.8 folgte nach.
+
+= 1.1.8 =
+**Your banner can now speak your language.** Five of its texts were always
+yours to write. The rest - the two buttons, the categories, the details per
+service - comes from a translation file, and this edition carries none: the
+plugin directory builds and delivers translations itself, and it does so once
+a language reaches 90 % of all texts. Below that, nothing arrives, and the
+banner stays English.
+
+Under "Banner" there is now a table of the languages we have translated. You
+download the file for yours, upload it there, and the plugin puts it where
+WordPress reads translations from - no FTP and no folder names, as long as your
+hosting lets the plugin write there. If it does not, the plugin says so and
+names the folder, so you can copy the file yourself.
+
+* **The plugin still makes no request of its own.** You fetch the file; it
+  does not. Should WordPress.org deliver a translation later, that one
+  replaces yours - it covers more than the banner.
+* It only accepts a compiled translation file that belongs to this plugin. The
+  name of the file decides nothing; its content does. Every reason to turn a
+  file away on its content has its own test, and so has every one of the seven
+  translations we ship: they go through the same check the upload does.
+* **Correction to 1.1.6:** the changelog there mentions a corrected German
+  sentence in the block editor. That file is not in the package - the free
+  edition has carried no translations since 1.1.4. The correction reaches you
+  with a language pack, not with the update.
+
+
+= 1.1.6 =
+**The plugin page, rewritten and cut to a third.** What this plugin is, and
+what it refuses to do, now stands at the top instead of after four
+paragraphs. No limitation was dropped: the detail about what exactly is
+blocked - and what cannot be - moved into the FAQ, where you look for it.
+
+* One German sentence in the block editor changed. The cookie declaration
+  block describes itself differently now; its translation file had been out
+  of date since the wording was reworked in 1.1.5.
+
+No code changed in this version, and no setting of yours is touched.
+
 = 1.1.5 =
 **Ten notices rewritten so that you can act on them.** They used to say what
 the plugin was missing. They now say what it costs you, and where to put it

@@ -500,3 +500,112 @@ function dt_consent_textdomain_laden() {
 }
 
 add_action( 'init', 'dt_consent_textdomain_laden', 0 );
+
+/**
+ * Dienste, wie sie ANGEZEIGT werden — mitgelieferte Texte in der Sprache der
+ * Seite, eigene Texte unangetastet.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * DAS PROBLEM, UND WARUM DIE ANTWORT SO KURZ IST (DT-321)
+ *
+ * Beim Übernehmen einer Vorlage werden ihre Texte in die Konfiguration
+ * KOPIERT, in der Sprache, die in diesem Augenblick geladen war. Danach blieben
+ * sie so: Eine später nachgelieferte Übersetzung erreichte den Dienst nicht
+ * mehr. Die Vorlagentexte in weitere Sprachen zu übersetzen hätte für einen
+ * bereits eingerichteten Dienst also nichts geändert.
+ *
+ * Gemessen am 28.11.2026: Die gespeicherten Diensttexte stehen ZEICHENGLEICH
+ * als msgid im Katalog, und zwar mit Übersetzung — alle 75, die eine Vorlage
+ * in ihren sechs Textfeldern mitbringt. Ein einziger Durchlauf durch
+ * translate() macht aus der englischen Kopie den deutschen Satz. Mehr braucht
+ * es nicht.
+ *
+ * Diese Funktion löst davon drei Felder auf, und das sind 51 verschiedene
+ * Texte (gemessen am 29.11.2026). Warum nicht alle sechs, steht weiter unten
+ * bei „Nur Sätze, keine Namen".
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * WARUM DAS EIGENE TEXTE NICHT ANTASTET
+ *
+ * Ein Text, den der Betreiber selbst geschrieben hat, steht in keinem Katalog.
+ * translate() gibt zurück, was es nicht kennt — unverändert. Die Grenze
+ * zwischen „von uns" und „von Ihnen" muss also nicht verwaltet werden; sie
+ * ergibt sich daraus, dass nur unsere eigenen Texte im Katalog stehen.
+ *
+ * Es bleibt ein Fall: Wer zufällig Wort für Wort denselben Satz schreibt, den
+ * wir mitliefern, bekommt ihn übersetzt. Das ist der Preis dafür, dass diese
+ * Funktion 30 Zeilen hat und nicht 600.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * UND WARUM SICH DER FINGERABDRUCK DABEI NICHT BEWEGT
+ *
+ * Diese Funktion SCHREIBT NICHTS. Sie liefert eine Sicht für die Ausgabe; der
+ * Fingerabdruck rechnet weiter mit dem GESPEICHERTEN Text. Deshalb hängt er
+ * nicht an der Sprache, und deshalb kostet diese Verbesserung keine Runde
+ * Einwilligungen — niemand wird erneut gefragt.
+ *
+ * Sie darf auch nicht in dt_consent_get_services() wandern: Der Adminbereich
+ * muss den gespeicherten Wert im Eingabefeld zeigen. Stünde dort der
+ * übersetzte, würde der Betreiber ihn beim nächsten Speichern als eigenen
+ * festschreiben.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * NUR SÄTZE, KEINE NAMEN (B-3 der Durchsicht zu 1.2.5)
+ *
+ * Übersetzt werden `purpose`, `data_transfer` und `duration` — Felder, in
+ * denen ganze Sätze stehen. `name` und `provider` bleiben draußen, und das ist
+ * nach einer Messung so:
+ *
+ * Der Katalog dieses Plugins enthält auch kurze Wörter — `Marketing`,
+ * `Statistics`, `Necessary`, `Name`. Nennt ein Betreiber seinen Dienst
+ * „Marketing", stand im Banner plötzlich „Werbung" (gemessen am 28.11.2026).
+ * Bei einem ganzen Satz ist ein solcher Zusammenstoß praktisch
+ * ausgeschlossen, bei einem Wort nicht.
+ *
+ * `provider` trägt ohnehin eine Anschrift — „Google Ireland Limited, Dublin,
+ * Ireland" —, und die ist in jeder Sprache dieselbe.
+ *
+ * Der Preis dafür: Die sieben mitgelieferten Vorlagen mit übersetzbarem Namen
+ * zeigen ihn weiter so, wie er beim Einrichten kopiert wurde. Das ist der
+ * kleinere Schaden — ein Name, den der Betreiber selbst vergeben hat, darf
+ * unter keinen Umständen still etwas anderes werden.
+ *
+ * @since 1.2.5
+ *
+ * @param array<int, mixed> $dienste Gespeicherte Dienste.
+ * @return array<int, mixed>
+ */
+function dt_consent_dienste_angezeigt( $dienste ) {
+	$felder = array( 'purpose', 'data_transfer', 'duration' );
+	$raus   = array();
+
+	foreach ( (array) $dienste as $dienst ) {
+		if ( ! is_array( $dienst ) ) {
+			// Was in der Option liegt, ist beliebig; eine Zeile, die kein
+			// Datensatz ist, geht unveraendert durch.
+			$raus[] = $dienst;
+
+			continue;
+		}
+
+		foreach ( $felder as $feld ) {
+			if ( ! isset( $dienst[ $feld ] ) || ! is_string( $dienst[ $feld ] ) || '' === $dienst[ $feld ] ) {
+				continue;
+			}
+
+			// Die Marke "keine Angabe" ist ein Bezeichner und wird erst bei
+			// der Anzeige aufgeloest - sie hier durch translate() zu schicken
+			// hiesse, einen Katalogeintrag fuer "keine-angabe" zu verlangen.
+			if ( function_exists( 'dt_consent_is_keine_angabe' ) && dt_consent_is_keine_angabe( $dienst[ $feld ] ) ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction,WordPress.WP.I18n.NonSingularStringLiteralText -- Der Text kommt aus der Konfiguration; die Literale stehen in includes/dienste-texte.php.
+			$dienst[ $feld ] = translate( $dienst[ $feld ], 'dt-pm-consent' );
+		}
+
+		$raus[] = $dienst;
+	}
+
+	return $raus;
+}

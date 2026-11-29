@@ -1366,7 +1366,7 @@ function dt_consent_origin_technical_lines( $origins ) {
 
 	$zeilen[ __( 'Not read: size', 'dt-pm-consent' ) ] = sprintf(
 		/* translators: %s: Anzahl. */
-		__( '%s files over 2 MB - bundled scripts whose reading costs more than the rare hit is worth', 'dt-pm-consent' ),
+		__( '%s files over 2 MB - bundled scripts that take longer to read than the rare hit is worth', 'dt-pm-consent' ),
 		number_format_i18n( (int) $origins['uebersprungen']['zu_gross'] )
 	);
 

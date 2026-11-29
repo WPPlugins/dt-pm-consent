@@ -89,7 +89,9 @@ function dt_consent_gib_vorschau_aus( $texts ) {
 	dt_consent_gib_banner_aus(
 		$texts,
 		dt_consent_get_categories(),
-		dt_consent_get_services(),
+		// Die Vorschau GIBT NUR AUS und darf deshalb aufloesen - anders als
+		// das Eingabefeld daneben, das den gespeicherten Wert zeigen muss.
+		dt_consent_dienste_angezeigt( dt_consent_get_services() ),
 		(string) get_privacy_policy_url(),
 		'abbildung'
 	);

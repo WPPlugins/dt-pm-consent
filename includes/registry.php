@@ -1734,7 +1734,13 @@ function dt_consent_str_ends_with( $haystack, $needle ) {
  * Alle Dienste einer Kategorie.
  */
 function dt_consent_services_in_category( $slug ) {
-	return dt_consent_dienste_der_kategorie( dt_consent_get_services(), $slug );
+	/*
+	 * MIT UEBERSETZTEN TEXTEN (DT-321). Diese Funktion hat genau zwei
+	 * Leser, und beide gehoeren zur Ausgabe: die Cookie-Erklaerung und die
+	 * Angabe fuer das Skript im Browser. Der Adminbereich geht nicht hier
+	 * durch - er muss den gespeicherten Wert sehen.
+	 */
+	return dt_consent_dienste_der_kategorie( dt_consent_dienste_angezeigt( dt_consent_get_services() ), $slug );
 }
 
 /**

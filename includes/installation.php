@@ -327,16 +327,48 @@ function dt_consent_archiv_braucht_aktivierungseintrag() {
 		return true;
 	}
 
-	$letzter = end( $archiv );
+	/*
+	 * ──────────────────────────────────────────────────────────────────────────
+	 * reset() UND NICHT end(), UND DAS WAR EIN FEHLER (gefunden am 28.11.2026)
+	 *
+	 * `dt_consent_get_archive()` dreht die Reihenfolge: Die NEUESTE Zeile steht
+	 * vorn. `end()` holte damit die AELTESTE - also die erste, die diese
+	 * Installation je geschrieben hat.
+	 *
+	 * Der Kopfkommentar sagt seit immer "unterscheidet sich vom letzten
+	 * Eintrag", und genau das war gemeint. Verglichen wurde das Gegenteil: Auf
+	 * jeder Installation, deren Konfiguration sich seit dem ersten Eintrag
+	 * einmal geaendert hat - also praktisch jeder -, hielt dieser Vergleich den
+	 * Stand fuer abweichend und schrieb bei jeder Aktivierung eine weitere
+	 * Zeile in den Nachweis.
+	 *
+	 * Aufgefallen ist es bei einem Prueffall zum Archiv-Hash, nicht durch eine
+	 * Meldung. Eine doppelte Zeile im Nachweis sieht aus wie eine Aenderung,
+	 * die es nie gab.
+	 */
+	$letzter = reset( $archiv );
 
 	if ( ! is_array( $letzter ) || ! isset( $letzter['hash'] ) ) {
 		return true;
 	}
 
+	/*
+	 * DIE GESPEICHERTEN TEXTE, NICHT dt_consent_get_texts() (B-1 des zweiten
+	 * Laufs der Durchsicht zu 1.2.5).
+	 *
+	 * Hier stand get_texts(), und damit hing dieser Vergleich an der Sprache:
+	 * Die Vorgaben kommen uebersetzt aus dem Katalog. Wer zwischen zwei
+	 * Aktivierungen die Sprache des Adminbereichs wechselte, bekam deshalb
+	 * eine zweite Archivzeile fuer denselben Stand - gemessen am 28.11.2026.
+	 *
+	 * Jetzt rechnen alle drei Wege mit demselben: dieser Vergleich, der
+	 * Eintrag in dt_consent_archive_current_configuration() und
+	 * dt_consent_config_fingerprint().
+	 */
 	$jetzt = dt_consent_config_hash(
 		dt_consent_get_categories(),
 		dt_consent_get_services(),
-		dt_consent_get_texts()
+		dt_consent_stored_texts()
 	);
 
 	return (string) $letzter['hash'] !== (string) $jetzt;

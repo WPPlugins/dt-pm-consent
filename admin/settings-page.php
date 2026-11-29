@@ -858,7 +858,7 @@ function dt_consent_render_cookie_domain_field() {
 					?>
 				</p>
 				<p class="description" style="max-width:46em">
-					<?php esc_html_e( 'If the browser rejects the domain, the decision is stored for this host only. A wrong entry costs the shared consent, never the consent itself.', 'dt-pm-consent' ); ?>
+					<?php esc_html_e( 'If the browser rejects the domain, the decision is stored for this host only. With a wrong entry the shared consent is lost, never the consent itself.', 'dt-pm-consent' ); ?>
 				</p>
 				<p class="description" style="max-width:46em">
 					<strong><?php esc_html_e( 'Please leave this off for shared domains.', 'dt-pm-consent' ); ?></strong>

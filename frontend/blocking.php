@@ -1311,6 +1311,12 @@ function dt_consent_replace_iframe( $matches ) {
 function dt_consent_provider_for_iframe_host( $host ) {
 	$host = dt_consent_normalize_host( $host );
 
+	/*
+	 * OHNE AUFLOESUNG, und das ist kein Versehen: Diese Stelle nennt Anbieter
+	 * oder Namen, und genau diese beiden Felder werden nicht uebersetzt
+	 * (Begruendung an dt_consent_dienste_angezeigt()). Ein Aufruf hier waere
+	 * folgenlos und wuerde glauben machen, es passiere etwas.
+	 */
 	foreach ( dt_consent_get_services() as $service ) {
 		if ( empty( $service['iframe_hosts'] ) || ! is_array( $service['iframe_hosts'] ) ) {
 			continue;
