@@ -2,6 +2,10 @@ DT Consent - Fassungsgeschichte ab 0.32.0
 =========================================
 
 Die juengsten Fassungen stehen in readme.txt unter "== Changelog ==".
+Hierher wandert, was dort nicht mehr hinpasst: WordPress.org schneidet
+diesen Abschnitt bei 5.000 Zeichen ab, und ein abgeschnittener Changelog
+sieht aus wie einer, der endet. Die Wache in tests-php/EnvironmentTest.php
+haelt ihn unter 4.800, also mit Luft bis dahin.
 
 WARUM ES ZU 1.2.6 UND 1.2.7 KEINEN EINTRAG GIBT (Stand 30.11.2026)
 
@@ -14,20 +18,53 @@ Eintraege fuer ein Ereignis waeren eine Erfindung.
 
 Dasselbe gilt bei der Kauffassung fuer 1.0.5, deren Eintrag jetzt 1.0.6
 heisst.
-Hierher wandert, was dort nicht mehr hinpasst: WordPress.org schneidet
-diesen Abschnitt bei 5.000 Zeichen ab, und ein abgeschnittener Changelog
-sieht aus wie einer, der endet.
 
 Diese Datei ist DEUTSCH und bleibt es. Die readme.txt spricht Englisch,
 weil sie die Verzeichnisseite ist; dies hier ist ein Archiv, kein
 Verkaufstext. 60.000 Zeichen Fassungsgeschichte zu uebersetzen kostet
 mehr, als es irgendjemandem nuetzt.
 
-# Diese zwei Fassungen standen bis 1.2.4 in der readme.txt und sind am
-# 27.11.2026 hierher gewandert: Der Abschnitt dort lag mit dem Eintrag zu
-# 1.2.4 bei 5151 Zeichen, und WordPress.org schneidet bei 5.000 ab. Nach
-# der zweiten Durchsicht wurde der Eintrag genauer und damit laenger, und
-# 1.1.8 folgte nach.
+# Diese zwei Fassungen sind am 02.12.2026 hierher gewandert, mit der
+# Fassung 1.2.9: Deren Eintrag nennt acht berichtigte Bannertexte, und mit
+# ihm lag der Abschnitt in der readme.txt bei 5.671 Zeichen. Nach dem
+# Kuerzen des Eintrags und dem Umzug von 1.2.3 waren es noch 4.937 - also
+# musste auch 1.2.5 weichen. Jetzt sind es 3.488.
+
+= 1.2.5 =
+**Service texts we supplied now follow the language of the page.** When you
+set up a service from our list, its texts were copied once - in whatever
+language was loaded at that moment - and stayed that way. A translation that
+arrived later never reached the service. Now these texts are translated when
+the page is built, so they appear in the language your visitor is reading.
+
+* **Today that means German.** The other 32 languages have the banner's own
+  texts translated, not the texts of the service list. That work is still
+  ahead. Until then those services stay in the language they were set up in.
+* **It works from the English originals.** A service you set up while your
+  admin area was in German had its texts copied in German, and they stay
+  German whatever language the page is in. Texts copied in English follow the
+  page.
+* **Your own wording is not translated.** It is not in our translation files,
+  so it passes through unchanged.
+* **No one has to consent again.** What your visitors see changes, what is
+  stored does not - and consent is tied to what is stored.
+* The name you gave a service stays as you set it, in every language.
+* **The "Try Plus" button did not open the page it promises.** It pointed at
+  an address that leads to the price list; it now opens the page that explains
+  the three free months.
+* Two texts in the admin area were reworded. They said something costs you,
+  where nothing is paid.
+
+= 1.2.3 =
+**The withdrawal button follows the reading direction.** In Hebrew it sat in
+the bottom left corner, where a reader of that language does not look for it;
+it now sits bottom right there, and stays bottom left everywhere else.
+
+* **Two indents followed it.** The service list and the category description
+  were indented from the left by a shorthand rule that names no side, so the
+  earlier pass had missed them. All three indents under a category now move
+  together.
+* Nothing changes in the 32 languages that read left to right.
 
 # Hierher gewandert am 30.11.2026, mit der Fassung 1.2.6: Der Eintrag zu
 # 1.2.6 ist nach der Durchsicht laenger geworden - sie hatte drei Stellen
@@ -63,6 +100,11 @@ file for one of the others was turned away on upload.
   Plus is active.
 * The link on that page carries no parameters. The plugin still makes no
   request of its own.
+
+# Diese Fassung stand bis 1.2.4 in der readme.txt und ist am 27.11.2026
+# hierher gewandert: Der Abschnitt dort lag mit dem Eintrag zu 1.2.4 bei
+# 5151 Zeichen. Nach der zweiten Durchsicht wurde der Eintrag genauer und
+# damit laenger.
 
 = 1.1.8 =
 **Your banner can now speak your language.** Five of its texts were always

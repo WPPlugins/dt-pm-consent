@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -366,6 +366,25 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
+= 1.2.9 =
+**Eight wording errors in the banner texts were corrected** — in Basque,
+Catalan, Hungarian, Portuguese, Slovenian, Swedish and Welsh.
+
+* **Four were agreement errors:** a singular adjective next to a plural noun
+  in "Necessary (always active)" in Portuguese, Slovenian and Swedish, and in
+  "External media" in Catalan.
+* **One Slovenian sentence broke off** — it said something was required
+  without saying what. One Hungarian heading stood as two words where
+  Hungarian joins them. One Welsh error message, the one a visitor sees when
+  a decision cannot be stored, was not grammatical.
+* **One legal term in Basque was the wrong word.** The European Commission's
+  standard contractual clauses were called "typical" instead of "standard".
+  They now read as the Basque data protection authority writes them in its own
+  bilingual edition of the GDPR.
+
+A visitor reads these texts in the banner, so they had been wrong in front of
+visitors.
+
 = 1.2.8 =
 **The service texts now exist in all 32 languages.** Since 1.2.5 they follow
 the language of the page, but only German was translated - in every other
@@ -405,39 +424,3 @@ language.
 * Six further texts were tightened in the same pass, among them the storage
   period of Polylang and two places that called a WordPress plugin an
   extension.
-
-= 1.2.5 =
-**Service texts we supplied now follow the language of the page.** When you
-set up a service from our list, its texts were copied once - in whatever
-language was loaded at that moment - and stayed that way. A translation that
-arrived later never reached the service. Now these texts are translated when
-the page is built, so they appear in the language your visitor is reading.
-
-* **Today that means German.** The other 32 languages have the banner's own
-  texts translated, not the texts of the service list. That work is still
-  ahead. Until then those services stay in the language they were set up in.
-* **It works from the English originals.** A service you set up while your
-  admin area was in German had its texts copied in German, and they stay
-  German whatever language the page is in. Texts copied in English follow the
-  page.
-* **Your own wording is not translated.** It is not in our translation files,
-  so it passes through unchanged.
-* **No one has to consent again.** What your visitors see changes, what is
-  stored does not - and consent is tied to what is stored.
-* The name you gave a service stays as you set it, in every language.
-* **The "Try Plus" button did not open the page it promises.** It pointed at
-  an address that leads to the price list; it now opens the page that explains
-  the three free months.
-* Two texts in the admin area were reworded. They said something costs you,
-  where nothing is paid.
-
-= 1.2.3 =
-**The withdrawal button follows the reading direction.** In Hebrew it sat in
-the bottom left corner, where a reader of that language does not look for it;
-it now sits bottom right there, and stays bottom left everywhere else.
-
-* **Two indents followed it.** The service list and the category description
-  were indented from the left by a shorthand rule that names no side, so the
-  earlier pass had missed them. All three indents under a category now move
-  together.
-* Nothing changes in the 32 languages that read left to right.
