@@ -2,6 +2,18 @@ DT Consent - Fassungsgeschichte ab 0.32.0
 =========================================
 
 Die juengsten Fassungen stehen in readme.txt unter "== Changelog ==".
+
+WARUM ES ZU 1.2.6 UND 1.2.7 KEINEN EINTRAG GIBT (Stand 30.11.2026)
+
+Beide sind getaggt und auf keinen Kanal gegangen - kein Release, nichts im
+Verzeichnis, nichts im Ordner Auslieferung. 1.2.6 ist der Stand, den die
+Durchsicht gelesen hat; 1.2.7 der, in dem ihre Befunde behoben waren. Was
+beide gebracht haetten, steht im Eintrag zu 1.2.8, der an ihre Stelle
+getreten ist. Ein Kunde hat die beiden Nummern nie gesehen, und zwei
+Eintraege fuer ein Ereignis waeren eine Erfindung.
+
+Dasselbe gilt bei der Kauffassung fuer 1.0.5, deren Eintrag jetzt 1.0.6
+heisst.
 Hierher wandert, was dort nicht mehr hinpasst: WordPress.org schneidet
 diesen Abschnitt bei 5.000 Zeichen ab, und ein abgeschnittener Changelog
 sieht aus wie einer, der endet.
@@ -16,6 +28,41 @@ mehr, als es irgendjemandem nuetzt.
 # 1.2.4 bei 5151 Zeichen, und WordPress.org schneidet bei 5.000 ab. Nach
 # der zweiten Durchsicht wurde der Eintrag genauer und damit laenger, und
 # 1.1.8 folgte nach.
+
+# Hierher gewandert am 30.11.2026, mit der Fassung 1.2.6: Der Eintrag zu
+# 1.2.6 ist nach der Durchsicht laenger geworden - sie hatte drei Stellen
+# gefunden, die der Changelog nicht nannte oder zu weit versprach. Die
+# Wache in tests-php/EnvironmentTest.php haelt den Abschnitt unter 4.800
+# Zeichen, also mit Luft bis zu den 5.000, bei denen WordPress.org
+# abschneidet.
+
+= 1.2.2 =
+**The language table under "Banner" now lists every language we have
+translated.** It named seven, while the download page offered more - and a
+file for one of the others was turned away on upload.
+
+* **26 languages added**, Norwegian in both written forms: Basque,
+  Bosnian, Bulgarian, Catalan, Croatian, Czech, Danish, Estonian, Finnish,
+  Galician, Greek, Hebrew, Hungarian, Icelandic, Latvian, Lithuanian,
+  Norwegian (Bokmål, Nynorsk), Portuguese, Serbian, Slovak, Slovenian,
+  Swedish, Turkish, Ukrainian, Welsh.
+* **A regional variant finds its language.** A Brazilian site is offered the
+  Portuguese file, a Swiss one the German file.
+* **The banner's spacing follows the reading direction.** Three rules in its
+  stylesheet changed accordingly, which is what Hebrew needs.
+
+# Hierher gewandert am 30.11.2026, mit der Fassung 1.2.6: Der Abschnitt
+# in der readme.txt lag mit dem neuen Eintrag bei 4.906 Zeichen, also 94
+# unter der Grenze. Das ist keine Luft, sondern eine Falle fuer die
+# naechste Fassung - abgeschnitten wuerde genau dieser Eintrag, nur ohne
+# dass es jemand entschieden hat.
+
+= 1.2.1 =
+* New menu entry "Try Plus", with a page about the paid edition.
+* A button on that page removes the entry for good. It is also absent while
+  Plus is active.
+* The link on that page carries no parameters. The plugin still makes no
+  request of its own.
 
 = 1.1.8 =
 **Your banner can now speak your language.** Five of its texts were always

@@ -502,6 +502,80 @@ function dt_consent_textdomain_laden() {
 add_action( 'init', 'dt_consent_textdomain_laden', 0 );
 
 /**
+ * Ein früherer englischer Wortlaut, auf den heutigen gebracht.
+ *
+ * ──────────────────────────────────────────────────────────────────────────
+ * WARUM DAS HIER STEHT — eine verlorene Übersetzung, nicht eine veraltete
+ * Formulierung (B-1 der Durchsicht zu 1.2.6 und zu Plus 1.0.5)
+ *
+ * Ein Dienst aus der Vorlage bekommt seine Texte beim Einrichten KOPIERT, in
+ * der Sprache, die damals geladen war. `dt_consent_dienste_angezeigt()`
+ * schickt sie bei der Anzeige durch `translate()`; stand dort Englisch, wird
+ * daraus auf einer deutschen Seite Deutsch.
+ *
+ * Das hält nur, solange der gespeicherte englische Satz ein Katalogeintrag
+ * ist. Am 30.11.2026 sind drei Speicherdauern berichtigt worden, und damit
+ * sind ihre alten Wortlaute aus den Katalogen verschwunden. Gemessen an den
+ * beiden `.mo`: 14 Einträge weg, 14 neu. Für diese drei Felder heißt das:
+ *
+ *   vorher   gespeichert englisch -> Katalog findet ihn -> Seite zeigt Deutsch
+ *   nachher  gespeichert englisch -> Katalog findet nichts -> Seite zeigt Englisch
+ *
+ * Es ging also eine Angabe verloren, die vorher ankam — die teuerste Sorte
+ * Fehler und die leiseste. Dass die Berichtigung diese Einrichtungen nicht
+ * erreicht, wäre zu verschmerzen; dass sie ihnen das Deutsch nimmt, nicht.
+ *
+ * WARUM ES EINE ABBILDUNG IST UND KEINE NACHFÜHRUNG
+ *
+ * Der naheliegende Weg wäre, die gespeicherten Texte einmal umzuschreiben.
+ * Dieser hier schreibt nichts: Er setzt den neuen Wortlaut ein, kurz bevor
+ * übersetzt wird, und lässt die Option unberührt. Das ist der Unterschied,
+ * auf den es ankommt — der Fingerabdruck der Konfiguration entsteht aus dem
+ * GESPEICHERTEN Stand (siehe `dt_consent_config_fingerprint()`), und was
+ * nicht gespeichert wird, kann ihn nicht bewegen. Keine Einwilligung wird
+ * dadurch berührt, und kein Nachweis ändert sich nachträglich.
+ *
+ * Derselbe Gedanke steht in `tools/glotpress/fuelle_katalog.py` unter
+ * `FRUEHERER_WORTLAUT`, eine Ebene weiter hinten: Dort trifft er die
+ * Einreichung bei WordPress.org, hier die Anzeige beim Betreiber.
+ *
+ * NUR DREI PAARE, UND DAS IST GEMESSEN. Von den vierzehn weggefallenen
+ * Einträgen sind nur diese drei Felder, die bei der Anzeige übersetzt
+ * werden. Die übrigen sind Vorbehalte (`note`) und zwei Texte des
+ * Verwaltungsbereichs; `note` geht nie durch `translate()`, dort gibt es
+ * also auch nichts zu verlieren.
+ *
+ * WAS EIGENER WORTLAUT EINES BETREIBERS ANGEHT: Er war nie gleich mit einem
+ * ausgelieferten Satz, trifft also keinen Schlüssel und geht unverändert
+ * durch — so wie er auch vorher nie übersetzt wurde.
+ *
+ * @since 1.2.8
+ *
+ * @param string $text Der gespeicherte Text.
+ * @return string Der heutige Wortlaut, oder derselbe Text.
+ */
+function dt_consent_frueherer_wortlaut( $text ) {
+	$paare = array(
+		// Google Analytics 4, Speicherdauer. Die alte Angabe nannte eine
+		// Dauer, die die Quelle so nicht deckt.
+		'2 years for _ga and _ga_<property ID>, 24 hours for _gid.' =>
+			'_ga: 2 years. _gid: 24 hours. Google lists both under Google Analytics without saying which version sets them. For _ga_<property ID> its list names 2 years, but only for Analytics 360.',
+
+		// Meta-Pixel, Speicherdauer. Die alte Angabe nannte die
+		// Beschriftungen eines Browsers.
+		'_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: open the developer tools, section "Application" or "Storage", then Cookies, column "Expires".' =>
+			'_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: the developer tools of every browser list the cookies of a page with their expiry date.',
+
+		// Polylang, Speicherdauer. "in the delivered state" war holpriges
+		// Englisch fuer "by default".
+		'pll_language: 1 year in the delivered state. The filter pll_cookie_expiration can change it - check whether that has happened in your installation.' =>
+			'pll_language: 1 year by default. The filter pll_cookie_expiration can change it - check whether that has happened in your installation.',
+	);
+
+	return isset( $paare[ $text ] ) ? $paare[ $text ] : $text;
+}
+
+/**
  * Dienste, wie sie ANGEZEIGT werden — mitgelieferte Texte in der Sprache der
  * Seite, eigene Texte unangetastet.
  *
@@ -600,8 +674,15 @@ function dt_consent_dienste_angezeigt( $dienste ) {
 				continue;
 			}
 
+			// ERST DEN FRUEHEREN WORTLAUT NACHZIEHEN, DANN UEBERSETZEN. Ein
+			// gespeicherter Satz, dessen englischer Wortlaut inzwischen
+			// berichtigt ist, findet sonst keinen Katalogeintrag mehr und
+			// bleibt englisch stehen - auf einer deutschen Seite. Begruendung
+			// im Kopf von dt_consent_frueherer_wortlaut().
+			$wortlaut = dt_consent_frueherer_wortlaut( $dienst[ $feld ] );
+
 			// phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction,WordPress.WP.I18n.NonSingularStringLiteralText -- Der Text kommt aus der Konfiguration; die Literale stehen in includes/dienste-texte.php.
-			$dienst[ $feld ] = translate( $dienst[ $feld ], 'dt-pm-consent' );
+			$dienst[ $feld ] = translate( $wortlaut, 'dt-pm-consent' );
 		}
 
 		$raus[] = $dienst;

@@ -4,7 +4,7 @@ Tags: consent, cookies, gdpr, dsgvo, tdddg
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -366,6 +366,46 @@ Older entries live in `changelog.txt` in the plugin folder. WordPress.org cuts
 this section off at 5,000 characters, and a cut-off changelog looks like one
 that ends.
 
+= 1.2.8 =
+**The service texts now exist in all 32 languages.** Since 1.2.5 they follow
+the language of the page, but only German was translated - in every other
+language a visitor read them in English. Purpose, caveat, data transfer and
+storage period are now translated for all 24 services, 73 sentences per
+language.
+
+* **Where to get them.** The language files on our download page carry them. A
+  copy installed from the WordPress directory gets its German from
+  translate.wordpress.org, as before.
+* **A service you added earlier keeps reading in your language.** A service
+  takes its texts over when you add it. Three of the storage periods below
+  were corrected, and a copy made before that would have shown them in
+  English from now on, even on a German page. It shows the corrected text
+  instead, and nothing stored changes - so no one has to consent again.
+* **The caveats are a different matter.** A caveat taken over earlier keeps
+  the wording of that day; add the service again, or edit the text yourself,
+  to get the new one.
+* **Your own wording is not touched**, as before. It is not in our files.
+* **Six texts said less than they should.** Six payment services pointed at
+  each other ("for the same reason as with the other payment providers")
+  instead of naming the reason, which says nothing when only one of them is
+  on your list. Each one names it now.
+* **The storage period of Google Analytics 4 now says what Google documents.**
+  Google lists `_ga` with 2 years and `_gid` with 24 hours, but without saying
+  which version of Analytics sets them, and it names 2 years for
+  `_ga_<property ID>` only for Analytics 360. The entry says so instead of
+  naming one figure.
+* **Reading a cookie's expiry no longer depends on your browser.** The note
+  on the Meta pixel named the menu entries of one browser's developer tools;
+  those differ by browser, version and language. It now says what to do
+  without naming them, and it names `_fbp` and `_fbc` instead of "these two
+  cookies".
+* The name of the Analytics cookie was spelled two ways in the German texts.
+  It is a cookie name you look for in your own list, so it now reads the same
+  everywhere.
+* Six further texts were tightened in the same pass, among them the storage
+  period of Polylang and two places that called a WordPress plugin an
+  extension.
+
 = 1.2.5 =
 **Service texts we supplied now follow the language of the page.** When you
 set up a service from our list, its texts were copied once - in whatever
@@ -401,25 +441,3 @@ it now sits bottom right there, and stays bottom left everywhere else.
   earlier pass had missed them. All three indents under a category now move
   together.
 * Nothing changes in the 32 languages that read left to right.
-
-= 1.2.2 =
-**The language table under "Banner" now lists every language we have
-translated.** It named seven, while the download page offered more - and a
-file for one of the others was turned away on upload.
-
-* **26 languages added**, Norwegian in both written forms: Basque,
-  Bosnian, Bulgarian, Catalan, Croatian, Czech, Danish, Estonian, Finnish,
-  Galician, Greek, Hebrew, Hungarian, Icelandic, Latvian, Lithuanian,
-  Norwegian (Bokmål, Nynorsk), Portuguese, Serbian, Slovak, Slovenian,
-  Swedish, Turkish, Ukrainian, Welsh.
-* **A regional variant finds its language.** A Brazilian site is offered the
-  Portuguese file, a Swiss one the German file.
-* **The banner's spacing follows the reading direction.** Three rules in its
-  stylesheet changed accordingly, which is what Hebrew needs.
-
-= 1.2.1 =
-* New menu entry "Try Plus", with a page about the paid edition.
-* A button on that page removes the entry for good. It is also absent while
-  Plus is active.
-* The link on that page carries no parameters. The plugin still makes no
-  request of its own.

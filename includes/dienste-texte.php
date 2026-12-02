@@ -23,7 +23,7 @@ function dt_consent_service_catalogue_strings() {
 	// google-analytics-4 / purpose
 	__( 'Measures and evaluates visitor behaviour in order to analyse how the website is used.', 'dt-pm-consent' );
 	// google-analytics-4 / duration
-	__( '2 years for _ga and _ga_<property ID>, 24 hours for _gid.', 'dt-pm-consent' );
+	__( '_ga: 2 years. _gid: 24 hours. Google lists both under Google Analytics without saying which version sets them. For _ga_<property ID> its list names 2 years, but only for Analytics 360.', 'dt-pm-consent' );
 	// google-analytics-4 / provider
 	__( 'Google Ireland Limited, Dublin, Ireland', 'dt-pm-consent' );
 	// google-analytics-4 / note
@@ -43,7 +43,7 @@ function dt_consent_service_catalogue_strings() {
 	// google-fonts-extern / data_transfer
 	__( 'In doing so the visitor\'s IP address is transmitted to Google.', 'dt-pm-consent' );
 	// google-fonts-extern / note
-	__( 'Anyone who serves the fonts locally instead needs no consent for them and has the matter off the table. That is usually the better way.', 'dt-pm-consent' );
+	__( 'Anyone who serves the fonts locally instead needs no consent for them. That is usually the better way.', 'dt-pm-consent' );
 	// google-fonts-extern / bringt_mit.was
 	__( 'the font files themselves', 'dt-pm-consent' );
 	// woocommerce-warenkorb / name
@@ -99,11 +99,11 @@ function dt_consent_service_catalogue_strings() {
 	// meta-pixel / data_transfer
 	__( 'The attribution happens at Meta, not on this website.', 'dt-pm-consent' );
 	// meta-pixel / duration
-	__( '_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: open the developer tools, section "Application" or "Storage", then Cookies, column "Expires".', 'dt-pm-consent' );
+	__( '_fbc: Meta states 90 days. _fbp: Meta states no storage period, neither in the developer documentation nor in its cookie policy (both checked on 2026-08-27). You can read the actual expiry off your own website: the developer tools of every browser list the cookies of a page with their expiry date.', 'dt-pm-consent' );
 	// meta-pixel / provider
 	__( 'Meta Platforms Ireland Limited, Block J, Serpentine Avenue, Dublin 4, Ireland', 'dt-pm-consent' );
 	// meta-pixel / note
-	__( 'The pixel sets these two cookies on YOUR domain - they therefore appear in the cookie list of your own shop. Meta also sets cookies on facebook.com (among them fr); those are not listed here because Meta publishes no reliable list of them with names and periods. If you load the pixel through Google Tag Manager, this plugin only holds it back if you keep it here as a service of its own - blocking the container alone is not always enough.', 'dt-pm-consent' );
+	__( 'The pixel sets _fbp and _fbc on YOUR domain - they therefore appear in the cookie list of your own shop. Meta also sets cookies on facebook.com (among them fr); those are not listed here because Meta publishes no reliable list of them with names and periods. If you load the pixel through Google Tag Manager, this plugin only holds it back if you keep it here as a service of its own - blocking the container alone is not always enough.', 'dt-pm-consent' );
 	// google-maps / purpose
 	__( 'Displays a map.', 'dt-pm-consent' );
 	// google-maps / data_transfer
@@ -135,7 +135,7 @@ function dt_consent_service_catalogue_strings() {
 	// polylang / purpose
 	__( 'Remembers the language chosen by the visitor so that the website appears in that language on the next visit.', 'dt-pm-consent' );
 	// polylang / duration
-	__( 'pll_language: 1 year in the delivered state. The filter pll_cookie_expiration can change it - check whether that has happened in your installation.', 'dt-pm-consent' );
+	__( 'pll_language: 1 year by default. The filter pll_cookie_expiration can change it - check whether that has happened in your installation.', 'dt-pm-consent' );
 	// polylang / provider
 	__( 'WP SYNTEX, S.A.R.L., 8 rue Joseph Cugnot, 38307 Bourgoin-Jallieu, France', 'dt-pm-consent' );
 	// polylang / note
@@ -157,7 +157,7 @@ function dt_consent_service_catalogue_strings() {
 	// paypal / provider
 	__( 'PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg', 'dt-pm-consent' );
 	// paypal / note
-	__( 'The category is left open. Whether the script is strictly necessary depends on where it loads - in the checkout of a customer who has chosen PayPal it serves the requested service, on every page of the shop it does not. PayPal names cookie categories but no cookie names and no storage periods, so those fields say "no information" here instead of an invented number.', 'dt-pm-consent' );
+	__( 'The category is left open. Whether the script is strictly necessary depends on where it loads - in the checkout of a customer who has chosen PayPal it serves the requested service, on every page of the shop it does not. PayPal names cookie categories but no cookie names and no storage periods, so this entry names none either, instead of an invented number.', 'dt-pm-consent' );
 	// paypal / bringt_mit.was
 	__( 'images and the insights script', 'dt-pm-consent' );
 	// paypal / bringt_mit.was
@@ -169,7 +169,7 @@ function dt_consent_service_catalogue_strings() {
 	// klarna / provider
 	__( 'Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden', 'dt-pm-consent' );
 	// klarna / note
-	__( 'The category is left open, for the same reason as with the other payment providers. The cookie list Klarna publishes describes klarna.com itself and not the checkout in a merchant shop - cookie names and storage periods therefore say "no information" here.', 'dt-pm-consent' );
+	__( 'The category is left open because it depends on where the script loads: in the checkout of a customer who has chosen it, it serves the requested service, on every page of the shop it does not. The cookie list Klarna publishes describes klarna.com itself and not the checkout in a merchant shop, so this entry names no cookies and no storage periods.', 'dt-pm-consent' );
 	// apple-pay / purpose
 	__( 'Shows the Apple Pay button and handles the payment with it.', 'dt-pm-consent' );
 	// apple-pay / data_transfer
@@ -177,7 +177,7 @@ function dt_consent_service_catalogue_strings() {
 	// apple-pay / provider
 	__( 'Apple Distribution International Limited, Ireland', 'dt-pm-consent' );
 	// apple-pay / note
-	__( 'Apple Pay has no extension of its own - it is a button inside the checkouts of other providers, among them PayPal and Mollie. The category is left open for the same reason as there. Apple names no cookies and no storage periods for Apple Pay.', 'dt-pm-consent' );
+	__( 'Apple Pay has no plugin of its own - it is a button inside the checkouts of other providers, among them PayPal and Mollie. The category is left open because it depends on where the button loads: in a checkout the customer has chosen, it serves the requested service, on every page of the shop it does not. Apple names no cookies and no storage periods for Apple Pay.', 'dt-pm-consent' );
 	// google-pay / purpose
 	__( 'Shows the Google Pay button and handles the payment with it.', 'dt-pm-consent' );
 	// google-pay / data_transfer
@@ -185,7 +185,7 @@ function dt_consent_service_catalogue_strings() {
 	// google-pay / provider
 	__( 'Google Ireland Limited', 'dt-pm-consent' );
 	// google-pay / note
-	__( 'Google Pay has no extension of its own either - it is a button inside the checkouts of other providers. The category is left open for the same reason. Google publishes no list of cookies for it.', 'dt-pm-consent' );
+	__( 'Google Pay has no plugin of its own - it is a button inside the checkouts of other providers. The category is left open because it depends on where the button loads: in a checkout the customer has chosen, it serves the requested service, on every page of the shop it does not. Google publishes no list of cookies for it.', 'dt-pm-consent' );
 	// mollie / purpose
 	__( 'Handles the payment and renders the card fields.', 'dt-pm-consent' );
 	// mollie / data_transfer
@@ -193,13 +193,13 @@ function dt_consent_service_catalogue_strings() {
 	// mollie / provider
 	__( 'Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Netherlands', 'dt-pm-consent' );
 	// mollie / note
-	__( 'The category is left open, for the same reason as with the other payment providers. Mollie’s privacy statement names no legal entity, no cookie names and no storage periods; only the company details of the imprint are documented.', 'dt-pm-consent' );
+	__( 'The category is left open because it depends on where the script loads: in the checkout of a customer who has chosen it, it serves the requested service, on every page of the shop it does not. The privacy statement of Mollie names no legal entity, no cookie names and no storage periods; only the company details of the imprint are documented.', 'dt-pm-consent' );
 	// stripe / data_transfer
 	__( 'The script is loaded from a Stripe server on every page that shows a payment form.', 'dt-pm-consent' );
 	// stripe / provider
 	__( 'Stripe Payments Europe, Limited, Ireland', 'dt-pm-consent' );
 	// stripe / note
-	__( 'The category is left open, for the same reason as with the other payment providers. Stripe refers to its dashboard for cookie names and storage periods instead of naming them, so those fields say "no information" here. The transfer to third countries is the one statement Stripe does document.', 'dt-pm-consent' );
+	__( 'The category is left open because it depends on where the script loads: in the checkout of a customer who has chosen it, it serves the requested service, on every page of the shop it does not. For cookie names and storage periods Stripe refers to its own dashboard instead of naming them, so this entry names none. The transfer to third countries is the one statement Stripe does document.', 'dt-pm-consent' );
 	// amazon-pay / purpose
 	__( 'Handles the payment and shows the Amazon Pay button.', 'dt-pm-consent' );
 	// amazon-pay / data_transfer
@@ -207,7 +207,7 @@ function dt_consent_service_catalogue_strings() {
 	// amazon-pay / provider
 	__( 'Amazon Payments Europe, S.C.A., 38 avenue J.F. Kennedy, L-1855 Luxembourg', 'dt-pm-consent' );
 	// amazon-pay / note
-	__( 'The category is left open, for the same reason as with the other payment providers. Amazon states that it uses cookies for Amazon Pay but names neither the cookies nor their storage periods.', 'dt-pm-consent' );
+	__( 'The category is left open because it depends on where the script loads: in the checkout of a customer who has chosen it, it serves the requested service, on every page of the shop it does not. Amazon states that it uses cookies for Amazon Pay but names neither the cookies nor their storage periods.', 'dt-pm-consent' );
 	// dt-consent / purpose
 	__( 'Stores the visitor\'s consent decision, so that only the services consented to are loaded and the banner does not appear again on every page.', 'dt-pm-consent' );
 	// dt-consent / duration
